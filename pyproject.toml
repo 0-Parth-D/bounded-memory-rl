@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bounded-memory-rl"
+version = "0.1.0"
+description = "Controlled experiments in Q-learning for bounded memory management"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24,<3",
+  "gymnasium>=0.29,<2",
+  "matplotlib>=3.7,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7,<9"]
+
+[project.scripts]
+bounded-memory = "bounded_memory.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
