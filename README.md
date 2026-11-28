@@ -6,7 +6,7 @@ We study terminal-reward tabular Q-learning and hindsight write credit for retai
 
 ## Status
 
-This repository currently contains a Python package scaffold, proposal defaults, implementation contracts, a work split, and a GitHub Actions workflow. The environment, agents, experiments, and results are **not implemented yet**. The configuration command below works; it does not train a policy.
+This repository currently contains a Python package scaffold, proposal defaults, typed shared interfaces with contract tests, a work split, and a GitHub Actions workflow. The environment, agents, experiments, and results are **not implemented yet**. The configuration command below works; it does not train a policy.
 
 ## Local setup
 
@@ -21,11 +21,15 @@ bounded-memory --setting fixed --show-config
 bounded-memory --setting context --show-config
 ```
 
-Once tests are added, run `python -m pytest -q`. GitHub Actions currently checks package installation and configuration output, and will run tests as they are added. Training and evaluation commands will be documented when implemented.
+Run `python -m pytest -q` for the shared contract tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests. Training and evaluation commands will be documented when implemented.
 
 ## Collaboration
 
-- [Equal work assignments and integration checkpoints](docs/work_plan.md)
+Parth leads Q-learning and the shared training loop; Pranav leads hindsight-credit relabeling and baselines. Environment support is split into independently testable generation (Parth) and memory/scoring (Pranav) modules. Evaluation, plots, integration, and interpretation are shared. Both tracks can start from the committed fixture without waiting for the other's implementation.
+
+- [Equal work assignments with flexible timing](docs/work_plan.md)
+- [Partner context and scientific motivation](docs/partner_context.md)
+- [Independent development and shared sample trajectory](docs/independent_development.md)
 - [Shared interfaces and experiment rules](docs/implementation_contract.md)
 
 Use one feature branch per task, open a pull request, and ask the other teammate to review before merging. Keep generated runs in `runs/` and artifacts in `artifacts/`; both are ignored. Commit configurations and small curated results needed to reproduce report figures. Never commit credentials or API keys.

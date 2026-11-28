@@ -1,6 +1,6 @@
 # Shared implementation contract
 
-This is the initial integration agreement, based on the submitted proposal. Review any ambiguity together before changing behavior. Module names and data structures below are targets, not implemented APIs.
+This is the initial integration agreement, based on the submitted proposal. Review any ambiguity together before changing behavior. Shared data records and callable protocols are implemented in `src/bounded_memory/contracts.py`; the environment and learning modules remain implementation targets. See [independent_development.md](independent_development.md) for imports and usage. Preserve schema version 1 and review changes together.
 
 ## Episode generation and action semantics
 
@@ -20,7 +20,7 @@ Use an immutable, hashable observation tuple containing incoming key/version, ea
 
 Policies receive the observation and their own RNG/state only. Hidden hot key, future stream, quiz, ground truth, and provenance must never enter policy action selection. Evaluation/training bookkeeping may inspect privileged metadata after the episode. Baselines may retain insertion/recency bookkeeping needed for their stated rules; the seen-count rule must use the same capped counts as Q-learning. Explicitly document that these are operational policy baselines, not identical internal representations.
 
-Define and share a transition record containing observation, action, reward, next observation, and termination. Evaluation records should also contain per-question correct/missing/stale outcomes, final surviving write indices, and the frozen episode definition. Training provenance must be separate from the observation encoder.
+Use the shared `Transition` record containing observation, action, reward, next observation, and termination. Evaluation records should also contain per-question correct/missing/stale outcomes, final surviving write indices, and the frozen episode definition. Training provenance must be separate from the observation encoder. The Gymnasium adapter exposes the completed shared `EpisodeTrace` in terminal `info["episode_trace"]`; action selection receives only the observation.
 
 ## Baseline conventions
 

@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "description": "Handcrafted development fixture, not an experimental result. All facts are version 0; A/B stay current.",
+  "setting": "fixed",
+  "transitions": [
+    {
+      "observation": [
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        8
+      ],
+      "action": 1,
+      "reward": 0.0,
+      "next_observation": [
+        1,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        7
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        1,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        7
+      ],
+      "action": 2,
+      "reward": 0.0,
+      "next_observation": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        6
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        6
+      ],
+      "action": 0,
+      "reward": 0.0,
+      "next_observation": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5
+      ],
+      "action": 0,
+      "reward": 0.0,
+      "next_observation": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      "action": 0,
+      "reward": 0.0,
+      "next_observation": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "action": 0,
+      "reward": 0.0,
+      "next_observation": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "action": 0,
+      "reward": 0.0,
+      "next_observation": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "terminated": false
+    },
+    {
+      "observation": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "action": 0,
+      "reward": 0.75,
+      "next_observation": [
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "terminated": true
+    }
+  ],
+  "quiz_keys": [
+    0,
+    1,
+    0,
+    2
+  ],
+  "question_outcomes": [
+    "correct",
+    "correct",
+    "correct",
+    "missing"
+  ],
+  "correct_write_steps": [
+    0,
+    1,
+    0,
+    null
+  ]
+}
