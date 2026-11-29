@@ -1,45 +1,40 @@
-# Equal implementation work split
+# Project work plan and progress checklist
 
-Both members work on their own schedules, implement independently, review each other's pull requests, and jointly test the final integrated project. These assignments are proposed defaults with comparable scope; swap whole tracks if preferred. Ownership identifies the lead, not exclusive authorship.
+Both members work independently on their own schedules, review each other's changes, and jointly test the integrated project. There are no dated checkpoints or required working hours. Ownership identifies the lead, not exclusive authorship. Rebalance supporting tasks if actual effort differs.
 
-## Parth: Q-learning and the shared training loop
+Checked items are implemented and verified locally, or explicitly confirmed in the conversation. Unchecked items remain to do or need confirmation. Partner progress outside this checkout is unknown; unchecked partner tasks do not imply no work has been done elsewhere. Software checks and mock data are not scientific experiment results.
 
-1. Implement `q_learning.py`: sparse Q-table, deterministic observation encoding, epsilon-greedy exploration, chronological episode updates, terminal masking, model save/load, and greedy evaluation with learning disabled.
-2. Implement `training.py`: collect complete episodes through an injected environment interface, then optionally pass their traces through a reward-transform function before updating the same learner. Use an identity transform for terminal rewards and plug in Pranav's hindsight transform later. Do not implement a second learner for hindsight.
-3. Prepare experiment configuration, training/validation/test seed manifests, and logging. Keep environment creation behind a factory so mock episodes work before integration.
-4. Add learner/training tests: update arithmetic, chronological order, no terminal bootstrap, exploration behavior, frozen evaluation, and unchanged behavior under the identity reward transform.
+The shared foundation and Parth's first four implementation tasks are in place: Q-learning, the basic training/evaluation loop, stream generation, and experiment configuration/logging. The local suite has 65 passing tests. The executable runner is verified end to end with a fake environment; live integration and real project results remain.
 
-Independent deliverable: a Q-learning package and training loop tested with handwritten transitions and a small fake environment, using the committed fixture. No import of Pranav's unfinished modules is required.
+## Parth
 
-## Pranav: hindsight credit and comparison policies
+- [x] Implement and test tabular Q-learning: exploration, chronological updates, terminal handling, frozen evaluation, and model save/load.
+- [x] Implement and test complete-episode training/evaluation with an injectable environment and reward-transform callback for hindsight credit.
+- [x] Implement and test seeded stream/quiz generation for both fixed and hidden-hot-key settings.
+- [x] Implement validated experiment configuration, epsilon scheduling, evaluation points, and disjoint training/validation/test seed manifests.
+- [x] Implement reproducibility metadata and structured metric/trial logging, with a run-preparation command.
+- [x] Build the executable experiment runner: fresh agents per method/seed, scheduled exploration, periodic validation, model saving, metric logging, and accurate completion/failure status.
+- [x] Verify the full runner independently with a fake environment: reproducible runs, matched manifests, frozen evaluation, and executable run/saved-model evaluation commands. Real modules still need connecting during shared integration.
 
-1. Implement `credit.py`: a pure `redistribute_credit(trace)` function returning new transitions with surviving-write credit. Replace terminal rewards, preserve episode reward sum, and leave observations/actions unchanged. This is a reward transform used with Parth's learner, not a separate RL algorithm implementation.
-2. Implement `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and the context seen-count rule. Fit query priority using training quizzes only, then freeze estimates.
-3. Add credit/baseline tests: repeated questions, all-incorrect quizzes, final-step writes, overwritten entries, correct write-step indexing, conservation, baseline update/eviction behavior, and policy bookkeeping reset.
-4. Provide a standalone baseline rollout adapter and documented examples using scripted observations or a fake environment. Baselines do not import Q-learning; credit relabeling does not import the live environment.
+## Pranav
 
-Independent deliverable: a pure hindsight reward transform and baseline policy package, each tested using fixtures and scripted inputs. No import of Parth's unfinished modules is required.
+- [ ] Implement `credit.py`: pure `redistribute_credit(trace)` returning new shared transitions with surviving-write credit, preserving total return and all nonreward fields.
+- [ ] Test repeated questions, all-incorrect quizzes, final-step writes, overwritten entries, provenance indexing, and reward conservation.
+- [ ] Implement `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and the context seen-count rule.
+- [ ] Test update/eviction rules, deterministic ties, bookkeeping reset, and training-only fitting/frozen evaluation for estimated priority.
+- [ ] Provide a standalone baseline rollout adapter, tested with scripted inputs or a fake environment; it must not import Q-learning.
+- [ ] Implement `memory.py`: slot writes, duplicate clearing, exact scoring, and write provenance using explicit facts/ground truth; no dependency on the random generator or learner is required.
+- [ ] Test memory capacity, missing versus stale answers, repeated writes, and surviving-write provenance.
 
-## Shared: environment, evaluation, and scientific analysis
+Independent endpoint: the reward-transform, baseline, and memory/scoring modules are independently tested against the documented records. The same Q-learning implementation is used for both feedback methods.
 
-The environment remains shared work. To keep this concrete without two people editing the same implementation, use separable supporting modules: Parth leads `stream.py` (seeded stream/quiz generation and both settings); Pranav leads `memory.py` (slot writes, duplicate clearing, scoring, and provenance). Each module accepts explicit data and can be tested independently. The thin Gymnasium adapter in `environment.py` combines them when ready; agree who is editing it before starting.
+## Shared
 
-Both members own the evaluation design, full experiment integration, statistical aggregation, plots, failure-case analysis, and final conclusions. Claim individual files or pull requests as work becomes available rather than assigning all research analysis to one person. Test metric/plotting functions using clearly labeled mock records until measured results exist.
+- [x] Set up the repository, Python scaffold, shared interfaces, sample trajectory, and contract tests.
+- [ ] Integrate the environment, learner, hindsight credit, and baselines; verify correct behavior and no hidden-information leakage.
+- [ ] Select settings on validation data, then run both settings across ten training seeds with matched test episodes and reproducible outputs.
+- [ ] Produce plots and statistical comparisons; analyze accuracy, learning speed, missing/stale errors, and failure cases.
+- [ ] Write and proofread the LaTeX report with at least ten citations, parameter-selection details, attribution, limitations, and required author information/links.
+- [ ] Create the five-minute unlisted video and verify the final code/package runs from a clean checkout; submit the report/package and separate individual contribution PDFs.
 
-Full experiments require both learning components, the environment, and baselines. That is an integration dependency, not a reason to wait before building or unit-testing either track. Review and rebalance supporting tasks if actual effort differs from this initial split.
-
-## Flexible working arrangement
-
-There are no dated checkpoints or required working hours. Each member can work whenever available, choose tasks within their track in any useful order, and share progress through commits or pull requests. The course submission deadline remains December 4 at 11:59 p.m.; confirm the Canvas timezone.
-
-The tracks are designed to be developed and tested independently. Use the exact shared data format and committed sample trajectory in [Independent development](independent_development.md). Neither member needs to wait for the other to implement their modules. Full live experiments need both tracks, so treat the final adapter, full experiment execution, and result interpretation as shared work rather than promising those are independent.
-
-Keep LoCoMo, LLM integration, and DQN deferred until the agreed core is complete. Report poor or negative results honestly.
-
-## Integration and review
-
-Use branches such as `parth/q-learning`, `parth/training`, `pranav/hindsight-credit`, and `pranav/baselines`. Each member owns the tests for their implementation; the other reviews them. Coordinate changes to the shared contract before merging.
-
-Before large runs, jointly verify: no quiz/hot-key/provenance leakage; identical held-out episodes across methods; equal training budgets and update order; terminal evaluation rewards; sensible fixed-priority performance near 0.9 over enough quizzes; and uncertainty computed across training seeds. A context score of 0.8 is a privileged known-hot-key reference, not an achievable score guarantee.
-
-Keep a brief factual contribution log per person as work happens. Later report/video ownership can be balanced against actual implementation effort; both must review the complete submission.
+Report setup remains deferred. The assignment deadline is December 4 at 11:59 p.m.; confirm the Canvas timezone. Detailed interfaces and experiment rules remain in the other project docs.

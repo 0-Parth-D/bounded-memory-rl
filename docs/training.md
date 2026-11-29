@@ -51,7 +51,7 @@ Do not continue an already-trained terminal agent to produce a supposedly indepe
 
 Both train/evaluate return a tuple of `EpisodeMetrics`, containing seed, steps, original episode return, accuracy, missing-answer rate, and stale-answer rate. These are per-episode records; they are not confidence intervals or cross-seed aggregates. Quiz outcomes, not redistributed rewards, determine metrics. Long-lived jobs may call the functions in batches rather than retain records for an entire run.
 
-The [experiment configuration/logging layer](experiments.md) provides an exploration schedule, seed manifests, run preparation CLI, provenance snapshots, and metric/trial recording. The current loop leaves epsilon as supplied; a caller applies the schedule through `agent.epsilon` between batches or one-episode calls. Validation selection, checkpoint cadence, and full multi-seed execution remain integration work. The complete live memory environment is still required for project results.
+The [experiment configuration/logging layer](experiments.md) provides an exploration schedule, seed manifests, provenance snapshots, and metric/trial recording. The [runner](runner.md) applies the schedule through `agent.epsilon` and handles multi-seed execution, periodic validation, checkpoints, and saved-model evaluation. Validation selection and the complete live memory environment are still required for project results.
 
 Run all current checks with:
 

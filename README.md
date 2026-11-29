@@ -23,7 +23,7 @@ Both learning variants use the same observations, Q-learning implementation, tra
 
 ## Status
 
-This repository contains a tabular Q-learning agent, complete-episode training and greedy evaluation functions, seeded fact/quiz generation for both settings, validated experiment configuration, disjoint seed manifests, structured run logging, typed shared interfaces, unit tests, and a GitHub Actions workflow. Memory/scoring operations, the live environment adapter, baselines, hindsight-credit function, and full experiment execution are **not implemented yet**. There are no measured experiment results. The core experiment requires no LLM or GPU.
+This repository contains a tabular Q-learning agent, training/evaluation functions, seeded stream generation, validated experiment configuration, seed manifests, structured logging, and an executable multi-seed runner with model saving and saved-model evaluation. The workflow is tested end to end with a labeled fake environment. Memory/scoring operations, the live environment adapter, baselines, and hindsight-credit function are **not implemented yet**. There are no measured project-domain results. The core experiment requires no LLM or GPU.
 
 ## Local setup
 
@@ -40,7 +40,20 @@ bounded-memory --setting context --generate-episode 42
 bounded-memory --experiment-config configs/smoke.json --prepare-run runs/smoke-001
 ```
 
-Run `python -m pytest -q` for the unit tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests. Experiment CLI commands will be documented when implemented.
+Run `python -m pytest -q` for the unit tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests.
+
+## Run the software smoke workflow
+
+```sh
+bounded-memory --run-experiment runs/runner-smoke-001 \
+  --experiment-config configs/smoke.json --smoke
+
+bounded-memory \
+  --evaluate-model runs/runner-smoke-001/checkpoints/terminal/run-000/episode-000100.json \
+  --evaluation-output runs/runner-smoke-eval-001 --smoke
+```
+
+Use new output directories for each invocation. The fake environment verifies execution and produces labeled software-test records, not project results. See [runner commands and live integration](docs/runner.md) for custom environment factories, hindsight callbacks, checkpoint layout, and final test evaluation.
 
 ## Q-learning agent
 

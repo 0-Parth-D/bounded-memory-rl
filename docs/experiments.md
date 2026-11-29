@@ -1,6 +1,6 @@
 # Experiment configuration and run logging
 
-This layer prepares reproducible settings and records. It does not supply the missing live memory environment, hindsight method, baselines, or measured results. The APIs can be used with any conforming injected environment when integration is ready.
+This layer prepares reproducible settings and records. The [executable runner](runner.md) connects these APIs to scheduled training, periodic validation, model saving, and completion/failure tracking, tested with a fake environment. The live memory environment, hindsight method, baselines, and measured project results remain separate work.
 
 ## Prepare a run
 
@@ -91,8 +91,8 @@ for e, episode_seed in enumerate(seeds.episode_seeds):
 
 The logger checks that the episode seed belongs to its claimed split, training episode counts fit the budget, original reward agrees with accuracy, outcome rates sum to one, and step counts match configured stream length. Test records are rejected before the final training budget. These checks cannot know whether parameter selection was genuinely frozen; the experiment procedure must enforce that.
 
-The first metric changes status to `running` with results available. No completion state is automatically claimed: a later full experiment orchestrator must verify that every required method/run/evaluation finished. The logger is for a single writing process and does not implement concurrent writers or resuming an interrupted run. Use separate directories for independent processes.
+The first metric changes status to `running` with records available. The runner verifies the expected metric count across methods/runs/evaluations before recording completion, and records failed/interrupted executions. Standalone logger calls do not automatically establish full experiment completion. The logger is for a single writing process and does not implement concurrent writers or resuming an interrupted run. Use separate directories for independent processes. Runner records include `data_kind` to distinguish project data from software-test data.
 
 After a real validation trial, call `log_validation_trial(trial_id=..., candidate=..., mean_accuracy=..., notes=...)` to append its candidate settings, validation score, and explanation to `validation_trials.jsonl`. This is a record of actual attempts; it does not perform hyperparameter search or count fictitious trials. Retain trial-level per-seed metrics as supporting evidence.
 
-Statistical intervals, learning-curve area, final setting selection, baseline fitting, and the full live experiment launcher remain shared integration/analysis work. Preparation and software test records are not scientific results.
+Statistical intervals, learning-curve area, final setting selection, baseline fitting, and connecting the live environment to the runner remain shared integration/analysis work. Preparation and software test records are not scientific results.

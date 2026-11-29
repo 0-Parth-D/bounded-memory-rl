@@ -58,15 +58,18 @@ def provenance(project_root: Union[str, Path]) -> dict:
 class RunLogger:
     """One new directory per run; preparation never claims a completed experiment."""
 
-    def __init__(self, directory: Path, config: ExperimentConfig, manifest: SeedManifest):
+    def __init__(self, directory: Path, config: ExperimentConfig, manifest: SeedManifest,
+                 data_kind: str = "unspecified"):
         self.directory = directory
         self.config = config
         self.manifest = manifest
         self._has_metrics = False
+        self.data_kind = data_kind
 
     @classmethod
     def create(cls, directory: Union[str, Path], config: ExperimentConfig, *,
-               project_root: Union[str, Path], manifest: Optional[SeedManifest] = None) -> "RunLogger":
+               project_root: Union[str, Path], manifest: Optional[SeedManifest] = None,
+               data_kind: str = "unspecified") -> "RunLogger":
         seeds = make_seed_manifest(config) if manifest is None else manifest
         seeds.validate(config)
         snapshot = provenance(project_root)
@@ -76,7 +79,17 @@ class RunLogger:
         (path / "seeds.json").write_text(_json(seeds.to_dict()))
         (path / "provenance.json").write_text(_json(snapshot))
         (path / "status.json").write_text(_json({"status": "prepared", "results_available": False}))
-        return cls(path, config, seeds)
+        return cls(path, config, seeds, data_kind)
+
+    def write_status(self, status: str, **details: Any) -> None:
+        if status not in ("running", "completed", "failed", "interrupted"):
+            raise ValueError("Unknown execution status")
+        metrics = self.directory / "metrics.jsonl"
+        record = {**details, "status": status, "data_kind": self.data_kind,
+                  "results_available": metrics.exists() and metrics.stat().st_size > 0}
+        temporary = self.directory / "status.json.tmp"
+        temporary.write_text(_json(record))
+        temporary.replace(self.directory / "status.json")
 
     def _append(self, filename: str, record: Mapping[str, Any]) -> None:
         encoded = json.dumps(dict(record), sort_keys=True, allow_nan=False)
@@ -115,13 +128,14 @@ class RunLogger:
             raise ValueError("Metrics must describe a complete episode with original quiz reward")
         self._append("metrics.jsonl", {
             **asdict(metrics), "method": method, "setting": self.config.environment.setting,
+            "data_kind": self.data_kind,
             "purpose": self.config.purpose, "split": split, "run_index": run_index,
             "training_seed": self.manifest.training[run_index].agent_seed,
             "training_episode": training_episode, "epsilon": epsilon,
             "table_size": table_size, "elapsed_seconds": elapsed_seconds,
         })
         if not self._has_metrics:
-            (self.directory / "status.json").write_text(_json({"status": "running", "results_available": True}))
+            self.write_status("running")
             self._has_metrics = True
 
     def log_validation_trial(self, *, trial_id: str, candidate: Mapping[str, Any],

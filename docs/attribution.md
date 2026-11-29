@@ -1,5 +1,7 @@
 # Attribution log
 
+The executable multi-seed runner, labeled fake smoke environment, model/metadata integrity checks, CLI commands, integration tests, and documentation were prepared with Codex assistance on November 28, 2026. Smoke outputs verify software execution only; they are not results for the proposed memory-management task. No actual hindsight algorithm was substituted by the runner.
+
 Experiment configuration, exploration scheduling, disjoint seed manifests, run provenance/metric/trial logging, the run-preparation CLI, tests, and documentation were prepared with Codex assistance on November 28, 2026. The smoke configuration is illustrative, not selected by validation; no tuning trials or experimental performance are claimed.
 
 The design is based on Parth Deshmukh and Pranav Daware's CSCE 642 project proposal (October 3, 2026) and literature survey (November 9, 2026). Cite these as prior coursework where relevant; their scientific references must also be cited directly in the final report.
