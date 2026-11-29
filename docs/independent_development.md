@@ -65,6 +65,8 @@ The fixture's final reward is 0.75; hindsight credit is `[0.5, 0.25, 0, 0, 0, 0,
 
 ## Parth can implement without Pranav
 
+Current status: the Q-learning agent, basic training/evaluation loop, seeded stream generator, experiment configuration/schedule, seed manifests, and run logging are implemented and tested. Live integration and scientific experiments remain. See [stream.md](stream.md) for generated-data records and [experiments.md](experiments.md) for configuration/logging integration.
+
 - Build `QLearningAgent.act(observation, explore=True) -> int`, `update_episode(transitions)`, and save/load. Pass learning settings and RNG explicitly at construction; do not hardcode claimed tuned values.
 - Build a training loop that accepts an environment factory and optional `reward_transform(trace) -> transitions`. The default transform returns the original transitions. Use a fake environment for collector tests until the real one is available.
 - Use handwritten transitions with known Q-values to verify update arithmetic, chronological order, and terminal masking. Use the shared fixture as an input example; it is not proof of learning performance.

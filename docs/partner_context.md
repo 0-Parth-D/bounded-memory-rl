@@ -6,7 +6,9 @@ Our CSCE 642 practice project is **Q-Learning for Bounded Memory Management**. I
 
 The research questions are whether tabular Q-learning can learn useful retention policies under delayed feedback, how it compares with simple replacement rules, and whether assigning successful answers to earlier writes improves learning speed or introduces failure cases. An improvement is a hypothesis, not a promised result.
 
-The agreed scope comes from our October 3 proposal and November 9 literature survey. No scope changes have been agreed. The repository currently has configuration defaults, a package entry point, documentation, a shared sample trajectory, typed shared records/protocols, contract tests, and CI scaffolding. The environment, learning algorithms, baselines, and actual experiments are not implemented. There are no measured project results yet.
+The agreed scope comes from our October 3 proposal and November 9 literature survey. No scope changes have been agreed. The repository currently has validated configuration, a package entry point, documentation, a shared sample trajectory, typed shared records/protocols, a tested tabular Q-learning agent, training/evaluation functions, seeded stream generation, and CI scaffolding. Memory/scoring, the live environment adapter, baselines, hindsight-credit function, and full experiments are not implemented. There are no measured project results yet. See [agent usage](q_learning.md), [training integration](training.md), and [generation API](stream.md) for the implemented APIs. The training callback already accepts your future hindsight function.
+
+The [experiment configuration/logging layer](experiments.md) also provides a validated learning configuration and exploration schedule, disjoint manifests, run provenance, metric records, and validation-trial logging. The preparation CLI creates input/provenance files only. Its smoke defaults have not been tuned; no scientific run is claimed.
 
 ## What one episode does
 

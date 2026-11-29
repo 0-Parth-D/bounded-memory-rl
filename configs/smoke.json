@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "purpose": "smoke",
+  "parameter_selection": "Illustrative values for wiring and runtime checks only; no validation tuning has been performed. Select and document final settings using separate validation episodes.",
+  "environment": {
+    "setting": "fixed"
+  },
+  "learning": {
+    "alpha": 0.5,
+    "gamma": 1.0,
+    "exploration": {
+      "initial": 1.0,
+      "minimum": 0.05,
+      "decay": 0.99
+    }
+  },
+  "master_seed": 642,
+  "training_runs": 2,
+  "training_episodes": 100,
+  "validation_episodes": 20,
+  "test_episodes": 20,
+  "evaluation_interval": 25
+}
