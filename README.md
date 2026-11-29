@@ -23,7 +23,7 @@ Both learning variants use the same observations, Q-learning implementation, tra
 
 ## Status
 
-This repository currently contains a Python package scaffold, initial environment configuration, typed shared interfaces, a sample episode trajectory, contract tests, and a GitHub Actions workflow. The environment, agents, experiments, and results are **not implemented yet**. The configuration command below works; it does not train a policy. The core experiment requires no LLM or GPU.
+This repository contains a tabular Q-learning agent, training/evaluation functions, seeded stream generation, validated experiment configuration, seed manifests, structured logging, and an executable multi-seed runner with model saving and saved-model evaluation. The workflow is tested end to end with a labeled fake environment. Memory/scoring operations, the live environment adapter, baselines, and hindsight-credit function are **not implemented yet**. There are no measured project-domain results. The core experiment requires no LLM or GPU.
 
 ## Local setup
 
@@ -36,15 +36,41 @@ python -m pip install --upgrade pip
 python -m pip install -e '.[dev]'
 bounded-memory --setting fixed --show-config
 bounded-memory --setting context --show-config
+bounded-memory --setting context --generate-episode 42
+bounded-memory --experiment-config configs/smoke.json --prepare-run runs/smoke-001
 ```
 
-Run `python -m pytest -q` for the shared contract tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests. Training and evaluation commands will be documented when implemented.
+Run `python -m pytest -q` for the unit tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests.
+
+## Run the software smoke workflow
+
+```sh
+bounded-memory --run-experiment runs/runner-smoke-001 \
+  --experiment-config configs/smoke.json --smoke
+
+bounded-memory \
+  --evaluate-model runs/runner-smoke-001/checkpoints/terminal/run-000/episode-000100.json \
+  --evaluation-output runs/runner-smoke-eval-001 --smoke
+```
+
+Use new output directories for each invocation. The fake environment verifies execution and produces labeled software-test records, not project results. See [runner commands and live integration](docs/runner.md) for custom environment factories, hindsight callbacks, checkpoint layout, and final test evaluation.
+
+## Q-learning agent
+
+The learner consumes shared `Transition` records and has no dependency on the environment or hindsight implementation. See [agent usage and behavior](docs/q_learning.md) for examples, tie-breaking rules, and persistence details.
+
+The [training and evaluation API](docs/training.md) accepts an environment factory and an optional post-episode reward transform. It is tested with fake environments, so learner and callback development can proceed independently of the live environment.
+
+The [stream generator](docs/stream.md) produces immutable facts, quizzes, and ground truth without depending on actions or memory logic. The `--generate-episode SEED` command prints simulator data as JSON; it does not run a policy or produce experimental results.
+
+The [experiment configuration and logging layer](docs/experiments.md) saves resolved settings, separate seed splits, code/dependency provenance, and structured metric/trial records. `--prepare-run` only prepares a new directory; it does not train. The smoke configuration is illustrative and has not been tuned.
 
 ## Project structure
 
 ```text
-src/bounded_memory/       Package entry point, configuration, and shared contracts
-tests/                   Contract tests and sample episode data
+src/bounded_memory/       Configuration, shared contracts, learner, training, and generation
+configs/                 Versioned experiment inputs
+tests/                   Unit/integration tests and sample episode data
 docs/                    Implementation specifications and background documentation
 .github/workflows/       Automated package and test checks
 ```

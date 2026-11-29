@@ -1,8 +1,18 @@
 # Attribution log
 
+The executable multi-seed runner, labeled fake smoke environment, model/metadata integrity checks, CLI commands, integration tests, and documentation were prepared with Codex assistance on November 28, 2026. Smoke outputs verify software execution only; they are not results for the proposed memory-management task. No actual hindsight algorithm was substituted by the runner.
+
+Experiment configuration, exploration scheduling, disjoint seed manifests, run provenance/metric/trial logging, the run-preparation CLI, tests, and documentation were prepared with Codex assistance on November 28, 2026. The smoke configuration is illustrative, not selected by validation; no tuning trials or experimental performance are claimed.
+
 The design is based on Parth Deshmukh and Pranav Daware's CSCE 642 project proposal (October 3, 2026) and literature survey (November 9, 2026). Cite these as prior coursework where relevant; their scientific references must also be cited directly in the final report.
 
 Initial package scaffold, configuration defaults, collaboration plan, and draft implementation contract were prepared with Codex assistance on November 28, 2026. The team must review the generated material and follow the course's AI-use policy.
+
+Shared contracts and tabular Q-learning implementation, tests, and usage documentation were also prepared with Codex assistance on November 28, 2026. The learner implements the standard Q-learning update discussed in the proposal/survey; this is not a newly proposed learning algorithm. No third-party algorithm source was copied into this implementation. Review the code and credit the original algorithm in the final report.
+
+The complete-episode training/evaluation loop, fake-environment integration tests, and associated documentation were prepared with Codex assistance on November 28, 2026. Fake-environment outcomes are software checks, not measured project results.
+
+Seeded fact/quiz generation, configuration validation, CLI export, generator tests, and documentation were prepared with Codex assistance on November 28, 2026, implementing the team's prior proposal. Distribution checks are software verification, not policy-performance experiments.
 
 No third-party algorithm source code has been incorporated at scaffold creation. NumPy, Gymnasium, Matplotlib, and pytest are declared dependencies; final dependency versions must be recorded after successful installation and experiment validation. Dependency declarations alone are not a verified reproducible environment.
 

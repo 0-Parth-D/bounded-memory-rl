@@ -1,6 +1,6 @@
 # Shared implementation contract
 
-This is the initial integration agreement, based on the submitted proposal. Review any ambiguity together before changing behavior. Shared data records and callable protocols are implemented in `src/bounded_memory/contracts.py`; the environment and learning modules remain implementation targets. See [independent_development.md](independent_development.md) for imports and usage. Preserve schema version 1 and review changes together.
+This is the integration agreement, based on the submitted proposal. Review any ambiguity together before changing behavior. Shared data records and callable protocols are implemented in `src/bounded_memory/contracts.py`; Q-learning, basic training/evaluation, and stream generation are also implemented. The memory/scoring and live environment adapter remain implementation targets. See [independent_development.md](independent_development.md) for shared imports and [stream.md](stream.md) for generated-data records. Preserve schema version 1 and review changes together.
 
 ## Episode generation and action semantics
 
