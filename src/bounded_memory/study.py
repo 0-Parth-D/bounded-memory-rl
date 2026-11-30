@@ -17,7 +17,7 @@ import json
 import math
 from pathlib import Path
 import time
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -78,12 +78,14 @@ def decay_for(fraction: float, budget: int) -> float:
 
 
 def make_config(setting: str, alpha: float, fraction: float, *, purpose: str, runs: int,
-                master_seed: int, interval: int, test_episodes: int, note: str) -> ExperimentConfig:
+                master_seed: int, interval: int, test_episodes: int, note: str,
+                training_episodes: Optional[int] = None) -> ExperimentConfig:
+    budget = TRAINING_EPISODES if training_episodes is None else training_episodes
     return ExperimentConfig(
         environment=EnvironmentConfig(setting=setting),
         learning=LearningConfig(alpha=alpha, exploration=ExplorationSchedule(
-            EPSILON_INITIAL, EPSILON_MINIMUM, decay_for(fraction, TRAINING_EPISODES))),
-        master_seed=master_seed, training_runs=runs, training_episodes=TRAINING_EPISODES,
+            EPSILON_INITIAL, EPSILON_MINIMUM, decay_for(fraction, budget))),
+        master_seed=master_seed, training_runs=runs, training_episodes=budget,
         validation_episodes=VALIDATION_EPISODES, test_episodes=test_episodes,
         evaluation_interval=interval, purpose=purpose, parameter_selection=note,
     )
@@ -148,6 +150,56 @@ def tune(setting: str, output: Path) -> dict:
     _write_json(output / "selected.json", summary)
     _write_json(ROOT / "configs" / "selected" / f"{setting}.json", summary)
     return summary
+
+
+# --------------------------------------------------------------------------- supplementary checks
+def _final_validation(directory: Path, budget: int) -> List[float]:
+    rows = [r for r in _read_jsonl(directory / "metrics.jsonl")
+            if r["split"] == "validation" and r["training_episode"] == budget]
+    runs = sorted({r["run_index"] for r in rows})
+    return [float(np.mean([r["accuracy"] for r in rows if r["run_index"] == i])) for i in runs]
+
+
+def boundary(setting: str, output: Path) -> None:
+    """Terminal's selected alpha (0.5) was the grid maximum: try 0.8 and 1.0 on the
+    same tuning seeds/budget. Validation only; logged, not used for selection."""
+    output.mkdir(parents=True, exist_ok=False)
+    for alpha in (0.8, 1.0):
+        for fraction in DECAY_FRACTIONS:
+            config = make_config(setting, alpha, fraction, purpose="pilot", runs=TUNING_RUNS,
+                                 master_seed=TUNING_MASTER_SEED, interval=TRAINING_EPISODES,
+                                 test_episodes=1, note="Grid-boundary check; validation only.")
+            directory = _learn(config, "terminal", output / f"terminal-a{alpha}-f{fraction}", include_test=False)
+            record = {"setting": setting, "method": "terminal", "alpha": alpha, "epsilon_decay_fraction": fraction,
+                      "mean_final_validation_accuracy": float(np.mean(_final_validation(directory, TRAINING_EPISODES)))}
+            print(json.dumps(record), flush=True)
+            with (output / "boundary_check.jsonl").open("a") as handle:
+                handle.write(json.dumps(record) + "\n")
+
+
+BUDGETS = (30000, 100000, 200000)
+BUDGET_RUNS = 3
+BUDGET_MASTER_SEED = 777
+
+
+def budget(setting: str, output: Path) -> None:
+    """Is learning budget-limited? Selected settings, longer training, validation only.
+    Epsilon reaches its minimum at the same fraction of each budget."""
+    selected = json.loads((ROOT / "configs" / "selected" / f"{setting}.json").read_text())["selected"]
+    output.mkdir(parents=True, exist_ok=False)
+    for method in ("terminal", "hindsight_loss"):
+        choice = selected[method]
+        for episodes in BUDGETS:
+            config = make_config(setting, choice["alpha"], choice["epsilon_decay_fraction"], purpose="pilot",
+                                 runs=BUDGET_RUNS, master_seed=BUDGET_MASTER_SEED, interval=episodes,
+                                 test_episodes=1, note="Budget check; validation only.", training_episodes=episodes)
+            directory = _learn(config, method, output / f"{method}-{episodes}", include_test=False)
+            per_run = _final_validation(directory, episodes)
+            record = {"setting": setting, "method": method, "training_episodes": episodes,
+                      "validation_accuracy": t_interval(per_run), "per_run": per_run}
+            print(json.dumps(record), flush=True)
+            with (output / "budget_check.jsonl").open("a") as handle:
+                handle.write(json.dumps(record) + "\n")
 
 
 # --------------------------------------------------------------------------- final
@@ -278,8 +330,12 @@ def report(runs: Path, output: Path) -> dict:
                             "validation_accuracy": t_interval(per["validation"]["accuracy"])}
             axis.axhline(result[name]["validation_accuracy"][0], color="gray",
                          linestyle=baseline_styles.get(name, ":"), linewidth=1)
-            axis.annotate(name, (TRAINING_EPISODES, result[name]["validation_accuracy"][0]), fontsize=7,
-                          color="gray", xytext=(3, 0), textcoords="offset points", va="center")
+            if name in ("priority", "seen_count"):
+                axis.annotate(name, (TRAINING_EPISODES, result[name]["validation_accuracy"][0]), fontsize=7,
+                              color="gray", xytext=(3, 0), textcoords="offset points", va="center")
+        naive = np.mean([result[n]["validation_accuracy"][0] for n in ("random", "fifo", "recency")])
+        axis.annotate("random / FIFO /\nrecency", (TRAINING_EPISODES, naive), fontsize=7, color="gray",
+                      xytext=(3, -8), textcoords="offset points", va="center")
         reference = 0.9 if setting == "fixed" else 0.8
         axis.axhline(reference, color="black", linewidth=0.8)
         axis.annotate(f"reference {reference}", (0, reference), fontsize=7, xytext=(2, 3),
@@ -330,16 +386,20 @@ def report(runs: Path, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("tune", "final", "report"))
+    parser.add_argument("command", choices=("tune", "final", "report", "boundary", "budget"))
     parser.add_argument("--setting", choices=SETTINGS)
     parser.add_argument("--runs", default=str(ROOT / "runs"))
     parser.add_argument("--artifacts", default=str(ROOT / "artifacts"))
     args = parser.parse_args()
     runs = Path(args.runs)
-    if args.command in ("tune", "final") and not args.setting:
+    if args.command != "report" and not args.setting:
         parser.error("--setting is required")
     if args.command == "tune":
         tune(args.setting, runs / f"tune-{args.setting}")
+    elif args.command == "boundary":
+        boundary(args.setting, runs / f"boundary-{args.setting}")
+    elif args.command == "budget":
+        budget(args.setting, runs / f"budget-{args.setting}")
     elif args.command == "final":
         final(args.setting, runs / f"final-{args.setting}")
     else:

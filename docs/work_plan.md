@@ -32,10 +32,13 @@ Independent endpoint: the reward-transform, baseline, and memory/scoring modules
 
 ## Shared
 
+Integration, tuning, final runs and analysis are on branch `pranav/integration`; see [results.md](results.md). The report and video remain.
+
+
 - [x] Set up the repository, Python scaffold, shared interfaces, sample trajectory, and contract tests.
-- [ ] Integrate the environment, learner, hindsight credit, and baselines; verify correct behavior and no hidden-information leakage.
-- [ ] Select settings on validation data, then run both settings across ten training seeds with matched test episodes and reproducible outputs.
-- [ ] Produce plots and statistical comparisons; analyze accuracy, learning speed, missing/stale errors, and failure cases.
+- [x] Integrate the environment, learner, hindsight credit, and baselines; verify correct behavior and no hidden-information leakage.
+- [x] Select settings on validation data, then run both settings across ten training seeds with matched test episodes and reproducible outputs.
+- [x] Produce plots and statistical comparisons; analyze accuracy, learning speed, missing/stale errors, and failure cases.
 - [ ] Write and proofread the LaTeX report with at least ten citations, parameter-selection details, attribution, limitations, and required author information/links.
 - [ ] Create the five-minute unlisted video and verify the final code/package runs from a clean checkout; submit the report/package and separate individual contribution PDFs.
 
