@@ -24,7 +24,39 @@ Both learning variants use the same observations, Q-learning implementation, tra
 
 ## Status
 
-All core modules are implemented and tested: seeded stream, memory/scoring, Gymnasium `MemoryEnv`, tabular Q-learning, both credit transforms, five baselines, the multi-seed runner, and the study pipeline (tuning → final runs → plots/tables). Results from the final 10-seed runs are summarized in [docs/results.md](docs/results.md). Generated runs and figures live in `runs/` and `artifacts/` (git-ignored) and can be regenerated with the commands below.
+All core code is implemented and tested (118 tests), and the final 10-seed experiments have been run. Results are in [docs/results.md](docs/results.md). Generated runs and figures live in `runs/` and `artifacts/` (git-ignored) and can be regenerated with the commands below.
+
+### What has been done
+
+**Shared foundation (Parth and Pranav)**
+- Project proposal (Oct 3) and literature survey (Nov 9) that define the scope.
+- Repository scaffold, shared contracts (`contracts.py`: `Transition`, `EpisodeTrace`, validators), configuration defaults, CI checks, and the handcrafted sample trajectory.
+
+**Parth Deshmukh**
+- `stream.py`: seeded, action-independent generation of the 8-fact stream, quiz, and ground truth for both settings.
+- `q_learning.py`: tabular Q-learning agent (epsilon-greedy, chronological complete-episode updates, gamma = 1, save/load).
+- `training.py`: episode collection, training with a pluggable reward transform, and greedy evaluation.
+- `experiments.py`, `run_logging.py`: validated experiment configs, epsilon schedules, disjoint train/validation/test seed manifests, provenance (git commit, dependency versions), metric logging.
+- `runner.py`, `__main__.py`, `smoke.py`: multi-seed runner with periodic validation, checkpoints, saved-model evaluation, and a CLI.
+
+**Pranav Daware**
+- `memory.py`: two-slot memory, skip/write with duplicate clearing, exact quiz scoring (correct / missing / stale), and write provenance.
+- `credit.py`: hindsight write credit (`redistribute_credit`) and the loss-debit variant (`redistribute_credit_with_loss`), both return-conserving reward transforms.
+- `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and seen-count; choices documented in [docs/baseline_decisions.md](docs/baseline_decisions.md).
+- `rollout.py`: observation-only rollout and evaluation of baselines in any reset/step environment.
+
+**Integration and experiments (built on both tracks)**
+- `environment.py`: Gymnasium `MemoryEnv` joining the stream generator with the memory/scoring module.
+- `study.py`: validation grid search (72 logged trials), final runs (10 training seeds × 3 methods × 2 settings on one shared seed manifest), baselines on the same held-out episodes, grid-boundary and training-budget checks, learning-curve figure, and results table with 95% intervals across seeds.
+- Selected settings in `configs/selected/`; results, analysis, improvement ideas, and limitations in [docs/results.md](docs/results.md).
+
+**Headline result (test accuracy, 95% interval across 10 seeds):** loss-debit credit is the best learner (0.883 ± 0.012 fixed, 0.686 ± 0.006 context), ahead of terminal reward (0.759 ± 0.023, 0.617 ± 0.006). Plain write credit performs worse than terminal reward (0.448 ± 0.017, 0.516 ± 0.011). No learner beats the best hand-written rule (priority 0.899 fixed, seen-count 0.718 context).
+
+### Remaining
+
+- Conference-style LaTeX report (10+ references, error bars, parameter selection, attribution).
+- Five-minute unlisted video, linked near the start of the report.
+- Final clean-checkout check, project ZIP, and individual contribution PDFs.
 
 ## Local setup
 
