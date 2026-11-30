@@ -18,13 +18,15 @@ The shared foundation and Parth's first four implementation tasks are in place: 
 
 ## Pranav
 
-- [ ] Implement `credit.py`: pure `redistribute_credit(trace)` returning new shared transitions with surviving-write credit, preserving total return and all nonreward fields.
-- [ ] Test repeated questions, all-incorrect quizzes, final-step writes, overwritten entries, provenance indexing, and reward conservation.
-- [ ] Implement `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and the context seen-count rule.
-- [ ] Test update/eviction rules, deterministic ties, bookkeeping reset, and training-only fitting/frozen evaluation for estimated priority.
-- [ ] Provide a standalone baseline rollout adapter, tested with scripted inputs or a fake environment; it must not import Q-learning.
-- [ ] Implement `memory.py`: slot writes, duplicate clearing, exact scoring, and write provenance using explicit facts/ground truth; no dependency on the random generator or learner is required.
-- [ ] Test memory capacity, missing versus stale answers, repeated writes, and surviving-write provenance.
+- [x] Implement `credit.py`: pure `redistribute_credit(trace)` returning new shared transitions with surviving-write credit, preserving total return and all nonreward fields.
+- [x] Test repeated questions, all-incorrect quizzes, final-step writes, overwritten entries, provenance indexing, and reward conservation.
+- [x] Implement `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and the context seen-count rule.
+- [x] Test update/eviction rules, deterministic ties, bookkeeping reset, and training-only fitting/frozen evaluation for estimated priority.
+- [x] Provide a standalone baseline rollout adapter, tested with scripted inputs or a fake environment; it must not import Q-learning.
+- [x] Implement `memory.py`: slot writes, duplicate clearing, exact scoring, and write provenance using explicit facts/ground truth; no dependency on the random generator or learner is required.
+- [x] Test memory capacity, missing versus stale answers, repeated writes, and surviving-write provenance.
+
+Pranav's items are implemented and tested on branches `pranav/memory`, `pranav/hindsight-credit`, and `pranav/baselines` (rollout adapter in `rollout.py`), pending Parth's review. Ambiguous baseline choices are listed in [baseline_decisions.md](baseline_decisions.md).
 
 Independent endpoint: the reward-transform, baseline, and memory/scoring modules are independently tested against the documented records. The same Q-learning implementation is used for both feedback methods.
 
