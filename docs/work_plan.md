@@ -4,7 +4,7 @@ Both members work independently on their own schedules, review each other's chan
 
 Checked items are implemented and verified locally, or explicitly confirmed in the conversation. Unchecked items remain to do or need confirmation. Partner progress outside this checkout is unknown; unchecked partner tasks do not imply no work has been done elsewhere. Software checks and mock data are not scientific experiment results.
 
-The shared foundation and Parth's first four implementation tasks are in place: Q-learning, the basic training/evaluation loop, stream generation, and experiment configuration/logging. The local suite has 65 passing tests. The executable runner is verified end to end with a fake environment; live integration and real project results remain.
+All core modules are integrated and the local suite has 118 passing tests. Experimental results are documented in [results.md](results.md); the report, video, and final submission checks remain.
 
 ## Parth
 
@@ -18,22 +18,27 @@ The shared foundation and Parth's first four implementation tasks are in place: 
 
 ## Pranav
 
-- [ ] Implement `credit.py`: pure `redistribute_credit(trace)` returning new shared transitions with surviving-write credit, preserving total return and all nonreward fields.
-- [ ] Test repeated questions, all-incorrect quizzes, final-step writes, overwritten entries, provenance indexing, and reward conservation.
-- [ ] Implement `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and the context seen-count rule.
-- [ ] Test update/eviction rules, deterministic ties, bookkeeping reset, and training-only fitting/frozen evaluation for estimated priority.
-- [ ] Provide a standalone baseline rollout adapter, tested with scripted inputs or a fake environment; it must not import Q-learning.
-- [ ] Implement `memory.py`: slot writes, duplicate clearing, exact scoring, and write provenance using explicit facts/ground truth; no dependency on the random generator or learner is required.
-- [ ] Test memory capacity, missing versus stale answers, repeated writes, and surviving-write provenance.
+- [x] Implement `credit.py`: pure `redistribute_credit(trace)` returning new shared transitions with surviving-write credit, preserving total return and all nonreward fields.
+- [x] Test repeated questions, all-incorrect quizzes, final-step writes, overwritten entries, provenance indexing, and reward conservation.
+- [x] Implement `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and the context seen-count rule.
+- [x] Test update/eviction rules, deterministic ties, bookkeeping reset, and training-only fitting/frozen evaluation for estimated priority.
+- [x] Provide a standalone baseline rollout adapter, tested with scripted inputs or a fake environment; it must not import Q-learning.
+- [x] Implement `memory.py`: slot writes, duplicate clearing, exact scoring, and write provenance using explicit facts/ground truth; no dependency on the random generator or learner is required.
+- [x] Test memory capacity, missing versus stale answers, repeated writes, and surviving-write provenance.
+
+Pranav's items are implemented and tested on branches `pranav/memory`, `pranav/hindsight-credit`, and `pranav/baselines` (rollout adapter in `rollout.py`), pending Parth's review. Ambiguous baseline choices are listed in [baseline_decisions.md](baseline_decisions.md).
 
 Independent endpoint: the reward-transform, baseline, and memory/scoring modules are independently tested against the documented records. The same Q-learning implementation is used for both feedback methods.
 
 ## Shared
 
+Integration, tuning, final runs and analysis are on branch `pranav/integration`; see [results.md](results.md). The report and video remain.
+
+
 - [x] Set up the repository, Python scaffold, shared interfaces, sample trajectory, and contract tests.
-- [ ] Integrate the environment, learner, hindsight credit, and baselines; verify correct behavior and no hidden-information leakage.
-- [ ] Select settings on validation data, then run both settings across ten training seeds with matched test episodes and reproducible outputs.
-- [ ] Produce plots and statistical comparisons; analyze accuracy, learning speed, missing/stale errors, and failure cases.
+- [x] Integrate the environment, learner, hindsight credit, and baselines; verify correct behavior and no hidden-information leakage.
+- [x] Select settings on validation data, then run both settings across ten training seeds with matched test episodes and reproducible outputs.
+- [x] Produce plots and statistical comparisons; analyze accuracy, learning speed, missing/stale errors, and failure cases.
 - [ ] Write and proofread the LaTeX report with at least ten citations, parameter-selection details, attribution, limitations, and required author information/links.
 - [ ] Create the five-minute unlisted video and verify the final code/package runs from a clean checkout; submit the report/package and separate individual contribution PDFs.
 

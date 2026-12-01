@@ -17,13 +17,29 @@ Two settings are planned:
 
 - **Terminal-reward Q-learning:** intermediate rewards are zero; the final reward is quiz accuracy.
 - **Hindsight write credit:** after an episode, each correct answer credits the earlier write that supplied its surviving memory entry. These rewards replace terminal reward while preserving total episode return.
-- **Baselines:** random replacement, FIFO, update-aware recency, estimated query priority, and a seen-count rule for the context setting.
+- **Hindsight write credit with loss debit (added after pilot runs):** the same write credit, plus a return-conserving correction: a step that destroys an entry still holding the latest version of a quizzed key gives that answer's credit back to the original write (−1/N at the destroying step, +1/N at the write). Plain write credit never penalises such overwrites. See `redistribute_credit_with_loss` in `src/bounded_memory/credit.py`.
+- **Baselines:** random replacement, FIFO, update-aware recency, estimated query priority, and a seen-count rule for the context setting ([decisions](docs/baseline_decisions.md)).
 
-Both learning variants use the same observations, Q-learning implementation, training budget, and chronological update order. Planned evaluation uses matched held-out episodes and ten training seeds, reporting accuracy, learning curves, seed-level uncertainty, missing/stale answer rates, and Q-table coverage. Hindsight credit may help or hurt learning; no improvement is assumed. Compressed observations can be partially observable, so standard fully observable Q-learning convergence guarantees are not claimed.
+All three learners use the same observations, Q-learning implementation, training budget, and chronological update order. Learning rates and exploration schedules are selected separately for each method using the same validation grid and tuning budget. The results therefore compare separately tuned methods, rather than isolate reward redistribution at identical hyperparameters. Evaluation uses matched held-out episodes and ten training seeds, reporting accuracy, learning curves, seed-level uncertainty, missing/stale answer rates, and Q-table coverage. Compressed observations can be partially observable, so standard fully observable Q-learning convergence guarantees are not claimed.
 
 ## Status
 
-This repository contains a tabular Q-learning agent, training/evaluation functions, seeded stream generation, validated experiment configuration, seed manifests, structured logging, and an executable multi-seed runner with model saving and saved-model evaluation. The workflow is tested end to end with a labeled fake environment. Memory/scoring operations, the live environment adapter, baselines, and hindsight-credit function are **not implemented yet**. There are no measured project-domain results. The core experiment requires no LLM or GPU.
+All core code is implemented and tested (118 tests), and the final 10-seed experiments have been run. Results are in [docs/results.md](docs/results.md). Generated runs and figures live in `runs/` and `artifacts/` (git-ignored) and can be regenerated with the commands below.
+
+### What has been done
+
+- Seeded stream generation, two-slot memory/scoring, and a Gymnasium environment for both settings.
+- Tabular Q-learning, terminal and hindsight reward transforms, five replacement baselines, and reproducible training/evaluation.
+- Configuration validation, disjoint seed manifests, code/runtime provenance, structured logging, checkpoints, and CLI commands.
+- Validation grid search, ten-seed comparisons, supplementary checks, selected settings, plots, and statistical analysis documented in [the results](docs/results.md).
+
+**Headline result (test accuracy, 95% interval across 10 seeds):** loss-debit credit is the best learner (0.883 ± 0.012 fixed, 0.686 ± 0.006 context), ahead of terminal reward (0.759 ± 0.023, 0.617 ± 0.006). Plain write credit performs worse than terminal reward (0.448 ± 0.017, 0.516 ± 0.011). No learner beats the best hand-written rule (priority 0.899 fixed, seen-count 0.718 context).
+
+### Remaining
+
+- Conference-style LaTeX report (10+ references, error bars, parameter selection, attribution).
+- Five-minute unlisted video, linked near the start of the report.
+- Final clean-checkout check, project ZIP, and individual contribution PDFs.
 
 ## Local setup
 
@@ -41,6 +57,30 @@ bounded-memory --experiment-config configs/smoke.json --prepare-run runs/smoke-0
 ```
 
 Run `python -m pytest -q` for the unit tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests.
+
+## Reproduce the experiments
+
+From the repository root after the local setup above (about 25 minutes on a laptop CPU in total; no GPU):
+
+```sh
+python -m pytest -q                                          # all tests
+python -m bounded_memory.study tune  --setting fixed         # validation grid search, ~10 min
+python -m bounded_memory.study tune  --setting context
+python -m bounded_memory.study final --setting fixed         # 10 seeds x 3 methods + baselines
+python -m bounded_memory.study final --setting context
+python -m bounded_memory.study report                        # artifacts/learning_curves.png, results_table.md, summary.json
+```
+
+`tune` writes every trial to `runs/tune-SETTING/trials.jsonl` and the chosen settings to `configs/selected/SETTING.json` (committed). `final` reads those files, so it can be rerun without tuning again. Each method's run directory (`runs/final-SETTING/METHOD/`) holds the runner's config, seed manifest, provenance (git commit, dependency versions), per-episode metrics and checkpoints. All methods share one seed manifest. Baseline metrics on the same validation and test episodes are in `runs/final-SETTING/baselines.jsonl`. `tune` and `final` refuse to overwrite existing directories, so move or delete old `runs/` output first.
+
+The Gymnasium environment can also be used directly with the runner:
+
+```sh
+bounded-memory --run-experiment runs/live-001 --experiment-config configs/smoke.json \
+  --environment-factory bounded_memory.environment:make_environment
+```
+
+(`configs/smoke.json` has purpose `smoke`; it is fine for wiring checks but its values are not tuned.)
 
 ## Run the software smoke workflow
 
