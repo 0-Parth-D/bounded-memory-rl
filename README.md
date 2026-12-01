@@ -20,7 +20,7 @@ Two settings are planned:
 - **Hindsight write credit with loss debit (added after pilot runs):** the same write credit, plus a return-conserving correction: a step that destroys an entry still holding the latest version of a quizzed key gives that answer's credit back to the original write (−1/N at the destroying step, +1/N at the write). Plain write credit never penalises such overwrites. See `redistribute_credit_with_loss` in `src/bounded_memory/credit.py`.
 - **Baselines:** random replacement, FIFO, update-aware recency, estimated query priority, and a seen-count rule for the context setting ([decisions](docs/baseline_decisions.md)).
 
-Both learning variants use the same observations, Q-learning implementation, training budget, and chronological update order. Planned evaluation uses matched held-out episodes and ten training seeds, reporting accuracy, learning curves, seed-level uncertainty, missing/stale answer rates, and Q-table coverage. Hindsight credit may help or hurt learning; no improvement is assumed. Compressed observations can be partially observable, so standard fully observable Q-learning convergence guarantees are not claimed.
+All three learners use the same observations, Q-learning implementation, training budget, and chronological update order. Learning rates and exploration schedules are selected separately for each method using the same validation grid and tuning budget. The results therefore compare separately tuned methods, rather than isolate reward redistribution at identical hyperparameters. Evaluation uses matched held-out episodes and ten training seeds, reporting accuracy, learning curves, seed-level uncertainty, missing/stale answer rates, and Q-table coverage. Compressed observations can be partially observable, so standard fully observable Q-learning convergence guarantees are not claimed.
 
 ## Status
 
@@ -28,27 +28,10 @@ All core code is implemented and tested (118 tests), and the final 10-seed exper
 
 ### What has been done
 
-**Shared foundation (Parth and Pranav)**
-- Project proposal (Oct 3) and literature survey (Nov 9) that define the scope.
-- Repository scaffold, shared contracts (`contracts.py`: `Transition`, `EpisodeTrace`, validators), configuration defaults, CI checks, and the handcrafted sample trajectory.
-
-**Parth Deshmukh**
-- `stream.py`: seeded, action-independent generation of the 8-fact stream, quiz, and ground truth for both settings.
-- `q_learning.py`: tabular Q-learning agent (epsilon-greedy, chronological complete-episode updates, gamma = 1, save/load).
-- `training.py`: episode collection, training with a pluggable reward transform, and greedy evaluation.
-- `experiments.py`, `run_logging.py`: validated experiment configs, epsilon schedules, disjoint train/validation/test seed manifests, provenance (git commit, dependency versions), metric logging.
-- `runner.py`, `__main__.py`, `smoke.py`: multi-seed runner with periodic validation, checkpoints, saved-model evaluation, and a CLI.
-
-**Pranav Daware**
-- `memory.py`: two-slot memory, skip/write with duplicate clearing, exact quiz scoring (correct / missing / stale), and write provenance.
-- `credit.py`: hindsight write credit (`redistribute_credit`) and the loss-debit variant (`redistribute_credit_with_loss`), both return-conserving reward transforms.
-- `baselines.py`: random replacement, FIFO, update-aware recency, estimated query priority, and seen-count; choices documented in [docs/baseline_decisions.md](docs/baseline_decisions.md).
-- `rollout.py`: observation-only rollout and evaluation of baselines in any reset/step environment.
-
-**Integration and experiments (built on both tracks)**
-- `environment.py`: Gymnasium `MemoryEnv` joining the stream generator with the memory/scoring module.
-- `study.py`: validation grid search (72 logged trials), final runs (10 training seeds × 3 methods × 2 settings on one shared seed manifest), baselines on the same held-out episodes, grid-boundary and training-budget checks, learning-curve figure, and results table with 95% intervals across seeds.
-- Selected settings in `configs/selected/`; results, analysis, improvement ideas, and limitations in [docs/results.md](docs/results.md).
+- Seeded stream generation, two-slot memory/scoring, and a Gymnasium environment for both settings.
+- Tabular Q-learning, terminal and hindsight reward transforms, five replacement baselines, and reproducible training/evaluation.
+- Configuration validation, disjoint seed manifests, code/runtime provenance, structured logging, checkpoints, and CLI commands.
+- Validation grid search, ten-seed comparisons, supplementary checks, selected settings, plots, and statistical analysis documented in [the results](docs/results.md).
 
 **Headline result (test accuracy, 95% interval across 10 seeds):** loss-debit credit is the best learner (0.883 ± 0.012 fixed, 0.686 ± 0.006 context), ahead of terminal reward (0.759 ± 0.023, 0.617 ± 0.006). Plain write credit performs worse than terminal reward (0.448 ± 0.017, 0.516 ± 0.011). No learner beats the best hand-written rule (priority 0.899 fixed, seen-count 0.718 context).
 

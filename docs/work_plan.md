@@ -4,7 +4,7 @@ Both members work independently on their own schedules, review each other's chan
 
 Checked items are implemented and verified locally, or explicitly confirmed in the conversation. Unchecked items remain to do or need confirmation. Partner progress outside this checkout is unknown; unchecked partner tasks do not imply no work has been done elsewhere. Software checks and mock data are not scientific experiment results.
 
-The shared foundation and Parth's first four implementation tasks are in place: Q-learning, the basic training/evaluation loop, stream generation, and experiment configuration/logging. The local suite has 65 passing tests. The executable runner is verified end to end with a fake environment; live integration and real project results remain.
+All core modules are integrated and the local suite has 118 passing tests. Experimental results are documented in [results.md](results.md); the report, video, and final submission checks remain.
 
 ## Parth
 

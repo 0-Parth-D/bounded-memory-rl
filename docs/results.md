@@ -4,7 +4,7 @@ Real project results from `MemoryEnv`, not mock or smoke data. Regenerate with t
 
 ## Protocol
 
-- **Methods:** terminal-reward Q-learning, hindsight write credit, hindsight write credit with loss debit (added after pilots; see below), and five baselines. All three learners use Parth's `QLearningAgent` and `runner.run_experiment` unchanged (gamma = 1, epsilon-greedy, chronological updates). Only the reward transform differs.
+- **Methods:** terminal-reward Q-learning, hindsight write credit, hindsight write credit with loss debit (added after pilots; see below), and five baselines. All three learners use Parth's `QLearningAgent` and `runner.run_experiment` unchanged (gamma = 1, epsilon-greedy, chronological updates). Learning rates and exploration schedules are tuned separately per method using the same grid and tuning budget. These are comparisons of separately tuned methods, not an ablation that holds hyperparameters fixed while changing only rewards.
 - **Budget:** 30,000 training episodes per run. Epsilon decays from 1.0 to 0.05.
 - **Seeds:** 10 training seeds per method. All methods share one seed manifest (same training episodes per run index, same 500 validation and 2,000 test episodes). Test episodes were used only once, for the final policies.
 - **Evaluation:** greedy, learning off, original quiz reward. Learning curves use the validation episodes every 2,000 training episodes. Final numbers use test episodes.
@@ -48,7 +48,7 @@ Paired test-accuracy differences (mean ± 95% interval over seeds):
 | hindsight + loss − best baseline | −0.016 ± 0.012 (vs priority) | −0.032 ± 0.006 (vs seen-count) |
 | terminal − best baseline | −0.140 ± 0.023 | −0.101 ± 0.006 |
 
-Sanity checks: the priority baseline scores 0.899 in the fixed setting (theory 0.9) and 0.666 in context (theory ≈0.667). Every state visited by the greedy final policies on test episodes has a Q-table entry (coverage 1.0, checked independently), so the gaps are not caused by unseen states at test time. The total runtime of the final runs was about 1–1.5 minutes per method per setting.
+Sanity checks: the priority baseline scores 0.899 in the fixed setting (theory 0.9) and 0.666 in context (theory ≈0.667). On the first 300 test episodes per run, every decision state visited by each greedy final policy has a Q-table entry (sampled greedy-state coverage 1.0). This does not establish coverage of all 2,000 test episodes, of alternative actions, or of the full observation space; it cannot rule out insufficient training coverage as a contributor to the performance gaps. The total runtime of the final runs was about 1–1.5 minutes per method per setting.
 
 ## What the results say
 
