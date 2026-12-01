@@ -1,0 +1,104 @@
+[
+  {
+    "setting": "fixed",
+    "method": "terminal",
+    "metric_records": 400000,
+    "metrics_sha256": "ab01049f406eff83629bc11113202fcf8cce5cdbc25ae7132130a3c9cb4f6e7a",
+    "seeds_sha256": "77d887441bd486b9790c325496cb218ad0f180e82e2f4b511f147353b0c71378",
+    "execution": {
+      "data_kind": "project",
+      "environment_factory": "bounded_memory.environment:make_environment",
+      "format_version": 1,
+      "hindsight_transform": null,
+      "include_test": true,
+      "methods": [
+        "terminal"
+      ]
+    }
+  },
+  {
+    "setting": "fixed",
+    "method": "hindsight",
+    "metric_records": 400000,
+    "metrics_sha256": "46ce6df768af7177fc6ca1eb589e6fde0b4c34dfdc6ffab40aefbdaec75628c9",
+    "seeds_sha256": "77d887441bd486b9790c325496cb218ad0f180e82e2f4b511f147353b0c71378",
+    "execution": {
+      "data_kind": "project",
+      "environment_factory": "bounded_memory.environment:make_environment",
+      "format_version": 1,
+      "hindsight_transform": "bounded_memory.credit:redistribute_credit",
+      "include_test": true,
+      "methods": [
+        "hindsight"
+      ]
+    }
+  },
+  {
+    "setting": "fixed",
+    "method": "hindsight_loss",
+    "metric_records": 400000,
+    "metrics_sha256": "bdc7318167555504683775c8e0560465f59a01466d1fc1c9be5aefbef47c95fa",
+    "seeds_sha256": "77d887441bd486b9790c325496cb218ad0f180e82e2f4b511f147353b0c71378",
+    "execution": {
+      "data_kind": "project",
+      "environment_factory": "bounded_memory.environment:make_environment",
+      "format_version": 1,
+      "hindsight_transform": "bounded_memory.credit:redistribute_credit_with_loss",
+      "include_test": true,
+      "methods": [
+        "hindsight"
+      ]
+    }
+  },
+  {
+    "setting": "context",
+    "method": "terminal",
+    "metric_records": 400000,
+    "metrics_sha256": "65537ac05ffe840696b14850c02bf53e59ec4f7e2c27fcd0b4b56da4c49997bc",
+    "seeds_sha256": "77d887441bd486b9790c325496cb218ad0f180e82e2f4b511f147353b0c71378",
+    "execution": {
+      "data_kind": "project",
+      "environment_factory": "bounded_memory.environment:make_environment",
+      "format_version": 1,
+      "hindsight_transform": null,
+      "include_test": true,
+      "methods": [
+        "terminal"
+      ]
+    }
+  },
+  {
+    "setting": "context",
+    "method": "hindsight",
+    "metric_records": 400000,
+    "metrics_sha256": "81e1252375cdfcb9a49f4c1953ec1839302e37d5b5f4dd49e15f47147da71002",
+    "seeds_sha256": "77d887441bd486b9790c325496cb218ad0f180e82e2f4b511f147353b0c71378",
+    "execution": {
+      "data_kind": "project",
+      "environment_factory": "bounded_memory.environment:make_environment",
+      "format_version": 1,
+      "hindsight_transform": "bounded_memory.credit:redistribute_credit",
+      "include_test": true,
+      "methods": [
+        "hindsight"
+      ]
+    }
+  },
+  {
+    "setting": "context",
+    "method": "hindsight_loss",
+    "metric_records": 400000,
+    "metrics_sha256": "1f2b75df72969912f0187febb650499db15f16ae2ef669725fbe31ba3297a85a",
+    "seeds_sha256": "77d887441bd486b9790c325496cb218ad0f180e82e2f4b511f147353b0c71378",
+    "execution": {
+      "data_kind": "project",
+      "environment_factory": "bounded_memory.environment:make_environment",
+      "format_version": 1,
+      "hindsight_transform": "bounded_memory.credit:redistribute_credit_with_loss",
+      "include_test": true,
+      "methods": [
+        "hindsight"
+      ]
+    }
+  }
+]

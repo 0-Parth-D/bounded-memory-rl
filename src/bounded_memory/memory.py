@@ -19,6 +19,7 @@ OUTCOMES = ("correct", "missing", "stale")
 
 class FactLike(Protocol):
     """Anything with key/version/value, e.g. `bounded_memory.stream.Fact`."""
+
     key: int
     version: int
     value: int
@@ -57,8 +58,9 @@ def apply_action(slots: Slots, fact: FactLike, action: int, step: int) -> Slots:
     updated = list(slots)
     if updated[other] is not None and updated[other].key == fact.key:
         updated[other] = None
-    updated[destination] = SlotEntry(key=fact.key, version=fact.version,
-                                     value=fact.value, write_step=step)
+    updated[destination] = SlotEntry(
+        key=fact.key, version=fact.version, value=fact.value, write_step=step
+    )
     return (updated[0], updated[1])
 
 
@@ -78,8 +80,9 @@ def find_entry(slots: Slots, key: int) -> Slot:
     return None
 
 
-def score_quiz(final_slots: Slots, latest_facts: Mapping[int, Tuple[int, int]],
-               quiz_keys: Sequence[int]) -> Tuple[Tuple[str, ...], Tuple[Optional[int], ...]]:
+def score_quiz(
+    final_slots: Slots, latest_facts: Mapping[int, Tuple[int, int]], quiz_keys: Sequence[int]
+) -> Tuple[Tuple[str, ...], Tuple[Optional[int], ...]]:
     """Answer each question by exact lookup in final memory.
 
     `latest_facts[key]` is the true final `(version, value)` of each queryable key.

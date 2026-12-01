@@ -1,0 +1,14 @@
+{
+  "context": {
+    "paired_gain": 0.023443749999999996,
+    "half_width": 0.003092883076036222,
+    "interval_above_zero": true,
+    "baseline_gap": 0.009174999999999822
+  },
+  "fixed": {
+    "paired_gain": 0.007906250000000014,
+    "half_width": 0.006690098761941521,
+    "interval_above_zero": true,
+    "baseline_gap": 0.002987500000000032
+  }
+}

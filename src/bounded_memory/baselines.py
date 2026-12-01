@@ -159,7 +159,9 @@ class _PriorityRule:
         empty = _empty_slot(stored)
         if empty is not None:
             return empty + 1
-        victim = min((0, 1), key=lambda slot: (self._priority(stored[slot], observation), -stored[slot]))
+        victim = min(
+            (0, 1), key=lambda slot: (self._priority(stored[slot], observation), -stored[slot])
+        )
         if incoming_priority > self._priority(stored[victim], observation):
             return victim + 1
         return SKIP

@@ -1,0 +1,6 @@
+{"setting": "fixed", "method": "terminal", "training_episodes": 30000, "validation_accuracy": [0.7653333333333333, 0.09262562189459844], "per_run": [0.729, 0.8035, 0.7635]}
+{"setting": "fixed", "method": "terminal", "training_episodes": 100000, "validation_accuracy": [0.8066666666666666, 0.17065402402774188], "per_run": [0.7475, 0.7905, 0.882]}
+{"setting": "fixed", "method": "terminal", "training_episodes": 200000, "validation_accuracy": [0.8450000000000001, 0.09282253563296641], "per_run": [0.879, 0.805, 0.851]}
+{"setting": "fixed", "method": "hindsight_loss", "training_episodes": 30000, "validation_accuracy": [0.8801666666666668, 0.018185514066451615], "per_run": [0.888, 0.8735, 0.879]}
+{"setting": "fixed", "method": "hindsight_loss", "training_episodes": 100000, "validation_accuracy": [0.8518333333333333, 0.08659917420523006], "per_run": [0.892, 0.8295, 0.834]}
+{"setting": "fixed", "method": "hindsight_loss", "training_episodes": 200000, "validation_accuracy": [0.855, 0.10820426620209277], "per_run": [0.903, 0.844, 0.818]}

@@ -26,8 +26,9 @@ def redistribute_credit(trace: EpisodeTrace) -> Tuple[Transition, ...]:
     for outcome, write_step in zip(trace.question_outcomes, trace.correct_write_steps):
         if outcome == "correct":
             rewards[write_step] += share
-    return tuple(replace(transition, reward=reward)
-                 for transition, reward in zip(trace.transitions, rewards))
+    return tuple(
+        replace(transition, reward=reward) for transition, reward in zip(trace.transitions, rewards)
+    )
 
 
 def redistribute_credit_with_loss(trace: EpisodeTrace) -> Tuple[Transition, ...]:
@@ -66,9 +67,14 @@ def redistribute_credit_with_loss(trace: EpisodeTrace) -> Tuple[Transition, ...]
         writers[slot] = step
         kept = {(after[0], after[1]), (after[2], after[3])}
         for key, version, written in held:
-            if (key in questions and version == latest[key]
-                    and (key, version) not in kept and written is not None):
+            if (
+                key in questions
+                and version == latest[key]
+                and (key, version) not in kept
+                and written is not None
+            ):
                 rewards[written] += share * questions[key]
                 rewards[step] -= share * questions[key]
-    return tuple(replace(transition, reward=reward)
-                 for transition, reward in zip(trace.transitions, rewards))
+    return tuple(
+        replace(transition, reward=reward) for transition, reward in zip(trace.transitions, rewards)
+    )

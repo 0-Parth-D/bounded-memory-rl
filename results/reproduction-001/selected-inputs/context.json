@@ -1,0 +1,78 @@
+{
+  "grid": {
+    "alpha": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "epsilon_decay_fraction": [
+      0.25,
+      0.5,
+      0.9
+    ],
+    "epsilon_initial": 1.0,
+    "epsilon_minimum": 0.05
+  },
+  "selected": {
+    "hindsight": {
+      "alpha": 0.05,
+      "epsilon_decay": 0.999889053107893,
+      "epsilon_decay_fraction": 0.9,
+      "mean_final_validation_accuracy": 0.5238333333333333,
+      "method": "hindsight",
+      "per_run_validation_accuracy": [
+        0.5245,
+        0.5295,
+        0.5175
+      ],
+      "runs": 3,
+      "seconds": 19.92,
+      "setting": "context",
+      "training_episodes": 30000,
+      "trial_id": "hindsight-a0.05-f0.9",
+      "validation_episodes": 500
+    },
+    "hindsight_loss": {
+      "alpha": 0.05,
+      "epsilon_decay": 0.999889053107893,
+      "epsilon_decay_fraction": 0.9,
+      "mean_final_validation_accuracy": 0.6835,
+      "method": "hindsight_loss",
+      "per_run_validation_accuracy": [
+        0.676,
+        0.6965,
+        0.678
+      ],
+      "runs": 3,
+      "seconds": 23.13,
+      "setting": "context",
+      "training_episodes": 30000,
+      "trial_id": "hindsight_loss-a0.05-f0.9",
+      "validation_episodes": 500
+    },
+    "terminal": {
+      "alpha": 0.5,
+      "epsilon_decay": 0.999889053107893,
+      "epsilon_decay_fraction": 0.9,
+      "mean_final_validation_accuracy": 0.6136666666666667,
+      "method": "terminal",
+      "per_run_validation_accuracy": [
+        0.6305,
+        0.6195,
+        0.591
+      ],
+      "runs": 3,
+      "seconds": 17.44,
+      "setting": "context",
+      "training_episodes": 30000,
+      "trial_id": "terminal-a0.5-f0.9",
+      "validation_episodes": 500
+    }
+  },
+  "selection_rule": "highest mean final validation accuracy over 3 runs; ties keep the first in grid order",
+  "setting": "context",
+  "total_trials": 36,
+  "trials_per_method": 12,
+  "tuning_master_seed": 20261130
+}

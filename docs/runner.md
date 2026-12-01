@@ -42,7 +42,7 @@ bounded-memory --run-experiment runs/live-001 \
   --environment-factory your_module:make_environment
 ```
 
-`your_module` and `configs/selected.json` are placeholders for future live integration and validated settings. The callable receives the resolved environment configuration. It must return the shared reset/step interface with terminal `EpisodeTrace` metadata. The runner supplies explicit seeds; each episode gets a fresh environment, which is closed if it exposes `close()`.
+`your_module` and `configs/selected.json` illustrate the injection boundary. The actual factory is now `bounded_memory.environment:make_environment`; `study.py` constructs complete final-run configs from the selected-setting summaries. Those summary JSON files are not directly loadable as `--experiment-config`. The callable receives the resolved environment configuration. It must return the shared reset/step interface with terminal `EpisodeTrace` metadata. The runner supplies explicit seeds; each episode gets a fresh environment, which is closed if it exposes `close()`.
 
 For a matched comparison once hindsight is implemented:
 
@@ -77,4 +77,4 @@ The configured stream length is also the per-episode collection limit, so an ada
 
 Tests exercise multi-seed execution, initial/periodic/final validation, scheduled exploration, fresh matched agents across methods, deterministic models/metrics, failure and interruption records, saved-model evaluation, checkpoint integrity, frozen action RNG/Q-table, CLI commands, and context-shaped observations. A stub identity callback is used only to test the two-method plumbing; it is not a hindsight-credit implementation.
 
-No measured project-domain accuracy or hyperparameter tuning has been performed. The live environment, actual hindsight method, baselines, scientific analysis, and report remain required.
+The live environment, hindsight methods, baselines, and study pipeline are now integrated. Both final studies, the complete validation grid, and supplementary checks have been independently regenerated; see [the evidence](../results/reproduction-001/README.md). The report, video, and final submission work remain.

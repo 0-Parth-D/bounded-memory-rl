@@ -1,0 +1,6 @@
+{"setting": "context", "method": "terminal", "alpha": 0.8, "epsilon_decay_fraction": 0.25, "mean_final_validation_accuracy": 0.5648333333333334}
+{"setting": "context", "method": "terminal", "alpha": 0.8, "epsilon_decay_fraction": 0.5, "mean_final_validation_accuracy": 0.5751666666666667}
+{"setting": "context", "method": "terminal", "alpha": 0.8, "epsilon_decay_fraction": 0.9, "mean_final_validation_accuracy": 0.5653333333333334}
+{"setting": "context", "method": "terminal", "alpha": 1.0, "epsilon_decay_fraction": 0.25, "mean_final_validation_accuracy": 0.528}
+{"setting": "context", "method": "terminal", "alpha": 1.0, "epsilon_decay_fraction": 0.5, "mean_final_validation_accuracy": 0.5468333333333334}
+{"setting": "context", "method": "terminal", "alpha": 1.0, "epsilon_decay_fraction": 0.9, "mean_final_validation_accuracy": 0.5391666666666667}

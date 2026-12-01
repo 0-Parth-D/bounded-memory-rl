@@ -13,13 +13,19 @@ Only the public observation tuple is returned from reset/step. The completed
 from typing import Any, Dict, List, Optional, Tuple
 
 import gymnasium as gym
-from gymnasium import spaces
 import numpy as np
+from gymnasium import spaces
 
 from bounded_memory.config import EnvironmentConfig
 from bounded_memory.contracts import EpisodeTrace, Observation, Transition, validate_trace
 from bounded_memory.memory import (
-    EMPTY, EMPTY_SLOTS, Slots, accuracy, apply_action, score_quiz, slots_observation_part,
+    EMPTY,
+    EMPTY_SLOTS,
+    Slots,
+    accuracy,
+    apply_action,
+    score_quiz,
+    slots_observation_part,
 )
 from bounded_memory.stream import QUERYABLE_KEYS, GeneratedEpisode, generate_episode
 
@@ -60,11 +66,12 @@ class MemoryEnv(gym.Env):
         return observation
 
     # -- gymnasium API -----------------------------------------------------
-    def reset(self, *, seed: Optional[int] = None,
-              options: Optional[Dict[str, Any]] = None) -> Tuple[Observation, Dict[str, Any]]:
+    def reset(
+        self, *, seed: Optional[int] = None, options: Optional[Dict[str, Any]] = None
+    ) -> Tuple[Observation, Dict[str, Any]]:
         super().reset(seed=seed)
         if seed is None:  # still reproducible from gymnasium's own seeding
-            seed = int(self.np_random.integers(0, 2 ** 63 - 1))
+            seed = int(self.np_random.integers(0, 2**63 - 1))
         self._episode = generate_episode(self.config, seed=seed)
         self._index = 0
         self._slots: Slots = EMPTY_SLOTS
@@ -94,8 +101,9 @@ class MemoryEnv(gym.Env):
         next_observation = self._observation()
         self._rows.append(Transition(observation, action, reward, next_observation, terminated))
         if terminated:
-            trace = EpisodeTrace(self.config.setting, tuple(self._rows), self._episode.quiz_keys,
-                                 outcomes, steps)
+            trace = EpisodeTrace(
+                self.config.setting, tuple(self._rows), self._episode.quiz_keys, outcomes, steps
+            )
             validate_trace(trace)
             info["episode_trace"] = trace
         return next_observation, reward, terminated, False, info

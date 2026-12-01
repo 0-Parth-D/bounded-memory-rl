@@ -4,25 +4,21 @@ Factories and shared protocols keep this independent of the real environment
 and hindsight implementation. Factories return a fresh environment per episode.
 """
 
-from dataclasses import dataclass
 from typing import Callable, Iterable, Tuple
 
 from bounded_memory.contracts import (
-    Environment, EpisodeTrace, Learner, RewardTransform, Transition,
-    identity_rewards, validate_reward_transform, validate_trace,
+    Environment,
+    EpisodeTrace,
+    Learner,
+    RewardTransform,
+    Transition,
+    identity_rewards,
+    validate_reward_transform,
+    validate_trace,
 )
+from bounded_memory.metrics import EpisodeMetrics, episode_metrics
 
 EnvironmentFactory = Callable[[], Environment]
-
-
-@dataclass(frozen=True)
-class EpisodeMetrics:
-    seed: int
-    steps: int
-    episode_return: float
-    accuracy: float
-    missing_rate: float
-    stale_rate: float
 
 
 def _seed(seed: int) -> None:
@@ -35,8 +31,9 @@ def _step_limit(max_steps: int) -> None:
         raise ValueError("max_steps must be a positive integer")
 
 
-def collect_episode(environment: Environment, agent: Learner, *, seed: int,
-                    explore: bool, max_steps: int = 1000) -> EpisodeTrace:
+def collect_episode(
+    environment: Environment, agent: Learner, *, seed: int, explore: bool, max_steps: int = 1000
+) -> EpisodeTrace:
     """Collect and validate an original terminal-reward episode; never learn.
 
     Only observations reach action selection. Terminal info must contain an
@@ -68,19 +65,14 @@ def collect_episode(environment: Environment, agent: Learner, *, seed: int,
     raise ValueError("Episode did not terminate within max_steps")
 
 
-def _metrics(trace: EpisodeTrace, seed: int) -> EpisodeMetrics:
-    count = len(trace.quiz_keys)
-    return EpisodeMetrics(
-        seed=seed, steps=len(trace.transitions),
-        episode_return=float(sum(row.reward for row in trace.transitions)),
-        accuracy=trace.question_outcomes.count("correct") / count,
-        missing_rate=trace.question_outcomes.count("missing") / count,
-        stale_rate=trace.question_outcomes.count("stale") / count,
-    )
-
-
-def _collect(environment_factory: EnvironmentFactory, agent: Learner, *, seed: int,
-             explore: bool, max_steps: int) -> EpisodeTrace:
+def _collect(
+    environment_factory: EnvironmentFactory,
+    agent: Learner,
+    *,
+    seed: int,
+    explore: bool,
+    max_steps: int,
+) -> EpisodeTrace:
     environment = environment_factory()
     try:
         return collect_episode(environment, agent, seed=seed, explore=explore, max_steps=max_steps)
@@ -90,9 +82,14 @@ def _collect(environment_factory: EnvironmentFactory, agent: Learner, *, seed: i
             close()
 
 
-def train(agent: Learner, environment_factory: EnvironmentFactory,
-          episode_seeds: Iterable[int], *, reward_transform: RewardTransform = identity_rewards,
-          max_steps: int = 1000) -> Tuple[EpisodeMetrics, ...]:
+def train(
+    agent: Learner,
+    environment_factory: EnvironmentFactory,
+    episode_seeds: Iterable[int],
+    *,
+    reward_transform: RewardTransform = identity_rewards,
+    max_steps: int = 1000,
+) -> Tuple[EpisodeMetrics, ...]:
     """Collect -> transform -> validate -> update once for each complete episode.
 
     Metrics always use original quiz outcomes and terminal reward. The callback
@@ -107,12 +104,17 @@ def train(agent: Learner, environment_factory: EnvironmentFactory,
         transformed = tuple(reward_transform(trace))
         validate_reward_transform(trace, transformed)
         agent.update_episode(transformed)
-        results.append(_metrics(trace, seed))
+        results.append(episode_metrics(trace, seed))
     return tuple(results)
 
 
-def evaluate(agent: Learner, environment_factory: EnvironmentFactory,
-             episode_seeds: Iterable[int], *, max_steps: int = 1000) -> Tuple[EpisodeMetrics, ...]:
+def evaluate(
+    agent: Learner,
+    environment_factory: EnvironmentFactory,
+    episode_seeds: Iterable[int],
+    *,
+    max_steps: int = 1000,
+) -> Tuple[EpisodeMetrics, ...]:
     """Greedy rollouts with no reward transform, update, or epsilon changes.
 
     Use held-out seeds supplied by the caller. With QLearningAgent, these
@@ -123,5 +125,5 @@ def evaluate(agent: Learner, environment_factory: EnvironmentFactory,
     for seed in episode_seeds:
         _seed(seed)
         trace = _collect(environment_factory, agent, seed=seed, explore=False, max_steps=max_steps)
-        results.append(_metrics(trace, seed))
+        results.append(episode_metrics(trace, seed))
     return tuple(results)

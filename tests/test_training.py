@@ -1,9 +1,9 @@
 """Test integration without the real memory environment or hindsight module."""
 
-from dataclasses import replace
-from pathlib import Path
 import random
 import unittest
+from dataclasses import replace
+from pathlib import Path
 
 from bounded_memory.contracts import EpisodeTrace, Transition, load_trace
 from bounded_memory.q_learning import QLearningAgent
@@ -67,12 +67,13 @@ class OneStepEnvironment:
     def step(self, action):
         slots = [-1, -1, -1, -1]
         if action:
-            slots[2 * (action - 1):2 * action] = [0, 0]
+            slots[2 * (action - 1) : 2 * action] = [0, 0]
         end = (-1, -1, *slots, 0)
         reward = float(action != 0)
         row = Transition(self.observation, action, reward, end, True)
-        trace = EpisodeTrace("fixed", (row,), (0,),
-                             ("correct" if action else "missing",), (0 if action else None,))
+        trace = EpisodeTrace(
+            "fixed", (row,), (0,), ("correct" if action else "missing",), (0 if action else None,)
+        )
         return end, reward, True, False, {"episode_trace": trace}
 
 
@@ -102,7 +103,9 @@ class TrainingTests(unittest.TestCase):
         self.assertEqual([result.seed for result in results], [23, 4])
         self.assertEqual([env.seed for env in self.environments], [23, 4])
         self.assertTrue(all(env.closed for env in self.environments))
-        self.assertEqual((results[0].accuracy, results[0].missing_rate, results[0].stale_rate), (0.75, 0.25, 0))
+        self.assertEqual(
+            (results[0].accuracy, results[0].missing_rate, results[0].stale_rate), (0.75, 0.25, 0)
+        )
 
     def test_transform_runs_after_collection_and_metrics_keep_original_objective(self):
         def transform(trace):
@@ -111,14 +114,18 @@ class TrainingTests(unittest.TestCase):
             self.assertEqual(trace, self.trace)
             rewards = (0.5, 0.25, 0, 0, 0, 0, 0, 0)
             return [replace(row, reward=reward) for row, reward in zip(trace.transitions, rewards)]
+
         results = train(self.agent, self.factory, [8], reward_transform=transform)
-        self.assertEqual([row.reward for row in self.agent.updates[0]], [0.5, 0.25, 0, 0, 0, 0, 0, 0])
+        self.assertEqual(
+            [row.reward for row in self.agent.updates[0]], [0.5, 0.25, 0, 0, 0, 0, 0, 0]
+        )
         self.assertEqual((results[0].episode_return, results[0].accuracy), (0.75, 0.75))
         self.assertEqual(self.trace.transitions[-1].reward, 0.75)
 
     def test_bad_transform_is_rejected_before_update(self):
         def bad_transform(trace):
             return (replace(trace.transitions[0], reward=1),) + trace.transitions[1:]
+
         with self.assertRaisesRegex(ValueError, "conserve"):
             train(self.agent, self.factory, [1], reward_transform=bad_transform)
         self.assertEqual(self.agent.updates, [])
@@ -137,19 +144,27 @@ class TrainingTests(unittest.TestCase):
         before = evaluate(agent, OneStepEnvironment, [100])
         self.assertEqual(before[0].accuracy, 0)
         train(agent, OneStepEnvironment, range(30))
-        values, size, state = agent.q_values(OneStepEnvironment.observation), agent.table_size, rng.getstate()
+        values, size, state = (
+            agent.q_values(OneStepEnvironment.observation),
+            agent.table_size,
+            rng.getstate(),
+        )
         after = evaluate(agent, OneStepEnvironment, [100, 101])
         self.assertEqual([result.accuracy for result in after], [1, 1])
-        self.assertEqual((agent.q_values(OneStepEnvironment.observation), agent.table_size, rng.getstate()),
-                         (values, size, state))
+        self.assertEqual(
+            (agent.q_values(OneStepEnvironment.observation), agent.table_size, rng.getstate()),
+            (values, size, state),
+        )
         self.assertEqual(agent.epsilon, 1)
 
     def test_terminal_trace_must_match_collected_transitions(self):
         environment = self.factory()
         original_step = environment.step
+
         def step(action):
             obs, reward, terminated, truncated, info = original_step(action)
             return obs, reward / 2 if terminated else reward, terminated, truncated, info
+
         environment.step = step
         with self.assertRaisesRegex(ValueError, "differs"):
             collect_episode(environment, self.agent, seed=1, explore=True)
@@ -158,10 +173,12 @@ class TrainingTests(unittest.TestCase):
     def test_missing_terminal_metadata_and_truncation_are_rejected(self):
         for truncated in (False, True):
             agent = QLearningAgent(alpha=1, epsilon=0)
+
             class BrokenEnvironment(OneStepEnvironment):
                 def step(self, action):
                     obs, reward, terminated, _, info = super().step(action)
                     return obs, reward, terminated, truncated, {}
+
             with self.assertRaises(ValueError):
                 train(agent, BrokenEnvironment, [1])
             self.assertEqual(agent.table_size, 0)

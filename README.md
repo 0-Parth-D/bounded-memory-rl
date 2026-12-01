@@ -1,124 +1,77 @@
 # Q-Learning for Bounded Memory Management
 
-A reinforcement learning project studying how an agent learns to retain useful facts in a bounded memory when rewards arrive after a sequence of storage decisions. The project compares terminal-reward tabular Q-learning with hindsight write credit and simple memory replacement baselines.
+A reinforcement learning project studying how an agent retains useful facts in two memory slots when rewards arrive after a sequence of storage decisions. It compares terminal-reward Q-learning, hindsight credit methods, and memory replacement rules.
 
-## Problem setup
+## Problem
 
-Each episode presents eight facts involving three queryable keys and one distractor key. The agent has two memory slots and chooses whether to skip each fact or write it to either slot. Facts can introduce, repeat, or update information. After the final decision, four quiz questions are answered using the stored facts; missing or outdated entries are incorrect.
+Each episode presents eight facts involving three queryable keys and one distractor. The agent can skip a fact or write it to either slot. Facts may repeat or update earlier information. After the final decision, four quiz questions are answered from memory; missing or outdated entries are incorrect.
 
-The policy observes incoming and stored key/version pairs and the remaining number of decisions. Values are retained for answering but omitted from policy input. Context episodes also expose capped key-appearance counts. Future facts, quiz questions, and hidden query priorities remain unavailable to the policy.
+The policy observes incoming and stored key/version pairs and the number of remaining decisions. Values are retained for answering but omitted from policy input. Future facts, quiz questions, and hidden priorities are unavailable to the policy.
 
-Two settings are planned:
+- **Fixed priority:** query probabilities are 0.6, 0.3, and 0.1. Keeping the latest versions of the two highest-priority keys has expected accuracy 0.9.
+- **Hidden hot key:** each episode favors a different key, with query and repetition probabilities 0.6 for that key and 0.2 for each other key. Capped appearance counts provide indirect evidence of priority. The known-hot-key upper reference is 0.8.
 
-- **Fixed priority:** query probabilities are 0.6, 0.3, and 0.1. Retaining the latest versions of the two highest-priority keys achieves an expected accuracy of 0.9.
-- **Hidden hot key:** each episode favors a different key, with query and repetition probabilities of 0.6 for that key and 0.2 for each other key. Appearance counts provide indirect evidence of priority. The known-hot-key upper reference is 0.8; it is not a guaranteed attainable score from the available observations.
+The [environment specification](docs/implementation_contract.md) defines observations, actions, and scoring precisely. Compressed observations can be partially observable; fully observable Q-learning convergence guarantees are not claimed.
 
-## Methods and evaluation
+## Methods and findings
 
-- **Terminal-reward Q-learning:** intermediate rewards are zero; the final reward is quiz accuracy.
-- **Hindsight write credit:** after an episode, each correct answer credits the earlier write that supplied its surviving memory entry. These rewards replace terminal reward while preserving total episode return.
-- **Hindsight write credit with loss debit (added after pilot runs):** the same write credit, plus a return-conserving correction: a step that destroys an entry still holding the latest version of a quizzed key gives that answer's credit back to the original write (−1/N at the destroying step, +1/N at the write). Plain write credit never penalises such overwrites. See `redistribute_credit_with_loss` in `src/bounded_memory/credit.py`.
-- **Baselines:** random replacement, FIFO, update-aware recency, estimated query priority, and a seen-count rule for the context setting ([decisions](docs/baseline_decisions.md)).
+The original study compares terminal reward, hindsight credit to surviving writes, and hindsight credit with a loss debit for destructive overwrites. All preserve the episode return. Baselines include random replacement, FIFO, update-aware recency, estimated query priority, and a seen-count rule. Each learner receives the same training budget and a separate validation search over the same parameter grid.
 
-All three learners use the same observations, Q-learning implementation, training budget, and chronological update order. Learning rates and exploration schedules are selected separately for each method using the same validation grid and tuning budget. The results therefore compare separately tuned methods, rather than isolate reward redistribution at identical hyperparameters. Evaluation uses matched held-out episodes and ten training seeds, reporting accuracy, learning curves, seed-level uncertainty, missing/stale answer rates, and Q-table coverage. Compressed observations can be partially observable, so standard fully observable Q-learning convergence guarantees are not claimed.
+A subsequent exploratory extension credits changes in useful memory, including zero immediate gain for identical rewrites. After two validation pilots, a frozen ten-seed confirmation on 4,000 fresh test episodes reached **89.5% fixed** and **71.3% context**, compared with **88.7%** and **68.9%** for the matched loss-debit learner. The strongest rules reached **89.8%** and **72.2%**. Marginal credit improves on the matched learner without establishing superiority over those rules.
 
-## Status
+The cohorts and tuning budgets differ between the original study and extension. Report them separately. Detailed protocols, seed-level uncertainty, negative results, and limitations are preserved in:
 
-All core code is implemented and tested (118 tests), and the final 10-seed experiments have been run. Results are in [docs/results.md](docs/results.md). Generated runs and figures live in `runs/` and `artifacts/` (git-ignored) and can be regenerated with the commands below.
+- [Original study analysis](docs/results.md) and [reproduced evidence](results/reproduction-001/README.md).
+- [Extension protocol and analysis](docs/learning_extension.md) and [extension evidence](results/learning-extension-001/README.md).
+- [Attribution and sources](docs/attribution.md).
 
-### What has been done
+## Setup and checks
 
-- Seeded stream generation, two-slot memory/scoring, and a Gymnasium environment for both settings.
-- Tabular Q-learning, terminal and hindsight reward transforms, five replacement baselines, and reproducible training/evaluation.
-- Configuration validation, disjoint seed manifests, code/runtime provenance, structured logging, checkpoints, and CLI commands.
-- Validation grid search, ten-seed comparisons, supplementary checks, selected settings, plots, and statistical analysis documented in [the results](docs/results.md).
-
-**Headline result (test accuracy, 95% interval across 10 seeds):** loss-debit credit is the best learner (0.883 ± 0.012 fixed, 0.686 ± 0.006 context), ahead of terminal reward (0.759 ± 0.023, 0.617 ± 0.006). Plain write credit performs worse than terminal reward (0.448 ± 0.017, 0.516 ± 0.011). No learner beats the best hand-written rule (priority 0.899 fixed, seen-count 0.718 context).
-
-### Remaining
-
-- Conference-style LaTeX report (10+ references, error bars, parameter selection, attribution).
-- Five-minute unlisted video, linked near the start of the report.
-- Final clean-checkout check, project ZIP, and individual contribution PDFs.
-
-## Local setup
-
-From the repository root on macOS, using Python 3.9 or newer:
+Use Python 3.9 or newer, from the repository root:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -e '.[dev]'
-bounded-memory --setting fixed --show-config
 bounded-memory --setting context --show-config
-bounded-memory --setting context --generate-episode 42
-bounded-memory --experiment-config configs/smoke.json --prepare-run runs/smoke-001
+python -m pytest -q
+ruff check src scripts tests
+ruff format --check src scripts tests
 ```
 
-Run `python -m pytest -q` for the unit tests. Without installing dependencies, run `PYTHONPATH=src python3 -m unittest discover -s tests -v`. GitHub Actions checks package installation, configuration output, and the tests.
+GitHub Actions runs these checks on Python 3.9 and 3.12. To format edited Python files, use `ruff format src scripts tests`.
 
-## Reproduce the experiments
-
-From the repository root after the local setup above (about 25 minutes on a laptop CPU in total; no GPU):
+For a small run using the real environment:
 
 ```sh
-python -m pytest -q                                          # all tests
-python -m bounded_memory.study tune  --setting fixed         # validation grid search, ~10 min
-python -m bounded_memory.study tune  --setting context
-python -m bounded_memory.study final --setting fixed         # 10 seeds x 3 methods + baselines
-python -m bounded_memory.study final --setting context
-python -m bounded_memory.study report                        # artifacts/learning_curves.png, results_table.md, summary.json
-```
-
-`tune` writes every trial to `runs/tune-SETTING/trials.jsonl` and the chosen settings to `configs/selected/SETTING.json` (committed). `final` reads those files, so it can be rerun without tuning again. Each method's run directory (`runs/final-SETTING/METHOD/`) holds the runner's config, seed manifest, provenance (git commit, dependency versions), per-episode metrics and checkpoints. All methods share one seed manifest. Baseline metrics on the same validation and test episodes are in `runs/final-SETTING/baselines.jsonl`. `tune` and `final` refuse to overwrite existing directories, so move or delete old `runs/` output first.
-
-The Gymnasium environment can also be used directly with the runner:
-
-```sh
-bounded-memory --run-experiment runs/live-001 --experiment-config configs/smoke.json \
+bounded-memory --run-experiment runs/live-001 \
+  --experiment-config configs/smoke.json \
   --environment-factory bounded_memory.environment:make_environment
 ```
 
-(`configs/smoke.json` has purpose `smoke`; it is fine for wiring checks but its values are not tuned.)
+Use a fresh output directory each time. Smoke settings verify execution; their values are not tuned for scientific comparisons.
 
-## Run the software smoke workflow
+## Reproduction and APIs
 
-```sh
-bounded-memory --run-experiment runs/runner-smoke-001 \
-  --experiment-config configs/smoke.json --smoke
+[Reproduction commands](docs/reproduction.md) cover the original study, evidence regeneration, and software smoke workflow. The [extension guide](docs/learning_extension.md) describes its separate pilot and confirmation sequence. Full studies take substantially longer than smoke runs.
 
-bounded-memory \
-  --evaluate-model runs/runner-smoke-001/checkpoints/terminal/run-000/episode-000100.json \
-  --evaluation-output runs/runner-smoke-eval-001 --smoke
-```
+- [Learner API](docs/q_learning.md): action selection, updates, and persistence.
+- [Training API](docs/training.md): environment factories and post-episode reward transforms.
+- [Runner](docs/runner.md): CLI, checkpoints, and held-out evaluation.
+- [Experiment configuration](docs/experiments.md): settings, disjoint seeds, provenance, and logs.
+- [Stream generator](docs/stream.md) and [baseline decisions](docs/baseline_decisions.md).
 
-Use new output directories for each invocation. The fake environment verifies execution and produces labeled software-test records, not project results. See [runner commands and live integration](docs/runner.md) for custom environment factories, hindsight callbacks, checkpoint layout, and final test evaluation.
-
-## Q-learning agent
-
-The learner consumes shared `Transition` records and has no dependency on the environment or hindsight implementation. See [agent usage and behavior](docs/q_learning.md) for examples, tie-breaking rules, and persistence details.
-
-The [training and evaluation API](docs/training.md) accepts an environment factory and an optional post-episode reward transform. It is tested with fake environments, so learner and callback development can proceed independently of the live environment.
-
-The [stream generator](docs/stream.md) produces immutable facts, quizzes, and ground truth without depending on actions or memory logic. The `--generate-episode SEED` command prints simulator data as JSON; it does not run a policy or produce experimental results.
-
-The [experiment configuration and logging layer](docs/experiments.md) saves resolved settings, separate seed splits, code/dependency provenance, and structured metric/trial records. `--prepare-run` only prepares a new directory; it does not train. The smoke configuration is illustrative and has not been tuned.
-
-## Project structure
+## Repository layout
 
 ```text
-src/bounded_memory/       Configuration, shared contracts, learner, training, and generation
-configs/                 Versioned experiment inputs
-tests/                   Unit/integration tests and sample episode data
-docs/                    Implementation specifications and background documentation
-.github/workflows/       Automated package and test checks
+src/bounded_memory/  Environment, learners, reward transforms, shared utilities
+scripts/             Reproduction, exploratory experiments, and report figures
+configs/             Versioned experiment inputs and selected settings
+tests/               Unit and integration checks with handcrafted fixtures
+docs/                Specifications, protocols, and analyses
+results/             Preserved compact evidence and executed-source snapshots
+runs/                Generated raw records and checkpoints (ignored by Git)
+artifacts/           Generated figures and evidence bundles (ignored by Git)
 ```
 
-The [implementation specification](docs/implementation_contract.md) defines environment behavior and evaluation rules. Shared records and callable protocols live in `src/bounded_memory/contracts.py`. The sample trajectory in `tests/fixtures/episode_trace.json` is handcrafted development data, not an experimental result.
-
-Generated runs belong in `runs/` and artifacts in `artifacts/`; both directories are ignored by git. Preserve configurations, seeds, dependency versions, code revisions, and raw metrics needed to reproduce reported results.
-
-## Attribution
-
-The project design builds on an earlier proposal and literature survey. Sources, adapted code, licenses, and modifications are tracked in [the attribution log](docs/attribution.md). External ideas and implementations must be credited in project documentation and reports.
+Saved evidence includes code snapshots and provenance from the executed experiments. Preserve these historical records when editing current source. The project builds on an earlier proposal and literature survey; external ideas and implementations are credited in the attribution log.

@@ -1,10 +1,15 @@
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from bounded_memory.contracts import load_trace
 from bounded_memory.memory import (
-    EMPTY_SLOTS, SlotEntry, accuracy, apply_action, find_entry,
-    score_quiz, slots_observation_part,
+    EMPTY_SLOTS,
+    SlotEntry,
+    accuracy,
+    apply_action,
+    find_entry,
+    score_quiz,
+    slots_observation_part,
 )
 from bounded_memory.stream import Fact
 

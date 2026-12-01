@@ -1,12 +1,16 @@
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
 
 from bounded_memory.baselines import (
-    FIFO, EstimatedQueryPriority, RandomReplacement, SeenCount, UpdateAwareRecency,
+    FIFO,
+    EstimatedQueryPriority,
+    RandomReplacement,
+    SeenCount,
+    UpdateAwareRecency,
 )
 from bounded_memory.config import EnvironmentConfig
 from bounded_memory.contracts import EpisodeTrace
@@ -31,8 +35,13 @@ def fitted_priority():
 
 
 def all_policies():
-    return [RandomReplacement(np.random.default_rng(0)), FIFO(), UpdateAwareRecency(),
-            fitted_priority(), SeenCount()]
+    return [
+        RandomReplacement(np.random.default_rng(0)),
+        FIFO(),
+        UpdateAwareRecency(),
+        fitted_priority(),
+        SeenCount(),
+    ]
 
 
 def ctx(observation):
@@ -231,10 +240,17 @@ class RolloutTests(unittest.TestCase):
                 run_policy_episode(environment, FIFO(), seed=0)
 
     def test_rollout_does_not_import_q_learning(self):
-        code = ("import sys, bounded_memory.rollout, bounded_memory.baselines; "
-                "print('bounded_memory.q_learning' in sys.modules)")
-        output = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
-                                check=True, env={"PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}).stdout.strip()
+        code = (
+            "import sys, bounded_memory.rollout, bounded_memory.baselines; "
+            "print('bounded_memory.q_learning' in sys.modules)"
+        )
+        output = subprocess.run(
+            [sys.executable, "-c", code],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={"PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")},
+        ).stdout.strip()
         self.assertEqual(output, "False")
 
 

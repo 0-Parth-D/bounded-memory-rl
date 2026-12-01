@@ -1,6 +1,8 @@
-# Results (final runs, November 30, 2026)
+# Original study results (final runs, November 30, 2026)
 
-Real project results from `MemoryEnv`, not mock or smoke data. Regenerate with the commands in the README. Raw per-episode metrics are in `runs/final-SETTING/` and the figure, table, and `summary.json` are in `artifacts/` (both git-ignored).
+Real project results from `MemoryEnv`, not mock or smoke data. The independently regenerated final-run summaries and figures are preserved in [results/reproduction-001](../results/reproduction-001/README.md); full local raw records are under `runs/reproduction-001/`. Regenerate with the commands in the README. Raw per-episode metrics are in `runs/final-SETTING/` and the figure, table, and `summary.json` are in `artifacts/` (both git-ignored).
+
+A separate December 1 [fresh-test extension](learning_extension.md) improves the learner with marginal memory credit. The tables below remain the original cohort; compare methods within a cohort.
 
 ## Protocol
 
@@ -48,12 +50,12 @@ Paired test-accuracy differences (mean ± 95% interval over seeds):
 | hindsight + loss − best baseline | −0.016 ± 0.012 (vs priority) | −0.032 ± 0.006 (vs seen-count) |
 | terminal − best baseline | −0.140 ± 0.023 | −0.101 ± 0.006 |
 
-Sanity checks: the priority baseline scores 0.899 in the fixed setting (theory 0.9) and 0.666 in context (theory ≈0.667). On the first 300 test episodes per run, every decision state visited by each greedy final policy has a Q-table entry (sampled greedy-state coverage 1.0). This does not establish coverage of all 2,000 test episodes, of alternative actions, or of the full observation space; it cannot rule out insufficient training coverage as a contributor to the performance gaps. The total runtime of the final runs was about 1–1.5 minutes per method per setting.
+Sanity checks: the priority baseline scores 0.899 in the fixed setting (theory 0.9) and 0.666 in context (theory ≈0.667). On the first 300 test episodes per run, mean greedy-state coverage ranges from 0.999958 to 1.0 across methods/settings and rounds to 1.000. Fixed-setting plain hindsight encounters one unseen observation among 24,000 sampled decisions; the other five learner/setting combinations have no unseen observations in this sample (see the [coverage audit](../results/reproduction-001/coverage-audit.json)). This does not establish coverage of all 2,000 test episodes, of alternative actions, or of the full observation space; it cannot rule out insufficient training coverage as a contributor to the performance gaps. The total runtime of the final runs was about 1–1.5 minutes per method per setting.
 
 ## What the results say
 
-1. **Plain hindsight write credit fails.** It is worse than terminal reward in both settings and in fixed it is even below random replacement. The cause is the known limitation: the credit for a useful entry is paid at the write, so a later step that overwrites it loses nothing in its own return-to-go, while writing anything new can still earn credit. The learner therefore learns to keep overwriting (missing rate 0.54 in fixed). Moving reward earlier conserves the total return but changes which actions look good.
-2. **Adding a loss debit fixes this.** When a step destroys an entry still holding the latest version of a quizzed key, it returns that credit (−1/N at that step, +1/N at the original write). The return still equals quiz accuracy. This is the best learner in both settings, fastest in AUC, and nearly matches the hand-written priority rule in fixed (0.883 vs 0.899). It uses only information in the trace (incoming versions and quiz keys), not anything the policy sees.
+1. **Plain hindsight write credit fails.** It is worse than terminal reward in both settings and in fixed it is even below random replacement. This pattern is consistent with the known limitation: the credit for a useful entry is paid at the write, so a later step that overwrites it loses nothing in its own return-to-go, while writing anything new can still earn credit. The high missing-answer rate (0.54 in fixed) is consistent with excessive overwriting; it does not by itself establish a causal mechanism. Moving reward earlier conserves the total return but changes which actions look good.
+2. **Loss debit substantially improves the separately tuned comparison.** When a step destroys an entry still holding the latest version of a quizzed key, it returns that credit (−1/N at that step, +1/N at the original write). The return still equals quiz accuracy. This is the best learner in both settings, fastest in AUC, and nearly matches the hand-written priority rule in fixed (0.883 vs 0.899). It uses only information in the trace (incoming versions and quiz keys), not anything the policy sees.
 3. **Terminal reward learns, but slowly and noisily.** Across seeds it varies most (±0.023 in fixed), and it is still rising at 30,000 episodes.
 4. **In the context setting no learner beats the seen-count rule (0.718),** even though the observation contains the same capped counts. Known-hot-key reference is 0.8.
 
@@ -68,7 +70,7 @@ Selected settings, 3 runs, validation only, separate seed manifest (`runs/budget
 | context | terminal | 0.626 ± 0.015 | 0.635 ± 0.026 | 0.652 ± 0.023 |
 | context | hindsight + loss | 0.700 ± 0.013 | 0.706 ± 0.032 | 0.703 ± 0.017 |
 
-Terminal reward keeps improving with more data, so it is budget-limited. Loss-debit credit has already plateaued at 30k; more data does not help and, with a constant learning rate, adds seed-to-seed variance in fixed. With only 3 seeds these intervals are wide; treat them as indicative.
+Mean terminal-reward performance increases at longer budgets in these checks, suggesting that training budget may contribute to its gap. Loss debit shows no consistent mean improvement beyond 30k, and its fixed-setting intervals widen. These checks also change the exploration timescale and generated held-out manifest with budget; with only 3 seeds and wide intervals, they are indicative rather than a controlled proof of budget limitation or a plateau.
 
 ## Ways to improve (and what we tested)
 

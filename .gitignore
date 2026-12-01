@@ -16,3 +16,4 @@ runs/
 *.log
 *.out
 *.synctex.gz
+.ruff_cache/

@@ -1,0 +1,77 @@
+{
+  "jobs": [
+    {
+      "job": "final-fixed",
+      "seconds": 507.98065541700004,
+      "status": "completed"
+    },
+    {
+      "job": "final-context",
+      "seconds": 562.138786542,
+      "status": "completed"
+    },
+    {
+      "job": "boundary-fixed",
+      "seconds": 213.27407125000002,
+      "status": "completed"
+    },
+    {
+      "job": "boundary-context",
+      "seconds": 232.01734654100005,
+      "status": "completed"
+    },
+    {
+      "job": "budget-fixed",
+      "seconds": 853.689213541,
+      "status": "completed"
+    },
+    {
+      "job": "budget-context",
+      "seconds": 929.129816125,
+      "status": "completed"
+    },
+    {
+      "job": "tune-fixed-terminal",
+      "seconds": 440.8462199160001,
+      "status": "completed"
+    },
+    {
+      "job": "tune-fixed-hindsight",
+      "seconds": 502.5456792089999,
+      "status": "completed"
+    },
+    {
+      "job": "tune-context-terminal",
+      "seconds": 482.0756650410001,
+      "status": "completed"
+    },
+    {
+      "job": "tune-fixed-hindsight_loss",
+      "seconds": 570.54489725,
+      "status": "completed"
+    },
+    {
+      "job": "tune-context-hindsight",
+      "seconds": 468.08257983399994,
+      "status": "completed"
+    },
+    {
+      "job": "tune-context-hindsight_loss",
+      "seconds": 461.9113441669999,
+      "status": "completed"
+    }
+  ],
+  "selection_matches": {
+    "context": {
+      "hindsight": true,
+      "hindsight_loss": true,
+      "terminal": true
+    },
+    "fixed": {
+      "hindsight": true,
+      "hindsight_loss": true,
+      "terminal": true
+    }
+  },
+  "status": "completed"
+}

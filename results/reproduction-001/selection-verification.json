@@ -1,0 +1,12 @@
+{
+  "context": {
+    "hindsight": true,
+    "hindsight_loss": true,
+    "terminal": true
+  },
+  "fixed": {
+    "hindsight": true,
+    "hindsight_loss": true,
+    "terminal": true
+  }
+}

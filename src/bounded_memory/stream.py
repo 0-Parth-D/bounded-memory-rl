@@ -4,8 +4,8 @@ GeneratedEpisode contains privileged simulator data, not a policy observation.
 The fact, quiz, and hot-key RNGs are private and separate from agent exploration.
 """
 
-from dataclasses import asdict, dataclass
 import random
+from dataclasses import asdict, dataclass
 from typing import Any, Dict, Optional, Tuple
 
 from bounded_memory.config import EnvironmentConfig
@@ -53,10 +53,15 @@ def generate_episode(config: EnvironmentConfig, *, seed: int) -> GeneratedEpisod
     quiz_rng = random.Random(root_rng.getrandbits(128))
     context_rng = random.Random(root_rng.getrandbits(128))
     hot_key = context_rng.choice(QUERYABLE_KEYS) if config.setting == "context" else None
-    query_probabilities = (config.fixed_query_probabilities if hot_key is None else
-                           tuple(config.hot_key_probability if key == hot_key else config.other_key_probability
-                                 for key in QUERYABLE_KEYS))
-    repetition_probabilities = ((1 / 3, 1 / 3, 1 / 3) if hot_key is None else query_probabilities)
+    query_probabilities = (
+        config.fixed_query_probabilities
+        if hot_key is None
+        else tuple(
+            config.hot_key_probability if key == hot_key else config.other_key_probability
+            for key in QUERYABLE_KEYS
+        )
+    )
+    repetition_probabilities = (1 / 3, 1 / 3, 1 / 3) if hot_key is None else query_probabilities
     latest: Dict[int, Fact] = {}
     facts = []
     event_types = []
@@ -86,10 +91,16 @@ def generate_episode(config: EnvironmentConfig, *, seed: int) -> GeneratedEpisod
             event_type = "repetition"
         facts.append(fact)
         event_types.append(event_type)
-    quiz_keys = tuple(quiz_rng.choices(QUERYABLE_KEYS, weights=query_probabilities,
-                                     k=config.quiz_questions))
+    quiz_keys = tuple(
+        quiz_rng.choices(QUERYABLE_KEYS, weights=query_probabilities, k=config.quiz_questions)
+    )
     return GeneratedEpisode(
-        seed=seed, config=config, facts=tuple(facts), event_types=tuple(event_types),
-        quiz_keys=quiz_keys, ground_truth=tuple(latest[key] for key in QUERYABLE_KEYS),
-        query_probabilities=query_probabilities, hot_key=hot_key,
+        seed=seed,
+        config=config,
+        facts=tuple(facts),
+        event_types=tuple(event_types),
+        quiz_keys=quiz_keys,
+        ground_truth=tuple(latest[key] for key in QUERYABLE_KEYS),
+        query_probabilities=query_probabilities,
+        hot_key=hot_key,
     )

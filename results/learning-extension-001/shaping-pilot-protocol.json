@@ -1,0 +1,50 @@
+{
+  "alphas": [
+    0.05,
+    0.1,
+    0.5
+  ],
+  "exploration": {
+    "decay": 0.999889053107893,
+    "initial": 1.0,
+    "minimum": 0.05
+  },
+  "families": {
+    "loss_debit": [
+      "td",
+      0.0,
+      "hindsight_loss"
+    ],
+    "marginal": [
+      "td",
+      0.0,
+      "marginal"
+    ],
+    "mixed_marginal": [
+      "td",
+      0.0,
+      "mixed_marginal"
+    ],
+    "td_fixed": [
+      "td",
+      0.0,
+      "terminal"
+    ]
+  },
+  "followup_gate": "Marginal or mixed marginal improves over tuned loss_debit by >= 0.005 in at least one setting.",
+  "master_seed": 20261203,
+  "original_outputs_modified": false,
+  "points": [
+    0,
+    1000,
+    5000,
+    10000,
+    20000,
+    30000
+  ],
+  "selection": "Highest mean final validation accuracy; ties retain the earlier alpha.",
+  "test_evaluated": false,
+  "training_episodes": 30000,
+  "training_runs": 3,
+  "validation_episodes": 1000
+}

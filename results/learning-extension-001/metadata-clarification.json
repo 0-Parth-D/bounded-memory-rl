@@ -1,0 +1,5 @@
+{
+  "raw_records_modified": false,
+  "clarification": "Shaping-pilot per-candidate parameter_selection text inherited the first pilot description and says two-alpha. Its saved protocol.json and results.json correctly enumerate the actual three-alpha reward grid. These are authoritative. The current helper uses a generic protocol reference for future runs. This note-only correction changes no algorithm, settings, seeds, or outcomes.",
+  "executed_helper_copy": "pilot_learning_extension.py"
+}

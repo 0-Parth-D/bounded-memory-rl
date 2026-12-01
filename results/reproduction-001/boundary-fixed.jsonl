@@ -1,0 +1,6 @@
+{"setting": "fixed", "method": "terminal", "alpha": 0.8, "epsilon_decay_fraction": 0.25, "mean_final_validation_accuracy": 0.6723333333333333}
+{"setting": "fixed", "method": "terminal", "alpha": 0.8, "epsilon_decay_fraction": 0.5, "mean_final_validation_accuracy": 0.698}
+{"setting": "fixed", "method": "terminal", "alpha": 0.8, "epsilon_decay_fraction": 0.9, "mean_final_validation_accuracy": 0.6913333333333332}
+{"setting": "fixed", "method": "terminal", "alpha": 1.0, "epsilon_decay_fraction": 0.25, "mean_final_validation_accuracy": 0.6241666666666666}
+{"setting": "fixed", "method": "terminal", "alpha": 1.0, "epsilon_decay_fraction": 0.5, "mean_final_validation_accuracy": 0.6723333333333334}
+{"setting": "fixed", "method": "terminal", "alpha": 1.0, "epsilon_decay_fraction": 0.9, "mean_final_validation_accuracy": 0.6081666666666666}

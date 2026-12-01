@@ -4,7 +4,7 @@ Both members work independently on their own schedules, review each other's chan
 
 Checked items are implemented and verified locally, or explicitly confirmed in the conversation. Unchecked items remain to do or need confirmation. Partner progress outside this checkout is unknown; unchecked partner tasks do not imply no work has been done elsewhere. Software checks and mock data are not scientific experiment results.
 
-All core modules are integrated and the local suite has 118 passing tests. Experimental results are documented in [results.md](results.md); the report, video, and final submission checks remain.
+All core modules are integrated and the local suite has 130 passing tests. Experimental results are documented in [results.md](results.md); the report, video, and final submission checks remain.
 
 ## Parth
 
@@ -14,7 +14,9 @@ All core modules are integrated and the local suite has 118 passing tests. Exper
 - [x] Implement validated experiment configuration, epsilon scheduling, evaluation points, and disjoint training/validation/test seed manifests.
 - [x] Implement reproducibility metadata and structured metric/trial logging, with a run-preparation command.
 - [x] Build the executable experiment runner: fresh agents per method/seed, scheduled exploration, periodic validation, model saving, metric logging, and accurate completion/failure status.
-- [x] Verify the full runner independently with a fake environment: reproducible runs, matched manifests, frozen evaluation, and executable run/saved-model evaluation commands. Real modules still need connecting during shared integration.
+- [x] Verify the full runner independently with a fake environment: reproducible runs, matched manifests, frozen evaluation, and executable run/saved-model evaluation commands. Real modules are connected through the integrated MemoryEnv.
+
+- [x] Evaluate full-return/step-size controls and marginal memory credit, then confirm validation-selected rewards on ten fresh training seeds and new test episodes; preserve both studies and limitations.
 
 ## Pranav
 
@@ -26,13 +28,13 @@ All core modules are integrated and the local suite has 118 passing tests. Exper
 - [x] Implement `memory.py`: slot writes, duplicate clearing, exact scoring, and write provenance using explicit facts/ground truth; no dependency on the random generator or learner is required.
 - [x] Test memory capacity, missing versus stale answers, repeated writes, and surviving-write provenance.
 
-Pranav's items are implemented and tested on branches `pranav/memory`, `pranav/hindsight-credit`, and `pranav/baselines` (rollout adapter in `rollout.py`), pending Parth's review. Ambiguous baseline choices are listed in [baseline_decisions.md](baseline_decisions.md).
+Pranav's memory, hindsight-credit, baseline, and rollout modules have been reviewed and merged into `main` through PR #5. Ambiguous baseline choices are listed in [baseline_decisions.md](baseline_decisions.md).
 
 Independent endpoint: the reward-transform, baseline, and memory/scoring modules are independently tested against the documented records. The same Q-learning implementation is used for both feedback methods.
 
 ## Shared
 
-Integration, tuning, final runs and analysis are on branch `pranav/integration`; see [results.md](results.md). The report and video remain.
+Integration, tuning, final runs, and analysis have been merged into `main`; see [results.md](results.md). Independent local regeneration is complete: all 72 tuning trials, both ten-seed final studies, and supplementary checks are preserved in [results/reproduction-001](../results/reproduction-001/README.md). The report and video remain. The [fresh-test learning extension](learning_extension.md) is also complete.
 
 
 - [x] Set up the repository, Python scaffold, shared interfaces, sample trajectory, and contract tests.

@@ -1,15 +1,14 @@
 """Learner behavior checked with hand-computed examples, without an environment."""
 
-from dataclasses import replace
 import json
-from pathlib import Path
 import random
 import tempfile
 import unittest
+from dataclasses import replace
+from pathlib import Path
 
 from bounded_memory.contracts import Transition, load_trace
 from bounded_memory.q_learning import QLearningAgent
-
 
 S0 = (0, 0, -1, -1, -1, -1, 2)
 S1 = (1, 0, 0, 0, -1, -1, 1)
@@ -34,10 +33,12 @@ class QLearningTests(unittest.TestCase):
     def test_nonterminal_bootstrap_uses_maximum_and_discount(self):
         agent = QLearningAgent(alpha=0.5, epsilon=0, gamma=0.8)
         agent.update_episode([Transition(S1, 2, 4, END, True)])  # Q(S1,2) = 2
-        agent.update_episode([
-            Transition(S0, 1, 0.2, S1, False),
-            Transition(S1, 2, 0, END, True),
-        ])
+        agent.update_episode(
+            [
+                Transition(S0, 1, 0.2, S1, False),
+                Transition(S1, 2, 0, END, True),
+            ]
+        )
         self.assertAlmostEqual(agent.q_values(S0)[1], 0.9)  # .5 * (.2 + .8 * 2)
         self.assertEqual(agent.q_values(S1)[2], 1)
 
@@ -90,9 +91,11 @@ class QLearningTests(unittest.TestCase):
     def test_rejects_invalid_episode_before_changing_table(self):
         agent = QLearningAgent(alpha=1, epsilon=0)
         valid = Transition(S0, 1, 0.5, S1, False)
-        for invalid in (Transition(S1, 3, 1, END, True),
-                        Transition(S1, 0, float("nan"), END, True),
-                        Transition(S1, 0, 1, END, False)):
+        for invalid in (
+            Transition(S1, 3, 1, END, True),
+            Transition(S1, 0, float("nan"), END, True),
+            Transition(S1, 0, 1, END, False),
+        ):
             with self.assertRaises(ValueError):
                 agent.update_episode([valid, invalid])
             self.assertEqual(agent.table_size, 0)
@@ -102,8 +105,13 @@ class QLearningTests(unittest.TestCase):
             agent.update_episode([valid, Transition(S0, 0, 1, END, True)])
 
     def test_learning_settings_are_validated(self):
-        for arguments in ({"alpha": 0}, {"alpha": float("nan")}, {"epsilon": -0.1},
-                          {"gamma": 1.1}, {"epsilon": True}):
+        for arguments in (
+            {"alpha": 0},
+            {"alpha": float("nan")},
+            {"epsilon": -0.1},
+            {"gamma": 1.1},
+            {"epsilon": True},
+        ):
             kwargs = dict(alpha=0.5, epsilon=0.1)
             kwargs.update(arguments)
             with self.assertRaises(ValueError):
@@ -126,7 +134,9 @@ class QLearningTests(unittest.TestCase):
             self.assertEqual((loaded.alpha, loaded.epsilon, loaded.gamma), (0.5, 0.4, 1))
             self.assertEqual(loaded.q_values(S1), agent.q_values(S1))
             self.assertEqual(loaded.table_size, agent.table_size)
-            self.assertEqual([loaded.act(S0) for _ in range(50)], [agent.act(S0) for _ in range(50)])
+            self.assertEqual(
+                [loaded.act(S0) for _ in range(50)], [agent.act(S0) for _ in range(50)]
+            )
             payload = json.loads(path.read_text())
             payload["q_table"][0]["values"] = [0, 1]
             path.write_text(json.dumps(payload))

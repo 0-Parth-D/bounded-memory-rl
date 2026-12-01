@@ -76,6 +76,7 @@ class MemoryEnvTests(unittest.TestCase):
 
     def test_gymnasium_env_checker(self):
         from gymnasium.utils.env_checker import check_env
+
         check_env(MemoryEnv(CONTEXT), skip_render_check=True)
 
 

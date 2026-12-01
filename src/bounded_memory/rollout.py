@@ -7,15 +7,21 @@ terminal `info["episode_trace"]` is read after the episode ends, for metrics.
 from typing import Callable, Iterable, Tuple
 
 from bounded_memory.contracts import (
-    Environment, EpisodeTrace, Policy, Transition, validate_trace,
+    Environment,
+    EpisodeTrace,
+    Policy,
+    Transition,
+    validate_trace,
 )
-from bounded_memory.training import EpisodeMetrics
+from bounded_memory.metrics import EpisodeMetrics
+from bounded_memory.metrics import episode_metrics as episode_metrics
 
 EnvironmentFactory = Callable[[], Environment]
 
 
-def run_policy_episode(environment: Environment, policy: Policy, *, seed: int,
-                       max_steps: int = 1000) -> EpisodeTrace:
+def run_policy_episode(
+    environment: Environment, policy: Policy, *, seed: int, max_steps: int = 1000
+) -> EpisodeTrace:
     """Reset the policy and environment, act until termination, return the trace.
 
     Rejects truncation, a missing/invalid terminal trace, or a trace that differs
@@ -46,21 +52,13 @@ def run_policy_episode(environment: Environment, policy: Policy, *, seed: int,
     raise ValueError("Episode did not terminate within max_steps")
 
 
-def episode_metrics(trace: EpisodeTrace, seed: int) -> EpisodeMetrics:
-    """Same per-episode metric record the learner's evaluation produces."""
-    count = len(trace.quiz_keys)
-    return EpisodeMetrics(
-        seed=seed, steps=len(trace.transitions),
-        episode_return=float(sum(row.reward for row in trace.transitions)),
-        accuracy=trace.question_outcomes.count("correct") / count,
-        missing_rate=trace.question_outcomes.count("missing") / count,
-        stale_rate=trace.question_outcomes.count("stale") / count,
-    )
-
-
-def evaluate_policy(environment_factory: EnvironmentFactory, policy: Policy,
-                    episode_seeds: Iterable[int], *, max_steps: int = 1000
-                    ) -> Tuple[EpisodeMetrics, ...]:
+def evaluate_policy(
+    environment_factory: EnvironmentFactory,
+    policy: Policy,
+    episode_seeds: Iterable[int],
+    *,
+    max_steps: int = 1000,
+) -> Tuple[EpisodeMetrics, ...]:
     """One fresh environment per seed, closed afterwards; returns per-episode metrics."""
     results = []
     for seed in episode_seeds:

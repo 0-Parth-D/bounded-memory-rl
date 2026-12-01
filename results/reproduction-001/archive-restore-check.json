@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "split": "validation",
+  "episodes": 500,
+  "source_model_unchanged": true
+}

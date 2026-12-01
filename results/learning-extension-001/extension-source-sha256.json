@@ -1,0 +1,7 @@
+{
+  "scripts/final_learning_extension.py": "d7f33f9670f852b83907183e92ca006775da6c37b9e1acad00a700168a33c91c",
+  "scripts/pilot_learning_extension.py": "195fc7c04ca13482ebdcfc1e54dcd3cede4afb0e55086388374628aa9f06efed",
+  "scripts/report_learning_extension.py": "5430649a3754fe3ac26106bb8f62395ab0c96e9481a011c55fc87de24f0ac848",
+  "src/bounded_memory/episodic_control.py": "cd4181d8df9452cb25382cbcafb227f6074f31335786ab035b11a21818c3af05",
+  "src/bounded_memory/marginal_credit.py": "516f5e8e8512dec1496be97c89e8f511b6a4b6a40e069b5975f61e39c8bd1b8d"
+}

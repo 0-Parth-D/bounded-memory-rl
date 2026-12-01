@@ -1,0 +1,15 @@
+{
+  "master_seed": 20261204,
+  "no_further_tuning_after_test": true,
+  "post_hoc_extension": true,
+  "primary_comparisons": [
+    "marginal_selected - loss_debit",
+    "marginal_selected - terminal",
+    "marginal_selected - strongest baseline"
+  ],
+  "selection_budget_note": "Marginal candidate chooses between two named weights with three alphas each; references choose among three alphas. Matched per-alpha pilot results are retained.",
+  "selection_frozen_before_test": true,
+  "test_episodes": 4000,
+  "training_episodes": 30000,
+  "training_runs": 10
+}

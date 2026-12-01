@@ -1,0 +1,1685 @@
+{
+  "data_kind": "project",
+  "master_seed": 20261204,
+  "selected": {
+    "context": {
+      "loss_debit": {
+        "alpha": 0.05,
+        "family": "loss_debit",
+        "per_run": [
+          0.692,
+          0.684,
+          0.6975
+        ],
+        "reward": "hindsight_loss",
+        "seconds": 39.16109495799999,
+        "setting": "context",
+        "step_decay": 0.0,
+        "target": "td",
+        "test_evaluated": false,
+        "validation_accuracy": [
+          0.6911666666666667,
+          0.016864856932719854
+        ]
+      },
+      "marginal_selected": {
+        "alpha": 0.05,
+        "family": "marginal",
+        "per_run": [
+          0.705,
+          0.717,
+          0.71875
+        ],
+        "reward": "marginal",
+        "seconds": 39.41730862499999,
+        "setting": "context",
+        "step_decay": 0.0,
+        "target": "td",
+        "test_evaluated": false,
+        "validation_accuracy": [
+          0.7135833333333332,
+          0.018594542658361152
+        ]
+      },
+      "terminal": {
+        "alpha": 0.5,
+        "family": "td_fixed",
+        "per_run": [
+          0.629,
+          0.63325,
+          0.6
+        ],
+        "reward": "terminal",
+        "seconds": 29.078051459000008,
+        "setting": "context",
+        "step_decay": 0.0,
+        "target": "td",
+        "test_evaluated": false,
+        "validation_accuracy": [
+          0.62075,
+          0.0449546816599321
+        ]
+      }
+    },
+    "fixed": {
+      "loss_debit": {
+        "alpha": 0.05,
+        "family": "loss_debit",
+        "per_run": [
+          0.893,
+          0.9025,
+          0.89075
+        ],
+        "reward": "hindsight_loss",
+        "seconds": 31.658744208999998,
+        "setting": "fixed",
+        "step_decay": 0.0,
+        "target": "td",
+        "test_evaluated": false,
+        "validation_accuracy": [
+          0.8954166666666667,
+          0.01549395388418576
+        ]
+      },
+      "marginal_selected": {
+        "alpha": 0.1,
+        "family": "mixed_marginal",
+        "per_run": [
+          0.90725,
+          0.908,
+          0.908
+        ],
+        "reward": "mixed_marginal",
+        "seconds": 34.63727841600001,
+        "setting": "fixed",
+        "step_decay": 0.0,
+        "target": "td",
+        "test_evaluated": false,
+        "validation_accuracy": [
+          0.9077500000000001,
+          0.0010757500000000409
+        ]
+      },
+      "terminal": {
+        "alpha": 0.5,
+        "family": "td_fixed",
+        "per_run": [
+          0.79275,
+          0.7865,
+          0.8325
+        ],
+        "reward": "terminal",
+        "seconds": 23.752008791,
+        "setting": "fixed",
+        "step_decay": 0.0,
+        "target": "td",
+        "test_evaluated": false,
+        "validation_accuracy": [
+          0.8039166666666667,
+          0.061985151040446405
+        ]
+      }
+    }
+  },
+  "settings": {
+    "context": {
+      "methods": {
+        "fifo": {
+          "missing_rate": [
+            0.46262499999999995,
+            4.18554080283684e-17
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.537375,
+            0.0
+          ],
+          "test_accuracy_per_run": [
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375,
+            0.537375
+          ]
+        },
+        "loss_debit": {
+          "behavior_diagnostics": {
+            "episodes_per_run": 300,
+            "per_run": [
+              {
+                "negative_memory_changes": 0.02375,
+                "redundant_inplace_writes": 0.14833333333333334,
+                "redundant_moves": 0.005416666666666667,
+                "writes": 0.5779166666666666
+              },
+              {
+                "negative_memory_changes": 0.02875,
+                "redundant_inplace_writes": 0.15125,
+                "redundant_moves": 0.015416666666666667,
+                "writes": 0.6
+              },
+              {
+                "negative_memory_changes": 0.02375,
+                "redundant_inplace_writes": 0.14416666666666667,
+                "redundant_moves": 0.012916666666666667,
+                "writes": 0.5754166666666667
+              },
+              {
+                "negative_memory_changes": 0.014583333333333334,
+                "redundant_inplace_writes": 0.14583333333333334,
+                "redundant_moves": 0.005416666666666667,
+                "writes": 0.5545833333333333
+              },
+              {
+                "negative_memory_changes": 0.009583333333333333,
+                "redundant_inplace_writes": 0.16541666666666666,
+                "redundant_moves": 0.0033333333333333335,
+                "writes": 0.5608333333333333
+              },
+              {
+                "negative_memory_changes": 0.019166666666666665,
+                "redundant_inplace_writes": 0.13458333333333333,
+                "redundant_moves": 0.012916666666666667,
+                "writes": 0.5616666666666666
+              },
+              {
+                "negative_memory_changes": 0.011666666666666667,
+                "redundant_inplace_writes": 0.15541666666666668,
+                "redundant_moves": 0.007916666666666667,
+                "writes": 0.56375
+              },
+              {
+                "negative_memory_changes": 0.020833333333333332,
+                "redundant_inplace_writes": 0.13875,
+                "redundant_moves": 0.011666666666666667,
+                "writes": 0.5616666666666666
+              },
+              {
+                "negative_memory_changes": 0.0125,
+                "redundant_inplace_writes": 0.16125,
+                "redundant_moves": 0.0033333333333333335,
+                "writes": 0.5641666666666667
+              },
+              {
+                "negative_memory_changes": 0.0125,
+                "redundant_inplace_writes": 0.16333333333333333,
+                "redundant_moves": 0.005833333333333334,
+                "writes": 0.5704166666666667
+              }
+            ],
+            "rates": {
+              "negative_memory_changes": [
+                0.017708333333333336,
+                0.004607123217396923
+              ],
+              "redundant_inplace_writes": [
+                0.15083333333333335,
+                0.007480861832035128
+              ],
+              "redundant_moves": [
+                0.008416666666666666,
+                0.0031691927468468473
+              ],
+              "writes": [
+                0.5690416666666667,
+                0.009285790955735063
+              ]
+            }
+          },
+          "missing_rate": [
+            0.30860624999999997,
+            0.003948222946564856
+          ],
+          "stale_rate": [
+            0.0020125,
+            0.001302867765018768
+          ],
+          "test_accuracy": [
+            0.6893812500000001,
+            0.0037713222134493057
+          ],
+          "test_accuracy_per_run": [
+            0.6894375,
+            0.6926875,
+            0.687375,
+            0.6958125,
+            0.6848125,
+            0.69725,
+            0.679625,
+            0.692,
+            0.686625,
+            0.6881875
+          ],
+          "training_episodes": [
+            0,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000,
+            30000
+          ],
+          "validation_accuracy_per_seed": [
+            [
+              0.0,
+              0.60675,
+              0.64375,
+              0.6625,
+              0.67475,
+              0.67325,
+              0.6815
+            ],
+            [
+              0.0,
+              0.59975,
+              0.66675,
+              0.66925,
+              0.682,
+              0.68025,
+              0.67975
+            ],
+            [
+              0.0,
+              0.58675,
+              0.649,
+              0.67125,
+              0.68125,
+              0.67475,
+              0.678
+            ],
+            [
+              0.0,
+              0.6115,
+              0.6615,
+              0.68475,
+              0.68025,
+              0.676,
+              0.68325
+            ],
+            [
+              0.0,
+              0.60775,
+              0.653,
+              0.66375,
+              0.692,
+              0.6875,
+              0.68975
+            ],
+            [
+              0.0,
+              0.61125,
+              0.66575,
+              0.6955,
+              0.69875,
+              0.69125,
+              0.691
+            ],
+            [
+              0.0,
+              0.62025,
+              0.6595,
+              0.6795,
+              0.67525,
+              0.684,
+              0.6765
+            ],
+            [
+              0.0,
+              0.63025,
+              0.6485,
+              0.67425,
+              0.686,
+              0.69175,
+              0.6925
+            ],
+            [
+              0.0,
+              0.62475,
+              0.6545,
+              0.68925,
+              0.692,
+              0.6935,
+              0.69375
+            ],
+            [
+              0.0,
+              0.62325,
+              0.65325,
+              0.6645,
+              0.68125,
+              0.67825,
+              0.68425
+            ]
+          ],
+          "validation_auc": [
+            0.60885625,
+            0.004260593752882409
+          ]
+        },
+        "marginal_selected": {
+          "behavior_diagnostics": {
+            "episodes_per_run": 300,
+            "per_run": [
+              {
+                "negative_memory_changes": 0.021666666666666667,
+                "redundant_inplace_writes": 0.05458333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.4920833333333333
+              },
+              {
+                "negative_memory_changes": 0.029583333333333333,
+                "redundant_inplace_writes": 0.07541666666666667,
+                "redundant_moves": 0.0,
+                "writes": 0.5195833333333333
+              },
+              {
+                "negative_memory_changes": 0.02625,
+                "redundant_inplace_writes": 0.049166666666666664,
+                "redundant_moves": 0.0008333333333333334,
+                "writes": 0.4866666666666667
+              },
+              {
+                "negative_memory_changes": 0.028333333333333332,
+                "redundant_inplace_writes": 0.07,
+                "redundant_moves": 0.0,
+                "writes": 0.51
+              },
+              {
+                "negative_memory_changes": 0.027916666666666666,
+                "redundant_inplace_writes": 0.07166666666666667,
+                "redundant_moves": 0.0008333333333333334,
+                "writes": 0.51875
+              },
+              {
+                "negative_memory_changes": 0.028333333333333332,
+                "redundant_inplace_writes": 0.06333333333333334,
+                "redundant_moves": 0.0,
+                "writes": 0.50875
+              },
+              {
+                "negative_memory_changes": 0.0175,
+                "redundant_inplace_writes": 0.0675,
+                "redundant_moves": 0.0,
+                "writes": 0.50375
+              },
+              {
+                "negative_memory_changes": 0.027083333333333334,
+                "redundant_inplace_writes": 0.08958333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5345833333333333
+              },
+              {
+                "negative_memory_changes": 0.027083333333333334,
+                "redundant_inplace_writes": 0.07958333333333334,
+                "redundant_moves": 0.0,
+                "writes": 0.5241666666666667
+              },
+              {
+                "negative_memory_changes": 0.024583333333333332,
+                "redundant_inplace_writes": 0.05375,
+                "redundant_moves": 0.0016666666666666668,
+                "writes": 0.4866666666666667
+              }
+            ],
+            "rates": {
+              "negative_memory_changes": [
+                0.025833333333333337,
+                0.002639747909891733
+              ],
+              "redundant_inplace_writes": [
+                0.06745833333333333,
+                0.009014393752724954
+              ],
+              "redundant_moves": [
+                0.0003333333333333334,
+                0.00041678918198799524
+              ],
+              "writes": [
+                0.5085,
+                0.011684466123162544
+              ]
+            }
+          },
+          "missing_rate": [
+            0.2861875,
+            0.0022782391048241594
+          ],
+          "stale_rate": [
+            0.0009875,
+            0.0004990802265167394
+          ],
+          "test_accuracy": [
+            0.712825,
+            0.0024694399315684993
+          ],
+          "test_accuracy_per_run": [
+            0.709375,
+            0.7115625,
+            0.7156875,
+            0.716,
+            0.7110625,
+            0.7166875,
+            0.707125,
+            0.7128125,
+            0.7173125,
+            0.710625
+          ],
+          "training_episodes": [
+            0,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000,
+            30000
+          ],
+          "validation_accuracy_per_seed": [
+            [
+              0.0,
+              0.6415,
+              0.689,
+              0.69375,
+              0.70575,
+              0.71775,
+              0.724
+            ],
+            [
+              0.0,
+              0.659,
+              0.679,
+              0.7075,
+              0.7075,
+              0.70075,
+              0.7125
+            ],
+            [
+              0.0,
+              0.64225,
+              0.69075,
+              0.691,
+              0.7155,
+              0.7235,
+              0.71975
+            ],
+            [
+              0.0,
+              0.6535,
+              0.70325,
+              0.7075,
+              0.69975,
+              0.708,
+              0.7155
+            ],
+            [
+              0.0,
+              0.66275,
+              0.686,
+              0.70325,
+              0.70775,
+              0.70275,
+              0.70875
+            ],
+            [
+              0.0,
+              0.6485,
+              0.6925,
+              0.69525,
+              0.7125,
+              0.715,
+              0.718
+            ],
+            [
+              0.0,
+              0.65675,
+              0.70325,
+              0.703,
+              0.71225,
+              0.7135,
+              0.71025
+            ],
+            [
+              0.0,
+              0.655,
+              0.6825,
+              0.694,
+              0.70375,
+              0.70725,
+              0.71025
+            ],
+            [
+              0.0,
+              0.64825,
+              0.687,
+              0.70175,
+              0.706,
+              0.7075,
+              0.70775
+            ],
+            [
+              0.0,
+              0.66025,
+              0.6935,
+              0.7095,
+              0.70875,
+              0.7145,
+              0.70875
+            ]
+          ],
+          "validation_auc": [
+            0.6366458333333334,
+            0.0018107014298485438
+          ]
+        },
+        "priority": {
+          "missing_rate": [
+            0.33248750000000005,
+            0.003255843025047426
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.6675125000000002,
+            0.0032558430250474264
+          ],
+          "test_accuracy_per_run": [
+            0.6726875,
+            0.6726875,
+            0.664875,
+            0.664875,
+            0.664875,
+            0.6624375,
+            0.6624375,
+            0.664875,
+            0.6726875,
+            0.6726875
+          ]
+        },
+        "random": {
+          "missing_rate": [
+            0.4594875,
+            0.002162087604608103
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.5405125,
+            0.002162087604608097
+          ],
+          "test_accuracy_per_run": [
+            0.5433125,
+            0.5363125,
+            0.5380625,
+            0.5414375,
+            0.5449375,
+            0.5385,
+            0.537,
+            0.543875,
+            0.53975,
+            0.5419375
+          ]
+        },
+        "recency": {
+          "missing_rate": [
+            0.4525625,
+            0.0
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.5474375,
+            0.0
+          ],
+          "test_accuracy_per_run": [
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375,
+            0.5474375
+          ]
+        },
+        "seen_count": {
+          "missing_rate": [
+            0.278,
+            0.0
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.7219999999999999,
+            8.37108160567368e-17
+          ],
+          "test_accuracy_per_run": [
+            0.722,
+            0.722,
+            0.722,
+            0.722,
+            0.722,
+            0.722,
+            0.722,
+            0.722,
+            0.722,
+            0.722
+          ]
+        },
+        "terminal": {
+          "behavior_diagnostics": {
+            "episodes_per_run": 300,
+            "per_run": [
+              {
+                "negative_memory_changes": 0.03958333333333333,
+                "redundant_inplace_writes": 0.049166666666666664,
+                "redundant_moves": 0.0175,
+                "writes": 0.47583333333333333
+              },
+              {
+                "negative_memory_changes": 0.08541666666666667,
+                "redundant_inplace_writes": 0.04833333333333333,
+                "redundant_moves": 0.024583333333333332,
+                "writes": 0.6508333333333334
+              },
+              {
+                "negative_memory_changes": 0.05541666666666667,
+                "redundant_inplace_writes": 0.059166666666666666,
+                "redundant_moves": 0.03166666666666667,
+                "writes": 0.5683333333333334
+              },
+              {
+                "negative_memory_changes": 0.09375,
+                "redundant_inplace_writes": 0.056666666666666664,
+                "redundant_moves": 0.022083333333333333,
+                "writes": 0.7016666666666667
+              },
+              {
+                "negative_memory_changes": 0.07125,
+                "redundant_inplace_writes": 0.0375,
+                "redundant_moves": 0.0375,
+                "writes": 0.6091666666666666
+              },
+              {
+                "negative_memory_changes": 0.07833333333333334,
+                "redundant_inplace_writes": 0.050416666666666665,
+                "redundant_moves": 0.024166666666666666,
+                "writes": 0.6229166666666667
+              },
+              {
+                "negative_memory_changes": 0.09041666666666667,
+                "redundant_inplace_writes": 0.05708333333333333,
+                "redundant_moves": 0.025416666666666667,
+                "writes": 0.675
+              },
+              {
+                "negative_memory_changes": 0.05,
+                "redundant_inplace_writes": 0.03958333333333333,
+                "redundant_moves": 0.024166666666666666,
+                "writes": 0.5104166666666666
+              },
+              {
+                "negative_memory_changes": 0.08916666666666667,
+                "redundant_inplace_writes": 0.05458333333333333,
+                "redundant_moves": 0.03375,
+                "writes": 0.6875
+              },
+              {
+                "negative_memory_changes": 0.0925,
+                "redundant_inplace_writes": 0.049166666666666664,
+                "redundant_moves": 0.05375,
+                "writes": 0.6975
+              }
+            ],
+            "rates": {
+              "negative_memory_changes": [
+                0.07458333333333333,
+                0.014087844277563866
+              ],
+              "redundant_inplace_writes": [
+                0.05016666666666666,
+                0.005160755311859776
+              ],
+              "redundant_moves": [
+                0.029458333333333336,
+                0.0074319509967474585
+              ],
+              "writes": [
+                0.6199166666666667,
+                0.056823501389536596
+              ]
+            }
+          },
+          "missing_rate": [
+            0.36026875,
+            0.006353633258678159
+          ],
+          "stale_rate": [
+            0.010918750000000001,
+            0.0022443624480643163
+          ],
+          "test_accuracy": [
+            0.6288124999999999,
+            0.005972952001523207
+          ],
+          "test_accuracy_per_run": [
+            0.638875,
+            0.6304375,
+            0.623375,
+            0.63625,
+            0.615875,
+            0.63675,
+            0.6196875,
+            0.631375,
+            0.635375,
+            0.620125
+          ],
+          "training_episodes": [
+            0,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000,
+            30000
+          ],
+          "validation_accuracy_per_seed": [
+            [
+              0.0,
+              0.52725,
+              0.565,
+              0.5815,
+              0.59675,
+              0.601,
+              0.63275
+            ],
+            [
+              0.0,
+              0.531,
+              0.57325,
+              0.5865,
+              0.59925,
+              0.616,
+              0.6355
+            ],
+            [
+              0.0,
+              0.509,
+              0.57475,
+              0.59025,
+              0.59575,
+              0.599,
+              0.618
+            ],
+            [
+              0.0,
+              0.517,
+              0.572,
+              0.5835,
+              0.596,
+              0.62025,
+              0.6185
+            ],
+            [
+              0.0,
+              0.53325,
+              0.56275,
+              0.57825,
+              0.5925,
+              0.59825,
+              0.6125
+            ],
+            [
+              0.0,
+              0.5225,
+              0.5545,
+              0.60975,
+              0.614,
+              0.61125,
+              0.62925
+            ],
+            [
+              0.0,
+              0.51525,
+              0.5945,
+              0.5725,
+              0.60175,
+              0.6245,
+              0.62275
+            ],
+            [
+              0.0,
+              0.5385,
+              0.5645,
+              0.603,
+              0.6105,
+              0.61525,
+              0.6285
+            ],
+            [
+              0.0,
+              0.53,
+              0.56275,
+              0.58925,
+              0.60475,
+              0.6165,
+              0.63075
+            ],
+            [
+              0.0,
+              0.5085,
+              0.5545,
+              0.58825,
+              0.60275,
+              0.5925,
+              0.603
+            ]
+          ],
+          "validation_auc": [
+            0.5336291666666666,
+            0.003615182054265893
+          ]
+        }
+      },
+      "paired_differences": {
+        "marginal_selected - loss_debit": [
+          0.023443749999999996,
+          0.003092883076036222
+        ],
+        "marginal_selected - seen_count": [
+          -0.009174999999999978,
+          0.0024694399315684993
+        ],
+        "marginal_selected - terminal": [
+          0.0840125,
+          0.005246805314665307
+        ]
+      },
+      "reference": "seen_count"
+    },
+    "fixed": {
+      "methods": {
+        "fifo": {
+          "missing_rate": [
+            0.5176875,
+            0.0
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.48231250000000003,
+            4.18554080283684e-17
+          ],
+          "test_accuracy_per_run": [
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125,
+            0.4823125
+          ]
+        },
+        "loss_debit": {
+          "behavior_diagnostics": {
+            "episodes_per_run": 300,
+            "per_run": [
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.17,
+                "redundant_moves": 0.0,
+                "writes": 0.5895833333333333
+              },
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.16291666666666665,
+                "redundant_moves": 0.0,
+                "writes": 0.5754166666666667
+              },
+              {
+                "negative_memory_changes": 0.007083333333333333,
+                "redundant_inplace_writes": 0.15833333333333333,
+                "redundant_moves": 0.004583333333333333,
+                "writes": 0.5758333333333333
+              },
+              {
+                "negative_memory_changes": 0.007083333333333333,
+                "redundant_inplace_writes": 0.16125,
+                "redundant_moves": 0.0033333333333333335,
+                "writes": 0.57875
+              },
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.16833333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5883333333333334
+              },
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.16708333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5870833333333333
+              },
+              {
+                "negative_memory_changes": 0.011666666666666667,
+                "redundant_inplace_writes": 0.16541666666666666,
+                "redundant_moves": 0.004583333333333333,
+                "writes": 0.6091666666666666
+              },
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.16458333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5770833333333333
+              },
+              {
+                "negative_memory_changes": 0.009583333333333333,
+                "redundant_inplace_writes": 0.16458333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5954166666666667
+              },
+              {
+                "negative_memory_changes": 0.0075,
+                "redundant_inplace_writes": 0.16458333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5970833333333333
+              }
+            ],
+            "rates": {
+              "negative_memory_changes": [
+                0.007000000000000001,
+                0.0015313812392738783
+              ],
+              "redundant_inplace_writes": [
+                0.16470833333333332,
+                0.00242153014784959
+              ],
+              "redundant_moves": [
+                0.00125,
+                0.001460114721520196
+              ],
+              "writes": [
+                0.587375,
+                0.007894340091430484
+              ]
+            }
+          },
+          "missing_rate": [
+            0.10226874999999999,
+            0.0005678709152670621
+          ],
+          "stale_rate": [
+            0.01025,
+            0.005816683629870203
+          ],
+          "test_accuracy": [
+            0.8874812500000001,
+            0.005824392636911289
+          ],
+          "test_accuracy_per_run": [
+            0.894875,
+            0.881875,
+            0.88025,
+            0.88,
+            0.898375,
+            0.8974375,
+            0.89675,
+            0.8815,
+            0.881875,
+            0.881875
+          ],
+          "training_episodes": [
+            0,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000,
+            30000
+          ],
+          "validation_accuracy_per_seed": [
+            [
+              0.0,
+              0.8485,
+              0.87425,
+              0.90225,
+              0.90225,
+              0.9055,
+              0.9055
+            ],
+            [
+              0.0,
+              0.86175,
+              0.8785,
+              0.87925,
+              0.884,
+              0.884,
+              0.88725
+            ],
+            [
+              0.0,
+              0.8555,
+              0.87675,
+              0.885,
+              0.885,
+              0.885,
+              0.885
+            ],
+            [
+              0.0,
+              0.835,
+              0.889,
+              0.87275,
+              0.885,
+              0.885,
+              0.885
+            ],
+            [
+              0.0,
+              0.827,
+              0.882,
+              0.9065,
+              0.9065,
+              0.9065,
+              0.9065
+            ],
+            [
+              0.0,
+              0.85,
+              0.89325,
+              0.9015,
+              0.90625,
+              0.90625,
+              0.90625
+            ],
+            [
+              0.0,
+              0.873,
+              0.89425,
+              0.8945,
+              0.90425,
+              0.90425,
+              0.90425
+            ],
+            [
+              0.0,
+              0.85325,
+              0.87575,
+              0.8825,
+              0.8825,
+              0.88725,
+              0.88725
+            ],
+            [
+              0.0,
+              0.876,
+              0.865,
+              0.8705,
+              0.88725,
+              0.88725,
+              0.88725
+            ],
+            [
+              0.0,
+              0.847,
+              0.88725,
+              0.882,
+              0.88725,
+              0.88725,
+              0.88725
+            ]
+          ],
+          "validation_auc": [
+            0.8093166666666667,
+            0.00478869668841957
+          ]
+        },
+        "marginal_selected": {
+          "behavior_diagnostics": {
+            "episodes_per_run": 300,
+            "per_run": [
+              {
+                "negative_memory_changes": 0.00625,
+                "redundant_inplace_writes": 0.06041666666666667,
+                "redundant_moves": 0.0004166666666666667,
+                "writes": 0.4820833333333333
+              },
+              {
+                "negative_memory_changes": 0.011666666666666667,
+                "redundant_inplace_writes": 0.10125,
+                "redundant_moves": 0.0,
+                "writes": 0.5595833333333333
+              },
+              {
+                "negative_memory_changes": 0.009583333333333333,
+                "redundant_inplace_writes": 0.06666666666666667,
+                "redundant_moves": 0.0,
+                "writes": 0.505
+              },
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.07041666666666667,
+                "redundant_moves": 0.0,
+                "writes": 0.49041666666666667
+              },
+              {
+                "negative_memory_changes": 0.009166666666666667,
+                "redundant_inplace_writes": 0.08833333333333333,
+                "redundant_moves": 0.004583333333333333,
+                "writes": 0.5341666666666667
+              },
+              {
+                "negative_memory_changes": 0.0125,
+                "redundant_inplace_writes": 0.10375,
+                "redundant_moves": 0.0,
+                "writes": 0.5633333333333334
+              },
+              {
+                "negative_memory_changes": 0.010416666666666666,
+                "redundant_inplace_writes": 0.08666666666666667,
+                "redundant_moves": 0.0,
+                "writes": 0.5266666666666666
+              },
+              {
+                "negative_memory_changes": 0.008333333333333333,
+                "redundant_inplace_writes": 0.05416666666666667,
+                "redundant_moves": 0.0,
+                "writes": 0.49541666666666667
+              },
+              {
+                "negative_memory_changes": 0.005416666666666667,
+                "redundant_inplace_writes": 0.085,
+                "redundant_moves": 0.0,
+                "writes": 0.4970833333333333
+              },
+              {
+                "negative_memory_changes": 0.0075,
+                "redundant_inplace_writes": 0.12416666666666666,
+                "redundant_moves": 0.0,
+                "writes": 0.5641666666666667
+              }
+            ],
+            "rates": {
+              "negative_memory_changes": [
+                0.008624999999999999,
+                0.0017885439628212787
+              ],
+              "redundant_inplace_writes": [
+                0.08408333333333332,
+                0.015560481855756696
+              ],
+              "redundant_moves": [
+                0.0005,
+                0.001030543289834164
+              ],
+              "writes": [
+                0.5217916666666667,
+                0.022963864162738868
+              ]
+            }
+          },
+          "missing_rate": [
+            0.10248125,
+            0.0006519791011077356
+          ],
+          "stale_rate": [
+            0.0021312500000000003,
+            0.004498818674819674
+          ],
+          "test_accuracy": [
+            0.8953875,
+            0.004321688816741667
+          ],
+          "test_accuracy_per_run": [
+            0.89725,
+            0.898375,
+            0.898375,
+            0.8974375,
+            0.8968125,
+            0.896625,
+            0.896125,
+            0.896125,
+            0.878375,
+            0.898375
+          ],
+          "training_episodes": [
+            0,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000,
+            30000
+          ],
+          "validation_accuracy_per_seed": [
+            [
+              0.0,
+              0.808,
+              0.86225,
+              0.88625,
+              0.9055,
+              0.9055,
+              0.9055
+            ],
+            [
+              0.0,
+              0.8505,
+              0.85775,
+              0.838,
+              0.88725,
+              0.88725,
+              0.9065
+            ],
+            [
+              0.0,
+              0.8655,
+              0.86175,
+              0.86175,
+              0.8775,
+              0.89575,
+              0.9065
+            ],
+            [
+              0.0,
+              0.8555,
+              0.86075,
+              0.8855,
+              0.8855,
+              0.906,
+              0.906
+            ],
+            [
+              0.0,
+              0.84575,
+              0.8065,
+              0.859,
+              0.885,
+              0.90425,
+              0.90425
+            ],
+            [
+              0.0,
+              0.83625,
+              0.84675,
+              0.88175,
+              0.88625,
+              0.905,
+              0.905
+            ],
+            [
+              0.0,
+              0.8315,
+              0.87925,
+              0.88725,
+              0.88725,
+              0.90375,
+              0.90375
+            ],
+            [
+              0.0,
+              0.8635,
+              0.8705,
+              0.88725,
+              0.88725,
+              0.90275,
+              0.90275
+            ],
+            [
+              0.0,
+              0.82925,
+              0.82275,
+              0.85425,
+              0.88325,
+              0.88625,
+              0.88625
+            ],
+            [
+              0.0,
+              0.87275,
+              0.86125,
+              0.85175,
+              0.88725,
+              0.88725,
+              0.9065
+            ]
+          ],
+          "validation_auc": [
+            0.8008833333333334,
+            0.0053104074075635355
+          ]
+        },
+        "priority": {
+          "missing_rate": [
+            0.101625,
+            0.0
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.898375,
+            0.0
+          ],
+          "test_accuracy_per_run": [
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375,
+            0.898375
+          ]
+        },
+        "random": {
+          "missing_rate": [
+            0.51041875,
+            0.002236928991699633
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.48958124999999997,
+            0.002236928991699607
+          ],
+          "test_accuracy_per_run": [
+            0.484875,
+            0.4888125,
+            0.4911875,
+            0.4904375,
+            0.48425,
+            0.4929375,
+            0.491125,
+            0.489625,
+            0.4939375,
+            0.488625
+          ]
+        },
+        "recency": {
+          "missing_rate": [
+            0.5163125,
+            0.0
+          ],
+          "stale_rate": [
+            0.0,
+            0.0
+          ],
+          "test_accuracy": [
+            0.4836875,
+            0.0
+          ],
+          "test_accuracy_per_run": [
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875,
+            0.4836875
+          ]
+        },
+        "terminal": {
+          "behavior_diagnostics": {
+            "episodes_per_run": 300,
+            "per_run": [
+              {
+                "negative_memory_changes": 0.03791666666666667,
+                "redundant_inplace_writes": 0.06583333333333333,
+                "redundant_moves": 0.020416666666666666,
+                "writes": 0.6220833333333333
+              },
+              {
+                "negative_memory_changes": 0.0325,
+                "redundant_inplace_writes": 0.06541666666666666,
+                "redundant_moves": 0.009583333333333333,
+                "writes": 0.57
+              },
+              {
+                "negative_memory_changes": 0.044583333333333336,
+                "redundant_inplace_writes": 0.04708333333333333,
+                "redundant_moves": 0.018333333333333333,
+                "writes": 0.58125
+              },
+              {
+                "negative_memory_changes": 0.04833333333333333,
+                "redundant_inplace_writes": 0.05416666666666667,
+                "redundant_moves": 0.015833333333333335,
+                "writes": 0.6270833333333333
+              },
+              {
+                "negative_memory_changes": 0.01125,
+                "redundant_inplace_writes": 0.058333333333333334,
+                "redundant_moves": 0.00625,
+                "writes": 0.4666666666666667
+              },
+              {
+                "negative_memory_changes": 0.04375,
+                "redundant_inplace_writes": 0.0425,
+                "redundant_moves": 0.035833333333333335,
+                "writes": 0.58
+              },
+              {
+                "negative_memory_changes": 0.01125,
+                "redundant_inplace_writes": 0.07583333333333334,
+                "redundant_moves": 0.0008333333333333334,
+                "writes": 0.44375
+              },
+              {
+                "negative_memory_changes": 0.024166666666666666,
+                "redundant_inplace_writes": 0.08541666666666667,
+                "redundant_moves": 0.00875,
+                "writes": 0.5425
+              },
+              {
+                "negative_memory_changes": 0.019166666666666665,
+                "redundant_inplace_writes": 0.07083333333333333,
+                "redundant_moves": 0.0,
+                "writes": 0.5125
+              },
+              {
+                "negative_memory_changes": 0.015833333333333335,
+                "redundant_inplace_writes": 0.0775,
+                "redundant_moves": 0.004166666666666667,
+                "writes": 0.5179166666666667
+              }
+            ],
+            "rates": {
+              "negative_memory_changes": [
+                0.028874999999999994,
+                0.010253631879932432
+              ],
+              "redundant_inplace_writes": [
+                0.06429166666666666,
+                0.009858077437154996
+              ],
+              "redundant_moves": [
+                0.012,
+                0.007811070430983054
+              ],
+              "writes": [
+                0.546375,
+                0.043970776094359273
+              ]
+            }
+          },
+          "missing_rate": [
+            0.17004999999999998,
+            0.026805293198429114
+          ],
+          "stale_rate": [
+            0.0451625,
+            0.02717675665434297
+          ],
+          "test_accuracy": [
+            0.7847875,
+            0.024893824851180458
+          ],
+          "test_accuracy_per_run": [
+            0.816375,
+            0.8359375,
+            0.7446875,
+            0.7534375,
+            0.7818125,
+            0.762375,
+            0.7345625,
+            0.8056875,
+            0.818375,
+            0.794625
+          ],
+          "training_episodes": [
+            0,
+            5000,
+            10000,
+            15000,
+            20000,
+            25000,
+            30000
+          ],
+          "validation_accuracy_per_seed": [
+            [
+              0.0,
+              0.56725,
+              0.69025,
+              0.8075,
+              0.793,
+              0.781,
+              0.811
+            ],
+            [
+              0.0,
+              0.66,
+              0.7205,
+              0.77225,
+              0.72425,
+              0.85,
+              0.84175
+            ],
+            [
+              0.0,
+              0.602,
+              0.6375,
+              0.73,
+              0.77675,
+              0.793,
+              0.74125
+            ],
+            [
+              0.0,
+              0.6595,
+              0.75275,
+              0.779,
+              0.76575,
+              0.82425,
+              0.7495
+            ],
+            [
+              0.0,
+              0.693,
+              0.7295,
+              0.708,
+              0.73075,
+              0.7745,
+              0.79025
+            ],
+            [
+              0.0,
+              0.6065,
+              0.68725,
+              0.7175,
+              0.67625,
+              0.7345,
+              0.75875
+            ],
+            [
+              0.0,
+              0.65675,
+              0.76525,
+              0.73,
+              0.74375,
+              0.7915,
+              0.74175
+            ],
+            [
+              0.0,
+              0.7125,
+              0.7485,
+              0.73125,
+              0.81075,
+              0.73075,
+              0.81775
+            ],
+            [
+              0.0,
+              0.65925,
+              0.689,
+              0.777,
+              0.71275,
+              0.81525,
+              0.831
+            ],
+            [
+              0.0,
+              0.5915,
+              0.7465,
+              0.76125,
+              0.687,
+              0.7355,
+              0.80325
+            ]
+          ],
+          "validation_auc": [
+            0.6713895833333334,
+            0.013937059828916888
+          ]
+        }
+      },
+      "paired_differences": {
+        "marginal_selected - loss_debit": [
+          0.007906250000000014,
+          0.006690098761941521
+        ],
+        "marginal_selected - priority": [
+          -0.002987500000000032,
+          0.004321688816741667
+        ],
+        "marginal_selected - terminal": [
+          0.1106,
+          0.026513541861942918
+        ]
+      },
+      "reference": "priority"
+    }
+  },
+  "study": "post-hoc fresh-test confirmation",
+  "test_episodes": 4000,
+  "training_seeds": 10
+}

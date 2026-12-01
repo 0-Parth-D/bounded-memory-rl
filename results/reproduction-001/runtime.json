@@ -1,0 +1,9 @@
+{
+  "data_kind": "project",
+  "driver_sha256": "8191fd9ec52b8f491cbc064509d9ca54be7c2d51a6087cbaf18104e05f16c2d9",
+  "executable": "/Users/parth/TAMU/DRL/Project/bounded-memory-rl/.venv/bin/python",
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "source_note": "Source tree includes the tested optional write_selected=False tuning flag; raw runs capture source hashes and git_dirty. Original selected inputs are preserved.",
+  "source_revision": "7ccf14c122d18065038bb397574d123dd469556b",
+  "workers": 4
+}

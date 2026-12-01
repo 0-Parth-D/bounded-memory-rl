@@ -1,6 +1,6 @@
 # Experiment configuration and run logging
 
-This layer prepares reproducible settings and records. The [executable runner](runner.md) connects these APIs to scheduled training, periodic validation, model saving, and completion/failure tracking, tested with a fake environment. The live memory environment, hindsight method, baselines, and measured project results remain separate work.
+This layer prepares reproducible settings and records. The [executable runner](runner.md) connects these APIs to scheduled training, periodic validation, model saving, and completion/failure tracking, tested with a fake environment. The live memory environment, hindsight methods, baselines, and study pipeline are integrated; [independently regenerated evidence](../results/reproduction-001/README.md) is available.
 
 ## Prepare a run
 
@@ -95,4 +95,4 @@ The first metric changes status to `running` with records available. The runner 
 
 After a real validation trial, call `log_validation_trial(trial_id=..., candidate=..., mean_accuracy=..., notes=...)` to append its candidate settings, validation score, and explanation to `validation_trials.jsonl`. This is a record of actual attempts; it does not perform hyperparameter search or count fictitious trials. Retain trial-level per-seed metrics as supporting evidence.
 
-Statistical intervals, learning-curve area, final setting selection, baseline fitting, and connecting the live environment to the runner remain shared integration/analysis work. Preparation and software test records are not scientific results.
+Statistical intervals, learning-curve area, validation selection, baseline fitting, and live integration are implemented in `study.py`; the independently regenerated evidence is ready for report writing. Preparation and software test records are not scientific results.

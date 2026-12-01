@@ -1,0 +1,24 @@
+{
+  "setting": "fixed",
+  "method": "hindsight",
+  "episodes_per_run": 300,
+  "training_runs": 10,
+  "evaluated_decisions": 24000,
+  "unseen_decisions": 1,
+  "unseen": [
+    {
+      "run_index": 4,
+      "seed": 7120417767689216068,
+      "step": 5,
+      "observation": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        3
+      ]
+    }
+  ]
+}

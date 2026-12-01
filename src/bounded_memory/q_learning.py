@@ -6,24 +6,16 @@ on an environment, quiz metadata, or a particular reward-redistribution method.
 
 import json
 import math
-from pathlib import Path
 import random
+from pathlib import Path
 from typing import Dict, Optional, Sequence, Tuple, Union
 
 from bounded_memory.contracts import Observation, Transition
-
-
-def _probability(name: str, value: float, *, positive: bool = False) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a finite number")
-    if not math.isfinite(value) or not 0 <= value <= 1 or (positive and value == 0):
-        raise ValueError(f"{name} must be in {'(0, 1]' if positive else '[0, 1]'}")
-    return float(value)
-
-
-def _observation(value: Observation) -> None:
-    if not isinstance(value, tuple) or not value or any(type(item) is not int for item in value):
-        raise ValueError("Observations must be nonempty tuples of integers")
+from bounded_memory.validation import (
+    validate_learning_episode,
+    validate_observation_key,
+    validate_probability,
+)
 
 
 class QLearningAgent:
@@ -35,12 +27,19 @@ class QLearningAgent:
     evaluation uses the lowest action index and consumes no RNG state.
     """
 
-    def __init__(self, *, alpha: float, epsilon: float, gamma: float = 1.0,
-                 seed: Optional[int] = None, rng: Optional[random.Random] = None):
+    def __init__(
+        self,
+        *,
+        alpha: float,
+        epsilon: float,
+        gamma: float = 1.0,
+        seed: Optional[int] = None,
+        rng: Optional[random.Random] = None,
+    ):
         if seed is not None and rng is not None:
             raise ValueError("Supply either seed or rng, not both")
-        self._alpha = _probability("alpha", alpha, positive=True)
-        self._gamma = _probability("gamma", gamma)
+        self._alpha = validate_probability("alpha", alpha, positive=True)
+        self._gamma = validate_probability("gamma", gamma)
         self.epsilon = epsilon
         self._rng = rng if rng is not None else random.Random(seed)
         self._q_table: Dict[Observation, list] = {}
@@ -59,7 +58,7 @@ class QLearningAgent:
 
     @epsilon.setter
     def epsilon(self, value: float) -> None:
-        self._epsilon = _probability("epsilon", value)
+        self._epsilon = validate_probability("epsilon", value)
 
     @property
     def table_size(self) -> int:
@@ -67,7 +66,7 @@ class QLearningAgent:
 
     def q_values(self, observation: Observation) -> Tuple[float, ...]:
         """Return an immutable snapshot without inserting an unvisited state."""
-        _observation(observation)
+        validate_observation_key(observation)
         return tuple(self._q_table.get(observation, (0.0, 0.0, 0.0)))
 
     def act(self, observation: Observation, explore: bool = True) -> int:
@@ -84,32 +83,26 @@ class QLearningAgent:
         Rewards may be terminal or redistributed. Do not validate these as an
         original EpisodeTrace: hindsight legitimately changes reward timing.
         """
-        if not transitions:
-            raise ValueError("Expected a nonempty complete episode")
-        for index, row in enumerate(transitions):
-            _observation(row.observation)
-            _observation(row.next_observation)
-            if type(row.action) is not int or row.action not in (0, 1, 2):
-                raise ValueError("Action must be 0, 1, or 2")
-            if isinstance(row.reward, bool) or not isinstance(row.reward, (int, float)) or not math.isfinite(row.reward):
-                raise ValueError("Rewards must be finite numbers")
-            final = index == len(transitions) - 1
-            if type(row.terminated) is not bool or row.terminated != final:
-                raise ValueError("Only the last transition must terminate")
-            if not final and row.next_observation != transitions[index + 1].observation:
-                raise ValueError("Transitions must form a continuous episode")
+        validate_learning_episode(transitions)
         for row in transitions:
-            bootstrap = 0.0 if row.terminated else self.gamma * max(self.q_values(row.next_observation))
+            bootstrap = (
+                0.0 if row.terminated else self.gamma * max(self.q_values(row.next_observation))
+            )
             values = self._q_table.setdefault(row.observation, [0.0, 0.0, 0.0])
             values[row.action] += self.alpha * (row.reward + bootstrap - values[row.action])
 
     def save(self, path: Union[str, Path]) -> None:
         """Save values, learning settings, and action RNG state as JSON."""
         payload = {
-            "format_version": 1, "alpha": self.alpha, "epsilon": self.epsilon,
-            "gamma": self.gamma, "rng_state": self._rng.getstate(),
-            "q_table": [{"observation": key, "values": values}
-                        for key, values in sorted(self._q_table.items())],
+            "format_version": 1,
+            "alpha": self.alpha,
+            "epsilon": self.epsilon,
+            "gamma": self.gamma,
+            "rng_state": self._rng.getstate(),
+            "q_table": [
+                {"observation": key, "values": values}
+                for key, values in sorted(self._q_table.items())
+            ],
         }
         Path(path).write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
 
@@ -122,10 +115,14 @@ class QLearningAgent:
         agent = cls(alpha=payload["alpha"], epsilon=payload["epsilon"], gamma=payload["gamma"])
         for entry in payload["q_table"]:
             observation = tuple(entry["observation"])
-            _observation(observation)
+            validate_observation_key(observation)
             values = entry["values"]
-            if len(values) != 3 or any(isinstance(value, bool) or not isinstance(value, (int, float))
-                                       or not math.isfinite(value) for value in values):
+            if len(values) != 3 or any(
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                for value in values
+            ):
                 raise ValueError("Checkpoint action values must be three finite numbers")
             if observation in agent._q_table:
                 raise ValueError("Duplicate observation in checkpoint")

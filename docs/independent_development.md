@@ -28,7 +28,7 @@ Use `validate_trace()` at export/load boundaries for original terminal-reward tr
 Run the shared checks without installing scientific dependencies:
 
 ```sh
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m unittest discover -s tests -p test_contracts.py -v
 ```
 
 After installing the package, `python -m pytest -q` runs the same tests. GitHub Actions runs them on pushes and pull requests. Both members should start from the same pushed scaffold revision, then work on separate branches. Changes to `contracts.py` or schema version require both members' review; never silently change observation order or action numbering.
@@ -65,7 +65,7 @@ The fixture's final reward is 0.75; hindsight credit is `[0.5, 0.25, 0, 0, 0, 0,
 
 ## Parth can implement without Pranav
 
-Current status: the Q-learning agent, training/evaluation loop, seeded stream generator, experiment configuration/schedule, seed manifests, run logging, and [executable runner](runner.md) are implemented and tested. The runner is independently verified with a fake environment, including scheduled multi-seed execution and saved-model evaluation. Live integration and scientific experiments remain. See [stream.md](stream.md) for generated-data records and [experiments.md](experiments.md) for configuration/logging integration.
+Current status: the Q-learning agent, training/evaluation loop, seeded stream generator, experiment configuration/schedule, seed manifests, run logging, and [executable runner](runner.md) are implemented and tested. The runner is independently verified with a fake environment, including scheduled multi-seed execution and saved-model evaluation. The live environment and both hindsight transforms are integrated, and the experiments have been independently regenerated; see [the evidence](../results/reproduction-001/README.md). See [stream.md](stream.md) for generated-data records and [experiments.md](experiments.md) for configuration/logging integration.
 
 - Build `QLearningAgent.act(observation, explore=True) -> int`, `update_episode(transitions)`, and save/load. Pass learning settings and RNG explicitly at construction; do not hardcode claimed tuned values.
 - Build a training loop that accepts an environment factory and optional `reward_transform(trace) -> transitions`. The default transform returns the original transitions. Use a fake environment for collector tests until the real one is available.

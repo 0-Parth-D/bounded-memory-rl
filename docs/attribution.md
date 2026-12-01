@@ -1,5 +1,9 @@
 # Attribution log
 
+The December 1 exploratory extension (`episodic_control.py`, `marginal_credit.py`, associated tests, and pilot/final helpers) was prepared with Codex assistance. Monte Carlo control and visit-based step sizes are established methods; potential-difference motivation is attributed to Sutton/Barto and Ng/Harada/Russell in `docs/learning_extension.md`. These are post-hoc extensions, not claimed as novel general RL algorithms. Original study outputs are preserved.
+
+Independent evidence regeneration, the non-overwriting tuning option, reproduction/plotting helpers, numeric verification, and sampled-coverage correction were prepared with Codex assistance on November 30, 2026. Selected settings were held fixed for final-run reproduction; rerunning the same test manifests is a reproducibility check, not additional independent test evidence.
+
 The executable multi-seed runner, labeled fake smoke environment, model/metadata integrity checks, CLI commands, integration tests, and documentation were prepared with Codex assistance on November 28, 2026. Smoke outputs verify software execution only; they are not results for the proposed memory-management task. No actual hindsight algorithm was substituted by the runner.
 
 Experiment configuration, exploration scheduling, disjoint seed manifests, run provenance/metric/trial logging, the run-preparation CLI, tests, and documentation were prepared with Codex assistance on November 28, 2026. The smoke configuration is illustrative, not selected by validation; no tuning trials or experimental performance are claimed.

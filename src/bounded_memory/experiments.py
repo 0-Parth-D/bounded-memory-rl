@@ -1,10 +1,10 @@
 """Validated experiment settings and explicit, disjoint episode seed manifests."""
 
-from dataclasses import asdict, dataclass
 import json
 import math
-from pathlib import Path
 import random
+from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Tuple, Union
 
 from bounded_memory.config import EnvironmentConfig
@@ -16,8 +16,13 @@ def _integer(name: str, value: int, minimum: int = 1) -> None:
 
 
 def _unit(name: str, value: float, minimum_open: bool = False) -> None:
-    if (isinstance(value, bool) or not isinstance(value, (int, float))
-            or not math.isfinite(value) or not 0 <= value <= 1 or (minimum_open and value == 0)):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or not 0 <= value <= 1
+        or (minimum_open and value == 0)
+    ):
         raise ValueError(f"Invalid {name}")
 
 
@@ -37,7 +42,7 @@ class ExplorationSchedule:
     def value(self, episode_index: int) -> float:
         """Zero-based episode index; does not depend on evaluation calls."""
         _integer("episode_index", episode_index, minimum=0)
-        return max(self.minimum, self.initial * self.decay ** episode_index)
+        return max(self.minimum, self.initial * self.decay**episode_index)
 
 
 @dataclass(frozen=True)
@@ -70,10 +75,18 @@ class ExperimentConfig:
     format_version: int = 1
 
     def __post_init__(self) -> None:
-        if not isinstance(self.environment, EnvironmentConfig) or not isinstance(self.learning, LearningConfig):
+        if not isinstance(self.environment, EnvironmentConfig) or not isinstance(
+            self.learning, LearningConfig
+        ):
             raise ValueError("Expected environment and learning configuration records")
         _integer("master_seed", self.master_seed, minimum=0)
-        for name in ("training_runs", "training_episodes", "validation_episodes", "test_episodes", "evaluation_interval"):
+        for name in (
+            "training_runs",
+            "training_episodes",
+            "validation_episodes",
+            "test_episodes",
+            "evaluation_interval",
+        ):
             _integer(name, getattr(self, name))
         if self.format_version != 1:
             raise ValueError("Unsupported experiment configuration format")
@@ -84,13 +97,26 @@ class ExperimentConfig:
         if self.purpose == "final" and self.training_runs < 10:
             raise ValueError("Final experiments require at least ten training runs")
         if self.environment.memory_slots != 2 or self.environment.count_cap != 2:
-            raise ValueError("The current observation/action contract requires two slots and count cap two")
+            raise ValueError(
+                "The current observation/action contract requires two slots and count cap two"
+            )
 
     @property
     def evaluation_episodes(self) -> Tuple[int, ...]:
         """Training-episode counts: initial, interval, and final validation."""
-        return tuple(sorted({0, self.training_episodes,
-                             *range(self.evaluation_interval, self.training_episodes + 1, self.evaluation_interval)}))
+        return tuple(
+            sorted(
+                {
+                    0,
+                    self.training_episodes,
+                    *range(
+                        self.evaluation_interval,
+                        self.training_episodes + 1,
+                        self.evaluation_interval,
+                    ),
+                }
+            )
+        )
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -100,11 +126,16 @@ class ExperimentConfig:
         data = json.loads(Path(path).read_text())
         environment = dict(data.pop("environment"))
         if "fixed_query_probabilities" in environment:
-            environment["fixed_query_probabilities"] = tuple(environment["fixed_query_probabilities"])
+            environment["fixed_query_probabilities"] = tuple(
+                environment["fixed_query_probabilities"]
+            )
         learning = dict(data.pop("learning"))
         exploration = ExplorationSchedule(**learning.pop("exploration"))
-        return cls(environment=EnvironmentConfig(**environment),
-                   learning=LearningConfig(exploration=exploration, **learning), **data)
+        return cls(
+            environment=EnvironmentConfig(**environment),
+            learning=LearningConfig(exploration=exploration, **learning),
+            **data,
+        )
 
 
 @dataclass(frozen=True)
@@ -124,8 +155,11 @@ class SeedManifest:
     def validate(self, config: ExperimentConfig) -> None:
         if self.format_version != 1 or self.master_seed != config.master_seed:
             raise ValueError("Manifest version/master seed does not match configuration")
-        if (len(self.training) != config.training_runs or len(self.validation) != config.validation_episodes
-                or len(self.test) != config.test_episodes):
+        if (
+            len(self.training) != config.training_runs
+            or len(self.validation) != config.validation_episodes
+            or len(self.test) != config.test_episodes
+        ):
             raise ValueError("Manifest split sizes do not match configuration")
         all_seeds = list(self.validation) + list(self.test)
         for run in self.training:
@@ -143,10 +177,16 @@ class SeedManifest:
     @classmethod
     def load(cls, path: Union[str, Path], *, config: ExperimentConfig) -> "SeedManifest":
         data = json.loads(Path(path).read_text())
-        runs = tuple(TrainingSeeds(agent_seed=row["agent_seed"], episode_seeds=tuple(row["episode_seeds"]))
-                     for row in data.pop("training"))
-        result = cls(training=runs, validation=tuple(data.pop("validation")),
-                     test=tuple(data.pop("test")), **data)
+        runs = tuple(
+            TrainingSeeds(agent_seed=row["agent_seed"], episode_seeds=tuple(row["episode_seeds"]))
+            for row in data.pop("training")
+        )
+        result = cls(
+            training=runs,
+            validation=tuple(data.pop("validation")),
+            test=tuple(data.pop("test")),
+            **data,
+        )
         result.validate(config)
         return result
 
@@ -163,10 +203,24 @@ def make_seed_manifest(config: ExperimentConfig) -> SeedManifest:
                 used.add(seed)
                 return seed
 
-    training = tuple(TrainingSeeds(draw(), tuple(draw() for _ in range(config.training_episodes)))
-                     for _ in range(config.training_runs))
-    manifest = SeedManifest(config.master_seed, training,
-                            tuple(draw() for _ in range(config.validation_episodes)),
-                            tuple(draw() for _ in range(config.test_episodes)))
+    training = tuple(
+        TrainingSeeds(draw(), tuple(draw() for _ in range(config.training_episodes)))
+        for _ in range(config.training_runs)
+    )
+    manifest = SeedManifest(
+        config.master_seed,
+        training,
+        tuple(draw() for _ in range(config.validation_episodes)),
+        tuple(draw() for _ in range(config.test_episodes)),
+    )
     manifest.validate(config)
     return manifest
+
+
+def manifest_seed_values(manifest: dict) -> set:
+    """Collect agent and episode seeds from a serialized seed manifest."""
+    values = set(manifest["validation"]) | set(manifest["test"])
+    for run in manifest["training"]:
+        values.add(run["agent_seed"])
+        values.update(run["episode_seeds"])
+    return values

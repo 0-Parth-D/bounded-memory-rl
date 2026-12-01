@@ -15,8 +15,12 @@ class SmokeEnvironment:
 
     def _observation(self):
         terminal = self.index == self.config.stream_length
-        observation = (-1 if terminal else 0, -1 if terminal else 0,
-                       *self.slots, self.config.stream_length - self.index)
+        observation = (
+            -1 if terminal else 0,
+            -1 if terminal else 0,
+            *self.slots,
+            self.config.stream_length - self.index,
+        )
         if self.config.setting == "context":
             observation += (min(self.index + (not terminal), 2), 0, 0)
         return observation
@@ -36,9 +40,9 @@ class SmokeEnvironment:
         observation = self._observation()
         if action:
             slot, other = action - 1, 2 - action
-            self.slots[2 * other:2 * other + 2] = [-1, -1]
+            self.slots[2 * other : 2 * other + 2] = [-1, -1]
             self.writers[other] = None
-            self.slots[2 * slot:2 * slot + 2] = [0, 0]
+            self.slots[2 * slot : 2 * slot + 2] = [0, 0]
             self.writers[slot] = self.index
         self.index += 1
         terminated = self.index == self.config.stream_length
@@ -50,7 +54,9 @@ class SmokeEnvironment:
         if terminated:
             count = self.config.quiz_questions
             info["episode_trace"] = EpisodeTrace(
-                self.config.setting, tuple(self.rows), (0,) * count,
+                self.config.setting,
+                tuple(self.rows),
+                (0,) * count,
                 ("correct" if successful_write is not None else "missing",) * count,
                 (successful_write,) * count,
             )

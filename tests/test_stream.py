@@ -1,10 +1,10 @@
 """Generator invariants and controlled distribution checks; no policy needed."""
 
-from collections import Counter
-from dataclasses import FrozenInstanceError, replace
 import json
 import random
 import unittest
+from collections import Counter
+from dataclasses import FrozenInstanceError, replace
 
 from bounded_memory.config import EnvironmentConfig
 from bounded_memory.stream import Fact, generate_episode
@@ -15,7 +15,9 @@ class StreamTests(unittest.TestCase):
         for setting in ("fixed", "context"):
             config = EnvironmentConfig(setting=setting)
             self.assertEqual(generate_episode(config, seed=42), generate_episode(config, seed=42))
-            self.assertNotEqual(generate_episode(config, seed=42), generate_episode(config, seed=43))
+            self.assertNotEqual(
+                generate_episode(config, seed=42), generate_episode(config, seed=43)
+            )
 
     def test_generation_neither_consumes_nor_depends_on_other_rngs(self):
         before = random.getstate()
@@ -40,7 +42,9 @@ class StreamTests(unittest.TestCase):
     def test_stream_rules_and_ground_truth_across_seeds(self):
         for setting in ("fixed", "context"):
             for seed in range(100):
-                episode = generate_episode(EnvironmentConfig(setting=setting, stream_length=30), seed=seed)
+                episode = generate_episode(
+                    EnvironmentConfig(setting=setting, stream_length=30), seed=seed
+                )
                 self.assertEqual(len(episode.facts), 30)
                 self.assertEqual(set(f.key for f in episode.facts[:3]), {0, 1, 2})
                 self.assertEqual(episode.event_types[:3], ("introduction",) * 3)
@@ -64,22 +68,32 @@ class StreamTests(unittest.TestCase):
                 self.assertTrue(all(key in (0, 1, 2) for key in episode.quiz_keys))
 
     def test_update_exhaustion_falls_back_to_repetitions(self):
-        config = EnvironmentConfig(stream_length=12, distractor_probability=0,
-                                   update_probability=1, repetition_probability=0)
+        config = EnvironmentConfig(
+            stream_length=12,
+            distractor_probability=0,
+            update_probability=1,
+            repetition_probability=0,
+        )
         episode = generate_episode(config, seed=7)
         self.assertEqual(episode.event_types[3:6], ("update",) * 3)
         self.assertEqual(episode.event_types[6:], ("repetition",) * 6)
         self.assertEqual({fact.key for fact in episode.facts[3:6]}, {0, 1, 2})
 
     def test_distractor_only_and_minimum_stream(self):
-        config = EnvironmentConfig(distractor_probability=1, update_probability=0, repetition_probability=0)
+        config = EnvironmentConfig(
+            distractor_probability=1, update_probability=0, repetition_probability=0
+        )
         episode = generate_episode(config, seed=0)
         self.assertEqual(episode.event_types[3:], ("distractor",) * 5)
         self.assertEqual(len(generate_episode(replace(config, stream_length=3), seed=0).facts), 3)
 
     def test_two_value_updates_always_flip_values(self):
-        config = EnvironmentConfig(values_per_key=2, distractor_probability=0,
-                                   update_probability=1, repetition_probability=0)
+        config = EnvironmentConfig(
+            values_per_key=2,
+            distractor_probability=0,
+            update_probability=1,
+            repetition_probability=0,
+        )
         episode = generate_episode(config, seed=0)
         initial = {fact.key: fact.value for fact in episode.facts[:3]}
         for fact in episode.ground_truth:
@@ -92,16 +106,27 @@ class StreamTests(unittest.TestCase):
         self.assertIsNone(episode.hot_key)
 
     def test_context_hot_key_controls_quiz_and_repetition_weights(self):
-        config = EnvironmentConfig(setting="context", hot_key_probability=1, other_key_probability=0,
-                                   distractor_probability=0, update_probability=0, repetition_probability=1)
+        config = EnvironmentConfig(
+            setting="context",
+            hot_key_probability=1,
+            other_key_probability=0,
+            distractor_probability=0,
+            update_probability=0,
+            repetition_probability=1,
+        )
         for seed in range(20):
             episode = generate_episode(config, seed=seed)
             self.assertEqual(set(episode.quiz_keys), {episode.hot_key})
             self.assertEqual({fact.key for fact in episode.facts[3:]}, {episode.hot_key})
 
     def test_fixed_quiz_prior_does_not_change_uniform_repetition_rule(self):
-        config = EnvironmentConfig(fixed_query_probabilities=(1, 0, 0), stream_length=3003,
-                                   distractor_probability=0, update_probability=0, repetition_probability=1)
+        config = EnvironmentConfig(
+            fixed_query_probabilities=(1, 0, 0),
+            stream_length=3003,
+            distractor_probability=0,
+            update_probability=0,
+            repetition_probability=1,
+        )
         episode = generate_episode(config, seed=14)
         counts = Counter(fact.key for fact in episode.facts[3:])
         for key in range(3):
@@ -111,8 +136,12 @@ class StreamTests(unittest.TestCase):
         hot_keys = Counter()
         hot_repetitions = 0
         hot_questions = 0
-        config = EnvironmentConfig(setting="context", distractor_probability=0,
-                                   update_probability=0, repetition_probability=1)
+        config = EnvironmentConfig(
+            setting="context",
+            distractor_probability=0,
+            update_probability=0,
+            repetition_probability=1,
+        )
         for seed in range(600):
             episode = generate_episode(config, seed=seed)
             hot_keys[episode.hot_key] += 1
@@ -133,12 +162,20 @@ class StreamTests(unittest.TestCase):
         self.assertIsInstance(episode.ground_truth[0], Fact)
 
     def test_invalid_configuration_and_seeds_are_rejected(self):
-        bad_configs = ({"setting": "other"}, {"stream_length": 2}, {"quiz_questions": 0},
-                       {"values_per_key": 1}, {"memory_slots": True}, {"count_cap": 0},
-                       {"update_probability": -1}, {"distractor_probability": float("nan")},
-                       {"repetition_probability": 0.5}, {"hot_key_probability": 0.7},
-                       {"fixed_query_probabilities": (0.5, 0.5)},
-                       {"fixed_query_probabilities": (True, 0, 0)})
+        bad_configs = (
+            {"setting": "other"},
+            {"stream_length": 2},
+            {"quiz_questions": 0},
+            {"values_per_key": 1},
+            {"memory_slots": True},
+            {"count_cap": 0},
+            {"update_probability": -1},
+            {"distractor_probability": float("nan")},
+            {"repetition_probability": 0.5},
+            {"hot_key_probability": 0.7},
+            {"fixed_query_probabilities": (0.5, 0.5)},
+            {"fixed_query_probabilities": (True, 0, 0)},
+        )
         for kwargs in bad_configs:
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 EnvironmentConfig(**kwargs)

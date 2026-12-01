@@ -1,0 +1,46 @@
+{
+  "completed": [
+    {
+      "method": "marginal_selected",
+      "setting": "fixed",
+      "status": "completed"
+    },
+    {
+      "method": "loss_debit",
+      "setting": "fixed",
+      "status": "completed"
+    },
+    {
+      "method": "marginal_selected",
+      "setting": "context",
+      "status": "completed"
+    },
+    {
+      "method": "loss_debit",
+      "setting": "context",
+      "status": "completed"
+    },
+    {
+      "method": "baselines",
+      "setting": "fixed",
+      "status": "completed"
+    },
+    {
+      "method": "baselines",
+      "setting": "context",
+      "status": "completed"
+    },
+    {
+      "method": "terminal",
+      "setting": "fixed",
+      "status": "completed"
+    },
+    {
+      "method": "terminal",
+      "setting": "context",
+      "status": "completed"
+    }
+  ],
+  "status": "completed",
+  "total": 8
+}

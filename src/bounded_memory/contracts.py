@@ -4,9 +4,9 @@ Policy/learner interfaces contain no quiz or provenance metadata. EpisodeTrace i
 for post-episode training and evaluation only. The JSON schema is version 1.
 """
 
-from dataclasses import dataclass
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Optional, Protocol, Sequence, Tuple, Union
 
@@ -62,7 +62,7 @@ def _validate_observation(observation: Observation, setting: str) -> None:
     if any(type(value) is not int for value in observation):
         raise ValueError("Observation entries must be integers")
     for offset in (0, 2, 4):
-        key, version = observation[offset:offset + 2]
+        key, version = observation[offset : offset + 2]
         if (key, version) != (-1, -1) and not (key in range(4) and version in (0, 1)):
             raise ValueError("Invalid key/version pair")
     if observation[6] < 0 or ((observation[0] == -1) != (observation[6] == 0)):
@@ -105,8 +105,8 @@ def validate_trace(trace: EpisodeTrace) -> None:
             destination = transition.action - 1
             other = 1 - destination
             if expected_slots[2 * other] == transition.observation[0]:
-                expected_slots[2 * other:2 * other + 2] = [-1, -1]
-            expected_slots[2 * destination:2 * destination + 2] = transition.observation[:2]
+                expected_slots[2 * other : 2 * other + 2] = [-1, -1]
+            expected_slots[2 * destination : 2 * destination + 2] = transition.observation[:2]
         if tuple(expected_slots) != transition.next_observation[2:6]:
             raise ValueError("Memory change does not match the action")
         # Track writes by slot so successful questions cannot point at evicted writes.
@@ -117,7 +117,9 @@ def validate_trace(trace: EpisodeTrace) -> None:
                 writers[other] = None
             writers[slot] = index
     final_observation = trace.transitions[-1].next_observation
-    for key, outcome, write in zip(trace.quiz_keys, trace.question_outcomes, trace.correct_write_steps):
+    for key, outcome, write in zip(
+        trace.quiz_keys, trace.question_outcomes, trace.correct_write_steps
+    ):
         if outcome not in ("correct", "missing", "stale"):
             raise ValueError("Unknown question outcome")
         if outcome != "correct":
@@ -137,14 +139,23 @@ def validate_trace(trace: EpisodeTrace) -> None:
 def load_trace(path: Union[str, Path]) -> EpisodeTrace:
     """Load and validate version-1 JSON, converting observations to hashable tuples."""
     data = json.loads(Path(path).read_text())
-    transitions = tuple(Transition(
-        observation=tuple(row["observation"]), action=row["action"], reward=row["reward"],
-        next_observation=tuple(row["next_observation"]), terminated=row["terminated"],
-    ) for row in data["transitions"])
+    transitions = tuple(
+        Transition(
+            observation=tuple(row["observation"]),
+            action=row["action"],
+            reward=row["reward"],
+            next_observation=tuple(row["next_observation"]),
+            terminated=row["terminated"],
+        )
+        for row in data["transitions"]
+    )
     trace = EpisodeTrace(
-        setting=data["setting"], transitions=transitions, quiz_keys=tuple(data["quiz_keys"]),
+        setting=data["setting"],
+        transitions=transitions,
+        quiz_keys=tuple(data["quiz_keys"]),
         question_outcomes=tuple(data["question_outcomes"]),
-        correct_write_steps=tuple(data["correct_write_steps"]), schema_version=data["schema_version"],
+        correct_write_steps=tuple(data["correct_write_steps"]),
+        schema_version=data["schema_version"],
     )
     validate_trace(trace)
     return trace
@@ -161,12 +172,18 @@ def validate_reward_transform(trace: EpisodeTrace, transformed: Sequence[Transit
     if len(transformed) != len(trace.transitions):
         raise ValueError("Reward transforms must preserve episode length")
     for original, updated in zip(trace.transitions, transformed):
-        if (original.observation, original.action, original.next_observation, original.terminated) != (
-            updated.observation, updated.action, updated.next_observation, updated.terminated
-        ):
+        if (
+            original.observation,
+            original.action,
+            original.next_observation,
+            original.terminated,
+        ) != (updated.observation, updated.action, updated.next_observation, updated.terminated):
             raise ValueError("Reward transforms may change only rewards")
         if not isinstance(updated.reward, (int, float)) or not math.isfinite(updated.reward):
             raise ValueError("Transformed rewards must be finite")
-    if not math.isclose(sum(row.reward for row in transformed),
-                        sum(row.reward for row in trace.transitions), abs_tol=1e-12):
+    if not math.isclose(
+        sum(row.reward for row in transformed),
+        sum(row.reward for row in trace.transitions),
+        abs_tol=1e-12,
+    ):
         raise ValueError("Reward transforms must conserve episode return")

@@ -1,0 +1,887 @@
+{
+  "all_match": true,
+  "checks": [
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.759,
+      "reproduced": 0.7587625,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.023,
+      "reproduced": 0.02280508999819174,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.212,
+      "reproduced": 0.21157499999999999,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "test_missing_rate",
+      "index": 1,
+      "documented": 0.026,
+      "reproduced": 0.02556459627683371,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.03,
+      "reproduced": 0.029662499999999998,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "test_stale_rate",
+      "index": 1,
+      "documented": 0.012,
+      "reproduced": 0.011871164456599236,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "validation_auc",
+      "index": 0,
+      "documented": 0.682,
+      "reproduced": 0.6821066666666667,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "validation_auc",
+      "index": 1,
+      "documented": 0.009,
+      "reproduced": 0.009036277829797445,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.448,
+      "reproduced": 0.4483,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.017,
+      "reproduced": 0.01659807526409312,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.543,
+      "reproduced": 0.5431375,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "test_missing_rate",
+      "index": 1,
+      "documented": 0.018,
+      "reproduced": 0.018144358776231943,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.009,
+      "reproduced": 0.0085625,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "test_stale_rate",
+      "index": 1,
+      "documented": 0.003,
+      "reproduced": 0.0025332920287888245,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "validation_auc",
+      "index": 0,
+      "documented": 0.422,
+      "reproduced": 0.4222916666666666,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight",
+      "field": "validation_auc",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.006014738679023752,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.883,
+      "reproduced": 0.8827499999999999,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.012,
+      "reproduced": 0.011789842466610816,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.111,
+      "reproduced": 0.1106125,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "test_missing_rate",
+      "index": 1,
+      "documented": 0.011,
+      "reproduced": 0.010775578222333363,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.007,
+      "reproduced": 0.006637499999999999,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "test_stale_rate",
+      "index": 1,
+      "documented": 0.007,
+      "reproduced": 0.007116898568767508,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "validation_auc",
+      "index": 0,
+      "documented": 0.833,
+      "reproduced": 0.83323,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "validation_auc",
+      "index": 1,
+      "documented": 0.004,
+      "reproduced": 0.003820307177416783,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "priority",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.899,
+      "reproduced": 0.899125,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "priority",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.101,
+      "reproduced": 0.100875,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "priority",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.0,
+      "reproduced": 0.0,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.617,
+      "reproduced": 0.6172124999999999,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.005706765508422868,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.369,
+      "reproduced": 0.36947500000000005,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "test_missing_rate",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.005805799999999995,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.013,
+      "reproduced": 0.013312500000000001,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "test_stale_rate",
+      "index": 1,
+      "documented": 0.003,
+      "reproduced": 0.0027385261575572,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "validation_auc",
+      "index": 0,
+      "documented": 0.546,
+      "reproduced": 0.5457916666666667,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "validation_auc",
+      "index": 1,
+      "documented": 0.005,
+      "reproduced": 0.0049748900255460644,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.516,
+      "reproduced": 0.5163375,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.011,
+      "reproduced": 0.01068431319297712,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.483,
+      "reproduced": 0.48308750000000006,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "test_missing_rate",
+      "index": 1,
+      "documented": 0.011,
+      "reproduced": 0.01051789883867614,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.001,
+      "reproduced": 0.000575,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "test_stale_rate",
+      "index": 1,
+      "documented": 0.0,
+      "reproduced": 0.00039585000000000005,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "validation_auc",
+      "index": 0,
+      "documented": 0.474,
+      "reproduced": 0.47436333333333336,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight",
+      "field": "validation_auc",
+      "index": 1,
+      "documented": 0.01,
+      "reproduced": 0.009838834579226232,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.686,
+      "reproduced": 0.6861625,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.005927575747565364,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.31,
+      "reproduced": 0.3096625,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "test_missing_rate",
+      "index": 1,
+      "documented": 0.005,
+      "reproduced": 0.004943778614898232,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.004,
+      "reproduced": 0.004175000000000001,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "test_stale_rate",
+      "index": 1,
+      "documented": 0.003,
+      "reproduced": 0.002547262093405388,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "validation_auc",
+      "index": 0,
+      "documented": 0.626,
+      "reproduced": 0.6258983333333334,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "validation_auc",
+      "index": 1,
+      "documented": 0.005,
+      "reproduced": 0.005155202791615258,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "seen_count",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.718,
+      "reproduced": 0.7184999999999999,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "seen_count",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.281,
+      "reproduced": 0.2815,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "seen_count",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.0,
+      "reproduced": 0.0,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "priority",
+      "field": "test_accuracy",
+      "index": 0,
+      "documented": 0.666,
+      "reproduced": 0.6656000000000001,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "priority",
+      "field": "test_accuracy",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.00598584710609117,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "priority",
+      "field": "test_missing_rate",
+      "index": 0,
+      "documented": 0.334,
+      "reproduced": 0.3344,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "priority",
+      "field": "test_stale_rate",
+      "index": 0,
+      "documented": 0.0,
+      "reproduced": 0.0,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight - terminal",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": -0.31,
+      "reproduced": -0.3104625,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight - terminal",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.028,
+      "reproduced": 0.028382931738205355,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight - terminal",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": -0.101,
+      "reproduced": -0.100875,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight - terminal",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.011,
+      "reproduced": 0.01065592017202174,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss - terminal",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": 0.124,
+      "reproduced": 0.1239875,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss - terminal",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.024,
+      "reproduced": 0.024455121800721517,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss - terminal",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": 0.069,
+      "reproduced": 0.06894999999999998,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss - terminal",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.007,
+      "reproduced": 0.0074303677817790315,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss - priority",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": -0.016,
+      "reproduced": -0.016374999999999952,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss - priority",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.012,
+      "reproduced": 0.011789842466610814,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss - seen_count",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": -0.032,
+      "reproduced": -0.03233750000000003,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss - seen_count",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.005927575747565364,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal - priority",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": -0.14,
+      "reproduced": -0.1403625,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal - priority",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.023,
+      "reproduced": 0.02280508999819174,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal - seen_count",
+      "field": "paired_test_difference",
+      "index": 0,
+      "documented": -0.101,
+      "reproduced": -0.10128750000000002,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal - seen_count",
+      "field": "paired_test_difference",
+      "index": 1,
+      "documented": 0.006,
+      "reproduced": 0.005706765508422869,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "budget_validation_30000",
+      "index": 0,
+      "documented": 0.765,
+      "reproduced": 0.7653333333333333,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "budget_validation_30000",
+      "index": 1,
+      "documented": 0.093,
+      "reproduced": 0.09262562189459844,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "budget_validation_100000",
+      "index": 0,
+      "documented": 0.807,
+      "reproduced": 0.8066666666666666,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "budget_validation_100000",
+      "index": 1,
+      "documented": 0.171,
+      "reproduced": 0.17065402402774188,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "budget_validation_200000",
+      "index": 0,
+      "documented": 0.845,
+      "reproduced": 0.8450000000000001,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "terminal",
+      "field": "budget_validation_200000",
+      "index": 1,
+      "documented": 0.093,
+      "reproduced": 0.09282253563296641,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "budget_validation_30000",
+      "index": 0,
+      "documented": 0.88,
+      "reproduced": 0.8801666666666668,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "budget_validation_30000",
+      "index": 1,
+      "documented": 0.018,
+      "reproduced": 0.018185514066451615,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "budget_validation_100000",
+      "index": 0,
+      "documented": 0.852,
+      "reproduced": 0.8518333333333333,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "budget_validation_100000",
+      "index": 1,
+      "documented": 0.087,
+      "reproduced": 0.08659917420523006,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "budget_validation_200000",
+      "index": 0,
+      "documented": 0.855,
+      "reproduced": 0.855,
+      "matches": true
+    },
+    {
+      "setting": "fixed",
+      "method": "hindsight_loss",
+      "field": "budget_validation_200000",
+      "index": 1,
+      "documented": 0.108,
+      "reproduced": 0.10820426620209277,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "budget_validation_30000",
+      "index": 0,
+      "documented": 0.626,
+      "reproduced": 0.6258333333333334,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "budget_validation_30000",
+      "index": 1,
+      "documented": 0.015,
+      "reproduced": 0.015026310398578994,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "budget_validation_100000",
+      "index": 0,
+      "documented": 0.635,
+      "reproduced": 0.6346666666666666,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "budget_validation_100000",
+      "index": 1,
+      "documented": 0.026,
+      "reproduced": 0.02564811001863056,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "budget_validation_200000",
+      "index": 0,
+      "documented": 0.652,
+      "reproduced": 0.6516666666666666,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "terminal",
+      "field": "budget_validation_200000",
+      "index": 1,
+      "documented": 0.023,
+      "reproduced": 0.02311680818930479,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "budget_validation_30000",
+      "index": 0,
+      "documented": 0.7,
+      "reproduced": 0.7001666666666666,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "budget_validation_30000",
+      "index": 1,
+      "documented": 0.013,
+      "reproduced": 0.013282112540096142,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "budget_validation_100000",
+      "index": 0,
+      "documented": 0.706,
+      "reproduced": 0.7063333333333334,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "budget_validation_100000",
+      "index": 1,
+      "documented": 0.032,
+      "reproduced": 0.03177461122543869,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "budget_validation_200000",
+      "index": 0,
+      "documented": 0.703,
+      "reproduced": 0.7025,
+      "matches": true
+    },
+    {
+      "setting": "context",
+      "method": "hindsight_loss",
+      "field": "budget_validation_200000",
+      "index": 1,
+      "documented": 0.017,
+      "reproduced": 0.016803752177713255,
+      "matches": true
+    }
+  ]
+}
