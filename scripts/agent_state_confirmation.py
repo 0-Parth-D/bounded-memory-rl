@@ -250,6 +250,23 @@ def write_table(summary, path):
     path.write_text("\n".join(lines) + "\n")
 
 
+def validation_references(setting):
+    """Planner (and seen-count in context) scored on the curves' own validation episodes.
+
+    In fixed, priority with the true frequencies is the optimal policy, so only the
+    planner line is drawn."""
+    config = EnvironmentConfig(setting=setting)
+    seeds = held_out(setting)["validation"]
+    factory = lambda: make_environment(config)  # noqa: E731
+    policies = {"bayes_planner": BayesOptimalPolicy(config)}
+    if setting == "context":
+        policies["seen_count"] = SeenCount()
+    return {
+        name: float(np.mean([m.accuracy for m in evaluate_policy(factory, policy, seeds)]))
+        for name, policy in policies.items()
+    }
+
+
 def plot(summary, path):
     import matplotlib
 
@@ -265,30 +282,30 @@ def plot(summary, path):
             x, mean, half = (np.array(curve[k]) for k in ("episodes", "mean", "interval"))
             axis.plot(x, mean, color=colors[method], label=method, marker="o", markersize=3)
             axis.fill_between(x, mean - half, mean + half, color=colors[method], alpha=0.2)
-        axis.axhline(result["exact_optimum"], color="black", linewidth=1)
-        axis.annotate(
-            f"exact optimum {result['exact_optimum']:.3f}",
-            (0, result["exact_optimum"]),
-            xytext=(4, 3),
-            textcoords="offset points",
-            fontsize=8,
+        references = summary.get("validation_references", {}).get(setting) or validation_references(
+            setting
         )
-        best = "priority" if setting == "fixed" else "seen_count"
-        axis.axhline(result[best]["test_accuracy"][0], color="gray", linestyle="--", linewidth=1)
-        axis.annotate(
-            f"{best} (test)",
-            (0, result[best]["test_accuracy"][0]),
-            xytext=(4, -10),
-            textcoords="offset points",
-            fontsize=8,
-            color="gray",
-        )
+        for name, value in references.items():
+            style = {"bayes_planner": ("black", "-")}.get(name, ("gray", "--"))
+            axis.axhline(value, color=style[0], linestyle=style[1], linewidth=1)
+            axis.annotate(
+                f"{name} {value:.3f}",
+                (0, value),
+                xycoords=("axes fraction", "data"),
+                xytext=(4, 3 if name == "bayes_planner" else -10),
+                textcoords="offset points",
+                fontsize=8,
+                color=style[0],
+            )
         axis.set_title(f"{setting} setting")
         axis.set_xlabel("training episodes")
         axis.grid(alpha=0.3)
         axis.legend(loc="lower right", fontsize=8)
     axes[0].set_ylabel("validation accuracy (greedy)")
-    figure.suptitle("Agent-state extension: mean over 10 seeds, shaded 95% t-interval")
+    figure.suptitle(
+        "Agent-state extension: mean over training seeds, shaded 95% t-interval; "
+        "reference lines scored on the same validation episodes"
+    )
     figure.tight_layout()
     figure.savefig(path.with_suffix(".png"), dpi=160)
     figure.savefig(path.with_suffix(".pdf"))
@@ -319,17 +336,33 @@ def provenance(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", required=True, help="new directory for raw per-episode records")
+    parser.add_argument("--output", help="new directory for raw per-episode records")
     parser.add_argument("--evidence", required=True, help="new directory for compact report files")
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument(
         "--smoke", action="store_true", help="tiny budget software check (not results)"
     )
+    parser.add_argument(
+        "--replot", action="store_true", help="only redraw the figure from an existing --evidence"
+    )
     args = parser.parse_args()
+    if not args.replot and not args.output:
+        parser.error("--output is required unless --replot")
     if args.smoke and os.environ.get("AGENT_STATE_SMOKE") != "1":
         os.environ["AGENT_STATE_SMOKE"] = "1"
         os.execv(sys.executable, [sys.executable] + sys.argv)
     root = Path(__file__).resolve().parents[1]
+    if args.replot:
+        evidence = Path(args.evidence)
+        summary = json.loads((evidence / "summary.json").read_text())
+        summary.setdefault("validation_references", {})
+        for setting in ("fixed", "context"):
+            summary["validation_references"][setting] = validation_references(setting)
+        (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+        plot(summary, evidence / "agent_state_results")
+        print(json.dumps(summary["validation_references"], indent=2))
+        return
+    source = provenance(root)
     output, evidence = Path(args.output), Path(args.evidence)
     output.mkdir(parents=True, exist_ok=False)
     evidence.mkdir(parents=True, exist_ok=False)
@@ -337,7 +370,7 @@ def main():
     check_disjoint()
     held = {setting: held_out(setting) for setting in ("fixed", "context")}
     (evidence / "held_out_seeds.json").write_text(json.dumps(held) + "\n")
-    (evidence / "provenance.json").write_text(json.dumps(provenance(root), indent=2) + "\n")
+    (evidence / "provenance.json").write_text(json.dumps(source, indent=2) + "\n")
     jobs = [
         (setting, method, run_index)
         for setting, methods in METHODS.items()
@@ -363,6 +396,7 @@ def main():
         for row in rows:
             handle.write(json.dumps(row) + "\n")
     summary = summarize(rows)
+    summary["validation_references"] = {s: validation_references(s) for s in ("fixed", "context")}
     summary["protocol"] = {
         "master_seed": MASTER_SEED,
         "seed_recipe": "random.Random(f'{master}-{setting}-run-{i}') for agent/training seeds; "

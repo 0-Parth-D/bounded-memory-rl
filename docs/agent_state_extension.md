@@ -35,6 +35,35 @@ Script: `scripts/agent_state_confirmation.py`. Master seed 20261208; seeds for e
 
 Learners use the unchanged `QLearningAgent` / `EpisodicControlAgent`; at action time they see only observations plus their own bookkeeping. The 500,000-episode budget is about 17x the original studies; compare within this cohort.
 
-## 4. Results
+## 4. Results (test, evaluated once)
 
-Pending the confirmation run.
+Evidence: `results/agent-state-extension-001/` (`summary.json`, `results_table.md`, `agent_state_results.png`, `held_out_seeds.json`, `provenance.json`). 5,000 fresh test episodes per setting, shared by every method; 10 training seeds of 500,000 episodes; ± is a 95% Student-t interval across training seeds.
+
+| setting | method | test accuracy |
+|---|---|---|
+| context | exact optimum (DP) | 0.7414 |
+| context | Bayes planner (same episodes) | 0.7412 |
+| context | **mc_agent_state** | **0.7380 ± 0.0015** |
+| context | mc_public | 0.7296 ± 0.0021 |
+| context | seen-count | 0.7241 |
+| context | td_marginal_public | 0.6943 ± 0.0056 |
+| context | priority (fitted) | 0.6667 ± 0.0043 |
+| fixed | exact optimum (DP) | 0.9000 |
+| fixed | priority / Bayes planner (same episodes) | 0.9011 |
+| fixed | mc_public | 0.9009 ± 0.0001 |
+
+Paired differences (context): `mc_agent_state` minus seen-count **+0.0139 ± 0.0015**, minus `mc_public` +0.0084 ± 0.0028, minus `td_marginal_public` +0.0437 ± 0.0048, minus the planner −0.0033 ± 0.0015. Fixed: `mc_public` minus priority −0.0001 ± 0.0001.
+
+What this shows:
+
+- **Context: the learner now beats the best hand-written rule.** `mc_agent_state` reaches 99.6% of the exact optimum and recovers about 80% of the headroom between seen-count and the optimum. The planner still wins by a small, significant 0.33 points.
+- **Both ingredients matter.** Unbiased Monte Carlo targets alone (`mc_public`) beat seen-count by 0.55 points; adding the symmetric agent state adds 0.84 more.
+- **More data does not rescue marginal credit.** At the same 500,000-episode budget `td_marginal_public` stays below seen-count, and its validation curve falls from 0.722 (50k) to 0.709 (500k). This is consistent with the bias hypothesis from the pilots, not with a data limit.
+- **Fixed: "equal to the baseline" is the optimum.** The DP proves priority is optimal (0.9), and the learner matches it within 0.01 points. No method can beat it in expectation.
+
+Caveats:
+
+- On the 1,000 validation episodes in the figure, `mc_agent_state` ends at 0.758, slightly above the planner's 0.7545 on the same episodes. No policy can beat the planner in expectation, so this is sampling noise and selection on a small set; the 5,000-episode test result (−0.33 ± 0.15 points versus the planner) is the one to report.
+- The gain over seen-count shrank from +2.2 points on the 5,000-episode pilot set to +1.4 on the test set. Pilot numbers were used to choose settings and are optimistic.
+- The 500,000-episode budget is about 17 times the original study's budget, so these numbers are not comparable with `results/reproduction-001` or `results/learning-extension-001`.
+- The planner knows the generator's probabilities. It is a ceiling reference, not a competing learner.
