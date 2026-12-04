@@ -1,0 +1,15 @@
+{
+  "differences": [],
+  "excluded_fields": [
+    "elapsed_seconds",
+    "seconds_per_run"
+  ],
+  "method_groups": 15,
+  "numerical_tolerance": 1e-12,
+  "raw_record_count": 87,
+  "raw_records_sha256": "5914aac02d35bcb19dc0c18187843c986eb343c0d15c77dde52e75917d636b5c",
+  "reference_summary_sha256": "37c281c8a940f138d85fc9a29b2f8d338fa641987baa552874d7e7b4ff84d064",
+  "reproduced_summary_sha256": "d18e755169a7eb25432f87d9fe24f1849ae61a4c6bf7d84f3d7e44782586e22f",
+  "status": "passed",
+  "test_outcome_arrays_checked": 261
+}

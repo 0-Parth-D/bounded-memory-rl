@@ -1,0 +1,13 @@
+{
+  "historical_or_held_out_overlaps": 0,
+  "historical_seed_values_checked": 1480536,
+  "new_distinct_training_streams": 20,
+  "new_held_out_seed_values": 12000,
+  "new_training_episode_seed_values_checked": 10000000,
+  "note": "Context methods share each training stream. Original study and marginal-credit phases are reconstructed/loaded from preserved manifests. Cross-stream uniqueness was not exhaustively checked.",
+  "status": "passed",
+  "unavailable_inputs": [
+    "Agent-state exploratory pilot raw seed manifests were not present; no overlap claim against those unavailable inputs is made."
+  ],
+  "within_run_duplicates": 0
+}

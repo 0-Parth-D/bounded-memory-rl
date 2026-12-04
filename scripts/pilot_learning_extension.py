@@ -22,12 +22,12 @@ from bounded_memory.experiments import (
     LearningConfig,
     SeedManifest,
     make_seed_manifest,
-    manifest_seed_values,
 )
 from bounded_memory.marginal_credit import (
     redistribute_marginal_credit,
     redistribute_mixed_marginal_credit,
 )
+from bounded_memory.reproduction import check_previous_seeds
 from bounded_memory.run_logging import provenance
 from bounded_memory.statistics import t_interval
 from bounded_memory.storage import write_json as dump
@@ -139,6 +139,7 @@ def main():
     parser.add_argument(
         "--shaping", action="store_true", help="separate, fresh-seed marginal-credit pilot"
     )
+    parser.add_argument("--evidence", type=Path, default=Path("results/learning-extension-001"))
     args = parser.parse_args()
     if args.output.exists() or not 1 <= args.workers <= 4:
         parser.error("Use a new output directory and one to four workers")
@@ -160,17 +161,7 @@ def main():
         else base_config("fixed")
     )
     manifest = make_seed_manifest(config)
-    old_paths = [Path("runs/reproduction-001/final-fixed/terminal/seeds.json")]
-    old_paths += list(
-        Path("runs/reproduction-001/tune-fixed/terminal/trials").glob("*/seeds.json")
-    )[:1]
-    old_paths += list(Path("runs/reproduction-001/budget-fixed").glob("terminal-*/seeds.json"))
-    if args.shaping:
-        old_paths.append(Path("runs/learning-extension-001/pilot/seeds.json"))
-    fresh = manifest_seed_values(manifest.to_dict())
-    for path in old_paths:
-        if path.exists() and fresh & manifest_seed_values(json.loads(path.read_text())):
-            raise ValueError("Fresh pilot seeds overlap earlier study data")
+    check_previous_seeds(manifest.to_dict(), args.evidence, first_pilot=args.shaping)
     dump(args.output / "seeds.json", manifest.to_dict())
     dump(args.output / "provenance.json", provenance(Path(__file__).resolve().parents[1]))
     dump(

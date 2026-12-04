@@ -16,6 +16,7 @@ from bounded_memory.config import EnvironmentConfig
 from bounded_memory.environment import make_environment
 from bounded_memory.marginal_credit import redistribute_marginal_credit
 from bounded_memory.q_learning import QLearningAgent
+from bounded_memory.reproduction import pilot_record
 from bounded_memory.statistics import t_interval
 from bounded_memory.storage import write_json as dump
 from bounded_memory.training import collect_episode
@@ -128,6 +129,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=Path("runs/learning-extension-001/final"))
     parser.add_argument("--output", type=Path, default=Path("results/learning-extension-001"))
+    parser.add_argument(
+        "--pilot-evidence", type=Path, default=Path("results/learning-extension-001")
+    )
     args = parser.parse_args()
     if json.loads((args.runs / "status.json").read_text())["status"] != "completed":
         parser.error("Wait for all final confirmation jobs")
@@ -246,7 +250,13 @@ def main():
     for phase in ("pilot", "shaping-pilot"):
         directory = args.runs.parent / phase
         for name in ("protocol.json", "results.json", "selected.json", "status.json"):
-            shutil.copy2(directory / name, args.output / (phase + "-" + name))
+            value = pilot_record(
+                args.pilot_evidence,
+                phase,
+                name,
+                live=directory if directory.exists() else None,
+            )
+            dump(args.output / (phase + "-" + name), value)
     print(
         json.dumps(
             {

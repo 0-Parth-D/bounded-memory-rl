@@ -17,3 +17,7 @@ runs/
 *.out
 *.synctex.gz
 .ruff_cache/
+
+# Local writing and private assessments
+/report/
+/private_contributions/

@@ -18,6 +18,7 @@ dev = ["pytest>=7,<9", "ruff==0.17.6"]
 
 [project.scripts]
 bounded-memory = "bounded_memory.__main__:main"
+bounded-memory-dashboard = "bounded_memory.dashboard:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -32,3 +33,6 @@ extend-exclude = ["results", "runs", "artifacts"]
 
 [tool.ruff.lint]
 select = ["E4", "E9", "F", "I"]
+
+[tool.setuptools.package-data]
+bounded_memory = ["web/*.html", "web/*.css", "web/*.js"]

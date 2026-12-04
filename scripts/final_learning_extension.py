@@ -24,12 +24,12 @@ from bounded_memory.experiments import (
     LearningConfig,
     SeedManifest,
     make_seed_manifest,
-    manifest_seed_values,
 )
 from bounded_memory.marginal_credit import (
     redistribute_marginal_credit,
     redistribute_mixed_marginal_credit,
 )
+from bounded_memory.reproduction import check_previous_seeds, pilot_record
 from bounded_memory.rollout import evaluate_policy
 from bounded_memory.run_logging import provenance
 from bounded_memory.runner import run_experiment
@@ -115,16 +115,20 @@ def worker(output, setting, method):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--pilot", type=Path, default=Path("runs/learning-extension-001/shaping-pilot")
+        "--pilot", type=Path, help="Fresh shaping-pilot directory; default: preserved results"
     )
+    parser.add_argument("--evidence", type=Path, default=Path("results/learning-extension-001"))
     parser.add_argument("--output", type=Path, default=Path("runs/learning-extension-001/final"))
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     if args.output.exists() or not 1 <= args.workers <= 4:
         parser.error("Use a new output directory and one to four workers")
-    if json.loads((args.pilot / "status.json").read_text())["status"] != "completed":
+    if (
+        pilot_record(args.evidence, "shaping-pilot", "status.json", live=args.pilot)["status"]
+        != "completed"
+    ):
         parser.error("The full shaping pilot must finish before final selection")
-    pilot = json.loads((args.pilot / "selected.json").read_text())
+    pilot = pilot_record(args.evidence, "shaping-pilot", "selected.json", live=args.pilot)
     selected, passed = {}, False
     for setting, families in pilot.items():
         best = max(
@@ -144,19 +148,12 @@ def main():
         parser.error("The preregistered validation improvement gate did not pass")
     config = configuration("fixed", selected["fixed"]["terminal"])
     manifest = make_seed_manifest(config)
-    fresh = manifest_seed_values(manifest.to_dict())
-    previous = [
-        args.pilot / "seeds.json",
-        Path("runs/learning-extension-001/pilot/seeds.json"),
-        Path("runs/reproduction-001/final-fixed/terminal/seeds.json"),
-    ]
-    previous += list(Path("runs/reproduction-001/tune-fixed/terminal/trials").glob("*/seeds.json"))[
-        :1
-    ]
-    previous += list(Path("runs/reproduction-001/budget-fixed").glob("terminal-*/seeds.json"))
-    for path in previous:
-        if fresh & manifest_seed_values(json.loads(path.read_text())):
-            raise ValueError("Final confirmation seeds overlap a previous phase")
+    check_previous_seeds(
+        manifest.to_dict(),
+        args.evidence,
+        first_pilot=True,
+        shaping_pilot=pilot_record(args.evidence, "shaping-pilot", "seeds.json", live=args.pilot),
+    )
     args.output.mkdir(parents=True)
     dump(args.output / "selected-final.json", selected)
     dump(args.output / "seeds.json", manifest.to_dict())

@@ -1,6 +1,6 @@
 # Q-Learning for Bounded Memory Management
 
-A reinforcement learning project studying how an agent retains useful facts in two memory slots when rewards arrive after a sequence of storage decisions. It compares terminal-reward Q-learning, hindsight credit methods, and memory replacement rules.
+A reinforcement learning project studying how an agent retains useful facts in two memory slots when rewards arrive after a sequence of storage decisions. It compares Q-learning, hindsight credit methods, Monte Carlo control, agent-maintained state, and memory replacement rules.
 
 ## Problem
 
@@ -9,7 +9,7 @@ Each episode presents eight facts involving three queryable keys and one distrac
 The policy observes incoming and stored key/version pairs and the number of remaining decisions. Values are retained for answering but omitted from policy input. Future facts, quiz questions, and hidden priorities are unavailable to the policy.
 
 - **Fixed priority:** query probabilities are 0.6, 0.3, and 0.1. Keeping the latest versions of the two highest-priority keys has expected accuracy 0.9.
-- **Hidden hot key:** each episode favors a different key, with query and repetition probabilities 0.6 for that key and 0.2 for each other key. Capped appearance counts provide indirect evidence of priority. The known-hot-key upper reference is 0.8.
+- **Hidden hot key:** each episode favors a different key, with query and repetition probabilities 0.6 for that key and 0.2 for each other key. Capped appearance counts provide indirect evidence of priority. The known-hot-key upper reference is 0.8; the exact attainable history-based optimum is approximately 0.7414.
 
 The [environment specification](docs/implementation_contract.md) defines observations, actions, and scoring precisely. Compressed observations can be partially observable; fully observable Q-learning convergence guarantees are not claimed.
 
@@ -19,10 +19,14 @@ The original study compares terminal reward, hindsight credit to surviving write
 
 A subsequent exploratory extension credits changes in useful memory, including zero immediate gain for identical rewrites. After two validation pilots, a frozen ten-seed confirmation on 4,000 fresh test episodes reached **89.5% fixed** and **71.3% context**, compared with **88.7%** and **68.9%** for the matched loss-debit learner. The strongest rules reached **89.8%** and **72.2%**. Marginal credit improves on the matched learner without establishing superiority over those rules.
 
-The cohorts and tuning budgets differ between the original study and extension. Report them separately. Detailed protocols, seed-level uncertainty, negative results, and limitations are preserved in:
+A later agent-state extension combines terminal-return Monte Carlo control with observation-derived history and symmetric key relabelling. At a matched 500,000-episode budget, it reaches **73.80% context**, versus **72.41%** for seen-count, **72.96%** for public-state Monte Carlo, and **69.43%** for marginal-credit TD. The paired gain over seen-count is **1.39 ± 0.15 percentage points** (95% interval across ten seeds, conditional on 5,000 shared test episodes). The Bayes planner scores 74.12%; the exact optimum is 74.14%. Fixed-setting Monte Carlo reaches 90.09%, close to the optimal priority rule.
+
+The cohorts and tuning budgets differ between the studies; the agent-state extension uses about 17 times the earlier training budget. Report each cohort separately. Detailed protocols, seed-level uncertainty, negative results, and limitations are preserved in:
 
 - [Original study analysis](docs/results.md) and [reproduced evidence](results/reproduction-001/README.md).
 - [Extension protocol and analysis](docs/learning_extension.md) and [extension evidence](results/learning-extension-001/README.md).
+- [Agent-state protocol and analysis](docs/agent_state_extension.md) and [confirmation results](results/agent-state-extension-001/results_table.md).
+- [Independent full rerun and raw-record audit](results/agent-state-reproduction-001/README.md).
 - [Attribution and sources](docs/attribution.md).
 
 ## Setup and checks
@@ -51,9 +55,27 @@ bounded-memory --run-experiment runs/live-001 \
 
 Use a fresh output directory each time. Smoke settings verify execution; their values are not tuned for scientific comparisons.
 
+## Results dashboard
+
+Explore the saved studies, paired seed comparisons, learning curves, answer errors, and a seeded memory-decision replay in a local graphical interface:
+
+```sh
+bounded-memory-dashboard
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). If the command is unavailable after updating the repo, reinstall with `python -m pip install -e '.[dev]'`. The dashboard keeps cohorts separate and uses labelled planner/baseline replays rather than claiming to load unsaved Monte Carlo models.
+
+Download figures from the interface, or export six figures in PDF/SVG/PNG with captions and LaTeX snippets:
+
+```sh
+bounded-memory-dashboard --study agent-state --export-report artifacts/report-figures-001
+```
+
+See [the dashboard guide](docs/dashboard.md). No additional runtime dependencies or frontend build are required.
+
 ## Reproduction and APIs
 
-[Reproduction commands](docs/reproduction.md) cover the original study, evidence regeneration, and software smoke workflow. The [extension guide](docs/learning_extension.md) describes its separate pilot and confirmation sequence. Full studies take substantially longer than smoke runs.
+[Reproduction commands](docs/reproduction.md) cover the original study, evidence regeneration, and software smoke workflow. The [extension guide](docs/learning_extension.md) describes its separate pilot and confirmation sequence. The same guide includes the full agent-state rerun, its numerical audit, and portable marginal-credit inputs. Full studies take substantially longer than smoke runs.
 
 - [Learner API](docs/q_learning.md): action selection, updates, and persistence.
 - [Training API](docs/training.md): environment factories and post-episode reward transforms.
@@ -65,7 +87,7 @@ Use a fresh output directory each time. Smoke settings verify execution; their v
 
 ```text
 src/bounded_memory/  Environment, learners, reward transforms, shared utilities
-scripts/             Reproduction, exploratory experiments, and report figures
+scripts/             Reproduction, exploratory experiments, and figure exports
 configs/             Versioned experiment inputs and selected settings
 tests/               Unit and integration checks with handcrafted fixtures
 docs/                Specifications, protocols, and analyses
