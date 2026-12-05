@@ -6,7 +6,7 @@ A separate December 1 [fresh-test extension](learning_extension.md) improves the
 
 ## Protocol
 
-- **Methods:** terminal-reward Q-learning, hindsight write credit, hindsight write credit with loss debit (added after pilots; see below), and five baselines. All three learners use Parth's `QLearningAgent` and `runner.run_experiment` unchanged (gamma = 1, epsilon-greedy, chronological updates). Learning rates and exploration schedules are tuned separately per method using the same grid and tuning budget. These are comparisons of separately tuned methods, not an ablation that holds hyperparameters fixed while changing only rewards.
+- **Methods:** terminal-reward Q-learning, hindsight write credit, hindsight write credit with loss debit (added after pilots; see below), and five baselines. All three learners use the shared `QLearningAgent` and `runner.run_experiment` unchanged (gamma = 1, epsilon-greedy, chronological updates). Learning rates and exploration schedules are tuned separately per method using the same grid and tuning budget. These are comparisons of separately tuned methods, not an ablation that holds hyperparameters fixed while changing only rewards.
 - **Budget:** 30,000 training episodes per run. Epsilon decays from 1.0 to 0.05.
 - **Seeds:** 10 training seeds per method. All methods share one seed manifest (same training episodes per run index, same 500 validation and 2,000 test episodes). Test episodes were used only once, for the final policies.
 - **Evaluation:** greedy, learning off, original quiz reward. Learning curves use the validation episodes every 2,000 training episodes. Final numbers use test episodes.
@@ -72,14 +72,16 @@ Selected settings, 3 runs, validation only, separate seed manifest (`runs/budget
 
 Mean terminal-reward performance increases at longer budgets in these checks, suggesting that training budget may contribute to its gap. Loss debit shows no consistent mean improvement beyond 30k, and its fixed-setting intervals widen. These checks also change the exploration timescale and generated held-out manifest with budget; with only 3 seeds and wide intervals, they are indicative rather than a controlled proof of budget limitation or a plateau.
 
-## Ways to improve (and what we tested)
+## Follow-up ideas from the original study
+
+The statuses below describe the original study. Later Monte Carlo and visit-decay experiments are documented in the [marginal-credit](learning_extension.md) and [agent-state](agent_state_extension.md) extensions.
 
 | idea | status | evidence / reasoning |
 |---|---|---|
 | Debit overwrites of still-correct entries (loss debit) | **tested, adopted as third method** | +0.124 (fixed) and +0.069 (context) over terminal, paired across 10 seeds |
 | Longer training for terminal reward | tested (validation) | 0.765 → 0.845 in fixed at 200k; still below loss debit at 30k |
 | Larger learning rate for terminal | tested (validation) | alpha 0.8 / 1.0 worse than 0.5 |
-| Decaying learning rate per state-action (1/visits) | not tested | would reduce the late-training variance seen in the budget check; needs a change to Parth's learner |
+| Decaying learning rate per state-action (1/visits) | not tested | would reduce the late-training variance seen in the budget check; requires a learner change |
 | Multi-step / Monte Carlo targets or eligibility traces for terminal reward | not tested | with gamma = 1 and 8 steps, one-step bootstrapping propagates the single terminal reward slowly; also a learner change |
 | Mix terminal and loss-debit rewards (convex combination, still return-conserving) | not tested | could keep loss debit's speed while letting terminal reward correct its remaining bias in context |
 | Credit for skips that preserve an answer | not tested | the remaining bias of loss debit: preserving skips still get no explicit credit; likely why it stops below seen-count in context |
@@ -88,5 +90,5 @@ Mean terminal-reward performance increases at longer budgets in these checks, su
 
 - Observations are compressed and need not be Markov (the hot key is hidden), so tabular Q-learning convergence guarantees do not apply.
 - Tuning used its own seed manifest (master seed 20261130). The final runs use another (master seed 642), so neither the final validation curves nor the test numbers reuse tuning episodes.
-- Loss debit was designed after seeing pilot results on the same environment. It was then tuned and evaluated with the same protocol as the other methods, but it is a post-hoc method, and the report must say so.
+- Loss debit was designed after seeing pilot results on the same environment. It was then tuned and evaluated with the same protocol as the other methods, but it is a post-hoc method, and is analyzed as exploratory.
 - The hindsight methods use privileged post-episode information (quiz and provenance) to build training rewards only; the policy never sees it.

@@ -1,6 +1,6 @@
 # Agent-state extension: exact ceiling, symmetric agent state, unbiased targets
 
-Exploratory extension started December 1, 2026, after the original study and Parth's [marginal-credit extension](learning_extension.md). Earlier results and test sets are unchanged and not reused.
+Exploratory extension started December 1, 2026, after the original study and the [marginal-credit extension](learning_extension.md). Earlier results and test sets are unchanged and not reused.
 
 ## 1. The attainable ceiling (exact, no learning)
 
@@ -21,7 +21,7 @@ All pilots used fresh seeds and validation episodes only; raw records are in `ru
 
 1. **Agent-tracked state.** `src/bounded_memory/agent_state.py` wraps any learner and adds bookkeeping derived only from the agent's own observations: exact repetition counts (the public count is capped at 2 and mixes in updates, which carry no hot-key evidence) and update flags. The raw version made the table 4-5x larger and did not help marginal credit (0.708 public vs 0.695 at 30k).
 2. **Symmetric relabelling.** Keys are exchangeable a priori in context, so `mode="rank_seen"` relabels keys by repetition rank (ties by first appearance). One table entry then serves every key permutation. Terminal-reward TD improved from 0.641 to 0.673-0.677 at 100k. Marginal credit stayed at about 0.71 for every state and budget, which suggests a bias from its quiz-dependent potential rather than an information or data limit.
-3. **Unbiased targets.** Monte Carlo control with terminal reward (Parth's `EpisodicControlAgent`, alpha 0.5, step decay 0.6), and annealing marginal credit into terminal reward. Annealing did not help (0.705 at 200k). MC kept improving with budget.
+3. **Unbiased targets.** Monte Carlo control with terminal reward (`EpisodicControlAgent`, alpha 0.5, step decay 0.6), and annealing marginal credit into terminal reward. Annealing did not help (0.705 at 200k). MC kept improving with budget.
 4. **Budget scaling (5,000 validation episodes, references on the same episodes).** Planner 0.7454, seen-count 0.7214. MC + public state: 0.7308 (500k), 0.7305 (1M). **MC + symmetric agent state: 0.7433 ± 0.0018 (500k)**, 0.7431 (1M); +2.2 points over seen-count. The settings were chosen from these pilots; they were not grid-tuned.
 
 ## 3. Frozen confirmation protocol (fixed before any test evaluation)

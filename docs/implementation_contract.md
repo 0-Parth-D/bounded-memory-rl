@@ -1,6 +1,6 @@
-# Shared implementation contract
+# Environment and experiment specification
 
-This is the integration agreement, based on the submitted proposal. Review any ambiguity together before changing behavior. Shared data records and callable protocols are implemented in `src/bounded_memory/contracts.py`; Q-learning, basic training/evaluation, and stream generation are also implemented. Memory/scoring, the live environment adapter, baselines, and both hindsight transforms are integrated and tested; measured evidence is available in [results/reproduction-001](../results/reproduction-001/README.md). See [independent_development.md](independent_development.md) for shared imports and [stream.md](stream.md) for generated-data records. Preserve schema version 1 and review changes together.
+This specification defines generation, observations, actions, reward transforms, and evaluation. Data records and callable protocols are documented in [data_contracts.md](data_contracts.md); generated episode records are documented in [stream.md](stream.md). The trace schema is version 1. Measured original-study evidence is preserved in [results/reproduction-001](../results/reproduction-001/README.md).
 
 ## Episode generation and action semantics
 
@@ -14,7 +14,7 @@ Actions are `0=skip`, `1=write slot 0`, `2=write slot 1`. Writing clears another
 
 ## Environment and policy boundary
 
-Target a Gymnasium `MemoryEnv` with `reset(seed=...)` and `step(action)`, returning the standard Gymnasium tuples. All eight incoming facts receive an action; termination follows the eighth action, not an additional quiz action. There is no time-limit truncation in the base experiment. Use a consistent terminal observation without a pending incoming fact.
+The Gymnasium `MemoryEnv` exposes an interface with `reset(seed=...)` and `step(action)`, returning the standard Gymnasium tuples. All eight incoming facts receive an action; termination follows the eighth action, not an additional quiz action. There is no time-limit truncation in the base experiment. Use a consistent terminal observation without a pending incoming fact.
 
 Use an immutable, hashable observation tuple containing incoming key/version, each slot's key/version or empty marker, remaining decisions, and capped counts in the context setting. Remaining decisions includes the current decision (8 down to 1). Count the current incoming queryable key before exposing its observation; counts include initial introductions, repeats, and updates, capped at 2. D does not affect these counts. Values remain in memory for scoring but outside the policy observation.
 
@@ -24,7 +24,7 @@ Use the shared `Transition` record containing observation, action, reward, next 
 
 ## Baseline conventions
 
-Except for random replacement's eviction, use deterministic ties with key order A, B, C, D and lowest slot index. Update a matching key in place, then prefer empty slots before eviction. FIFO preserves insertion age on updates; recency refreshes write age on updates. Estimated priority assigns D probability zero and uses training quizzes to estimate A/B/C frequencies. Freeze estimates before evaluation; replace only for strictly higher priority. Seen-count also gives D lowest priority and uses capped counts with the agreed key tie-break. Reset baseline bookkeeping each episode.
+Except for random replacement's eviction, use deterministic ties with key order A, B, C, D and lowest slot index. Update a matching key in place, then prefer empty slots before eviction. FIFO preserves insertion age on updates; recency refreshes write age on updates. Estimated priority assigns D probability zero and uses training quizzes to estimate A/B/C frequencies. Freeze estimates before evaluation; replace only for strictly higher priority. Seen-count also gives D lowest priority and uses capped counts with the documented key tie-break. Reset baseline bookkeeping each episode.
 
 ## Reward, learning, and scoring
 

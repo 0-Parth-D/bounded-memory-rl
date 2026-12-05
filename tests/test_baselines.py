@@ -176,7 +176,7 @@ class SeenCountTests(unittest.TestCase):
 
 
 class LeakyEnvironment(SmokeEnvironment):
-    """Parth's fake smoke environment plus privileged info on every step."""
+    """Fake smoke environment with privileged metadata on every step."""
 
     def reset(self, *, seed=None):
         observation, info = super().reset(seed=seed)

@@ -27,7 +27,7 @@ The example alpha and epsilon are illustrative API inputs, not validated experim
 - `q_values(observation)`: immutable three-value snapshot; querying an unvisited observation does not create a table entry.
 - `table_size`: number of observations with a learned table entry. This is not a fraction of all possible observations or a complete state-action coverage metric.
 - `epsilon`: validated mutable property for a caller-managed exploration schedule. Alpha and gamma are fixed after construction.
-- `save(path)` / `QLearningAgent.load(path)`: JSON persistence for Q-values, alpha, gamma, current epsilon, and the action RNG state. The destination directory must already exist. This does not checkpoint environment state, training episode index, seed manifests, or other future runner state.
+- `save(path)` / `QLearningAgent.load(path)`: JSON persistence for Q-values, alpha, gamma, current epsilon, and the action RNG state. The destination directory must already exist. This does not checkpoint environment state, training episode index, seed manifests, or other runner state.
 
 Optionally pass an explicit `random.Random` instance as `rng` instead of `seed`. Keep this RNG separate from episode generation. Evaluation callers must not call `update_episode`; action selection alone never updates values.
 

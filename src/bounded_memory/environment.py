@@ -1,4 +1,4 @@
-"""Gymnasium `MemoryEnv`: Parth's seeded stream joined with Pranav's memory/scoring.
+"""Gymnasium `MemoryEnv` combining seeded fact streams with memory operations and scoring.
 
 One episode = `stream_length` (8) decisions, one per incoming fact. Reward is 0
 until the last decision, then quiz accuracy. No truncation. The stream and quiz
